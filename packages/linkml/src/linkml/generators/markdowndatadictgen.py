@@ -392,6 +392,7 @@ class MarkdownDataDictGen(Generator):
     diagram_dir: str | None = None
     pretty_format_svg: bool = False
     erd_legend: bool = False
+    erd_exclude_slots: tuple[str, ...] = ()
     _diagram_counter: int = 0
 
     schema_classes = set[ClassDefinition]
@@ -1256,7 +1257,10 @@ class MarkdownDataDictGen(Generator):
         """
         if not hasattr(self, "_full_erd_generator"):
             self._full_erd_generator = ERDiagramGenerator(
-                self.schema_location, exclude_abstract_classes=True, exclude_attributes=False
+                self.schema_location,
+                exclude_abstract_classes=True,
+                exclude_attributes=False,
+                exclude_slots=self.erd_exclude_slots,
             )
         return self._full_erd_generator
 
@@ -1777,6 +1781,11 @@ def pad_heading(text: str) -> str:
     is_flag=True,
     default=False,
     help="Add a legend that explains the connector shapes of the class diagram and the ERD diagrams",
+)
+@click.option(
+    "--erd-exclude-slots",
+    multiple=True,
+    help="Slot names to exclude from ERD diagrams (can be repeated)",
 )
 @click.version_option(__version__, "-V", "--version")
 def cli(yamlfile, **kwargs):
