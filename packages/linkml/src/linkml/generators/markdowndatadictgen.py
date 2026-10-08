@@ -576,15 +576,16 @@ class MarkdownDataDictGen(Generator):
         if slots:
             items.append(self.header(2, "Slots"))
 
+            # Classes using each slot, keyed by the slot's name in self.schema
+            classes_using: dict[str, set[str]] = {}
+            for cls in self.schema.classes.values():
+                for induced in self._collect_all_class_slots(cls):
+                    classes_using.setdefault(self._schema_slot_name(induced, cls), set()).add(cls.name)
+
             # Build table data
             table_data = []
             for slot in slots:
-                # Get classes that use this slot
-                classes_using_slot = []
-                for cls in self.schema.classes.values():
-                    all_class_slots = self._collect_all_class_slots(cls)
-                    if any(s.name == slot.name for s in all_class_slots):
-                        classes_using_slot.append(cls.name)
+                classes_using_slot = classes_using.get(slot.name, set())
 
                 # Format used by as comma-separated links
                 used_by_links = ", ".join([self.class_link(cls_name) for cls_name in sorted(classes_using_slot)])
@@ -1100,7 +1101,7 @@ class MarkdownDataDictGen(Generator):
             source_info = self._get_slot_source(slot, cls)
 
             # Create link to slot in comprehensive slots table
-            slot_link_text = self.slot_link(slot, add_subset=False)
+            slot_link_text = self._slots_table_link(slot, cls)
 
             # Add source styling (inherited, from mixin, etc.)
             if source_info["source"] == "parent":
@@ -1243,6 +1244,25 @@ class MarkdownDataDictGen(Generator):
                         return {"type": "inherited", "source": ancestor_name}
 
         return {"type": "unknown", "source": "unknown"}
+
+    def _schema_slot_name(self, slot: SlotDefinition, cls: ClassDefinition) -> str:
+        """Return the name of the slot behind an induced slot in ``self.schema``.
+
+        ``self.schema`` stores each attribute as ``<class>__<attribute>`` with the attribute name as alias,
+        while SchemaView names it by the attribute alone.
+        """
+        if not hasattr(self, "_attribute_slot_names"):
+            self._attribute_slot_names = {
+                (s.owner, s.alias): name for name, s in self.schema.slots.items() if s.owner and s.alias
+            }
+        source = self._get_slot_source(slot, cls)["source"]
+        return self._attribute_slot_names.get((source, slot.name), slot.name)
+
+    def _slots_table_link(self, slot: SlotDefinition, cls: ClassDefinition) -> str:
+        """Link a class's slot to its row in the Slots table."""
+        target = self._schema_slot_name(slot, cls)
+        anchor = target.lower() if self.anchor_style == "mkdocs" else camelcase(target)
+        return f"[{slot.name}](#{anchor})"
 
     def _create_slot_sort_key(self, cls: ClassDefinition) -> Callable[[dict], tuple]:
         """Create sort key for slots: priority (id/name/description), then source, rank, alphabetical."""

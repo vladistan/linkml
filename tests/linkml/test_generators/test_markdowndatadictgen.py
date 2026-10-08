@@ -61,6 +61,48 @@ def test_diagram_renderer_large_diagram_post(tmp_path):
         assert "large_test" in result  # Returns image reference when diagram_dir is set
 
 
+ATTRIBUTE_SCHEMA = """
+id: https://example.org/attribute-links
+name: attribute_links
+prefixes:
+  linkml: https://w3id.org/linkml/
+  ex: https://example.org/
+default_prefix: ex
+imports:
+  - linkml:types
+default_range: string
+classes:
+  Person:
+    attributes:
+      name:
+        required: true
+  Pet:
+    attributes:
+      name:
+        required: true
+"""
+
+
+def test_attribute_links_point_to_slots_table_anchors(tmp_path):
+    """Attribute links target the slot's anchor, and Used By lists only the owning class."""
+    schema_path = tmp_path / "attribute_links.yaml"
+    schema_path.write_text(ATTRIBUTE_SCHEMA)
+
+    output = MarkdownDataDictGen(str(schema_path)).serialize()
+
+    # The Slots table names each attribute slot <class>__<attribute> and anchors it that way.
+    assert '<a id="person__name"></a>' in output
+    assert '<a id="pet__name"></a>' in output
+    # Each class links its own attribute to that anchor, never to the bare attribute name.
+    assert "[name](#person__name)" in output
+    assert "[name](#pet__name)" in output
+    assert "(#name)" not in output
+
+    person_row = next(line for line in output.splitlines() if line.startswith('| <a id="person__name">'))
+    assert "[Person](#person)" in person_row
+    assert "[Pet]" not in person_row
+
+
 @pytest.mark.network
 @pytest.mark.kroki
 def test_datadict_personinfo(input_path, snapshot):
