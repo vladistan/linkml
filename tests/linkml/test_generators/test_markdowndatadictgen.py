@@ -93,6 +93,9 @@ def test_attribute_links_point_to_slots_table_anchors(tmp_path):
     # The Slots table names each attribute slot <class>__<attribute> and anchors it that way.
     assert '<a id="person__name"></a>' in output
     assert '<a id="pet__name"></a>' in output
+    # The row shows the attribute name, not the flattened slot name.
+    assert '<a id="person__name"></a>**name**' in output
+    assert "**person__name**" not in output
     # Each class links its own attribute to that anchor, never to the bare attribute name.
     assert "[name](#person__name)" in output
     assert "[name](#pet__name)" in output

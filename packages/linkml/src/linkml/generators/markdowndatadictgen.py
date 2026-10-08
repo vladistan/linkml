@@ -554,13 +554,17 @@ class MarkdownDataDictGen(Generator):
         """Generate documentation for all slots as a comprehensive table."""
         items = []
 
+        # Attribute slots show their alias (the attribute name) instead of the <class>__<attribute> name
+        def display_name(slot):
+            return slot.alias or slot.name
+
         # Sort slots with priority slots (id, name, description) first, then by rank, then alphabetically
         def slot_sort_key(slot):
             priority_slots = ["id", "name", "description"]
 
             # Primary sort by priority slots
-            if slot.name in priority_slots:
-                primary_sort = priority_slots.index(slot.name)
+            if display_name(slot) in priority_slots:
+                primary_sort = priority_slots.index(display_name(slot))
             else:
                 primary_sort = len(priority_slots)
 
@@ -568,8 +572,8 @@ class MarkdownDataDictGen(Generator):
             rank = getattr(slot, "rank", None)
             rank_value = rank if rank is not None else float("inf")
 
-            # Tertiary sort alphabetically
-            return (primary_sort, rank_value, slot.name)
+            # Tertiary sort alphabetically, with the full name keeping same-named attributes apart
+            return (primary_sort, rank_value, display_name(slot), slot.name)
 
         slots = sorted(self.schema.slots.values(), key=slot_sort_key)
 
@@ -594,7 +598,7 @@ class MarkdownDataDictGen(Generator):
 
                 # Format slot name with anchor
 
-                slot_name = slot.name
+                slot_name = display_name(slot)
 
                 # Create anchor for linking from class attribute tables
                 def make_anchor(name: str) -> str:
