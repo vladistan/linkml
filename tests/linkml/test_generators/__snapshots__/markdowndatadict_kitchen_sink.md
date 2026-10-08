@@ -791,7 +791,7 @@ Person ||--}o MedicalEvent : "has medical history"
 | **[id](#id)** | <sub>1..1</sub> | string |  |
 | **[name](#name)** | <sub>0..1</sub> | string |  |
 | **[ceo](#company__ceo)** | <sub>0..1</sub> | [Person](#person) |  |
-| **[aliases](#aliases)** | <sub>0..\*</sub> | string |  |
+| **[aliases](#hasaliases__aliases)** | <sub>0..\*</sub> | string |  |
 
 #### Parents
 
@@ -1510,7 +1510,7 @@ WithLocation ||--|o Place : "in location"
 | <a id="has birth event"></a>**has birth event** | <sub>0..1</sub><br/>[BirthEvent](#birthevent) | [Person](#person) |
 | <a id="has familial relationships"></a>**has familial relationships** | <sub>0..\*</sub><br/>[FamilialRelationship](#familialrelationship) | [Person](#person) |
 | <a id="has marriage history"></a>**has marriage history** | <sub>0..\*</sub><br/>[MarriageEvent](#marriageevent) |  |
-| <a id="hasaliases__aliases"></a>**hasAliases__aliases** | <sub>0..\*</sub><br/>string | [HasAliases](#hasaliases), [Organization](#organization), [Person](#person), [Place](#place) |
+| <a id="hasaliases__aliases"></a>**hasAliases__aliases** | <sub>0..\*</sub><br/>string | [Company](#company), [HasAliases](#hasaliases), [Organization](#organization), [Person](#person), [Place](#place) |
 | <a id="in code system"></a>**in code system** | <sub>0..1</sub><br/>[CodeSystem](#codesystem) | [Concept](#concept), [DiagnosisConcept](#diagnosisconcept), [ProcedureConcept](#procedureconcept) |
 | <a id="in location"></a>**in location** | <sub>0..1</sub><br/>[Place](#place) | [BirthEvent](#birthevent), [MarriageEvent](#marriageevent), [MedicalEvent](#medicalevent), [WithLocation](#withlocation) |
 | <a id="is current"></a>**is current** | <sub>0..1</sub><br/>boolean | [BirthEvent](#birthevent), [EmploymentEvent](#employmentevent), [Event](#event), [MarriageEvent](#marriageevent), [MedicalEvent](#medicalevent) |

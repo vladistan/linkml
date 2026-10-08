@@ -1255,8 +1255,14 @@ class MarkdownDataDictGen(Generator):
             self._attribute_slot_names = {
                 (s.owner, s.alias): name for name, s in self.schema.slots.items() if s.owner and s.alias
             }
-        source = self._get_slot_source(slot, cls)["source"]
-        return self._attribute_slot_names.get((source, slot.name), slot.name)
+        if not hasattr(self, "_schema_view"):
+            self._schema_view = SchemaView(self.schema_location)
+        # class_ancestors starts with the class itself, so the nearest definition wins
+        for ancestor in self._schema_view.class_ancestors(cls.name):
+            name = self._attribute_slot_names.get((ancestor, slot.name))
+            if name:
+                return name
+        return slot.name
 
     def _slots_table_link(self, slot: SlotDefinition, cls: ClassDefinition) -> str:
         """Link a class's slot to its row in the Slots table."""

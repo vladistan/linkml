@@ -103,6 +103,44 @@ def test_attribute_links_point_to_slots_table_anchors(tmp_path):
     assert "[Pet]" not in person_row
 
 
+MIXIN_SCHEMA = """
+id: https://example.org/mixin-links
+name: mixin_links
+prefixes:
+  linkml: https://w3id.org/linkml/
+  ex: https://example.org/
+default_prefix: ex
+imports:
+  - linkml:types
+default_range: string
+classes:
+  Timestamped:
+    mixin: true
+    attributes:
+      created_at: {}
+  Base:
+    mixins: [Timestamped]
+    attributes:
+      code: {}
+  Child:
+    is_a: Base
+"""
+
+
+def test_attribute_of_ancestor_mixin_links_to_slots_table_anchor(tmp_path):
+    """A subclass links an attribute it gets from its parent's mixin to the mixin's slot row."""
+    schema_path = tmp_path / "mixin_links.yaml"
+    schema_path.write_text(MIXIN_SCHEMA)
+
+    output = MarkdownDataDictGen(str(schema_path)).serialize()
+
+    assert '<a id="timestamped__created_at"></a>' in output
+    assert "[created_at](#timestamped__created_at)" in output
+    assert "(#created_at)" not in output
+    created_at_row = next(line for line in output.splitlines() if line.startswith('| <a id="timestamped__created_at">'))
+    assert "[Child](#child)" in created_at_row
+
+
 @pytest.mark.network
 @pytest.mark.kroki
 def test_datadict_personinfo(input_path, snapshot):
