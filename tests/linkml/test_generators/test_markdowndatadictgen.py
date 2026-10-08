@@ -141,6 +141,24 @@ def test_attribute_of_ancestor_mixin_links_to_slots_table_anchor(tmp_path):
     assert "[Child](#child)" in created_at_row
 
 
+def test_mixin_attributes_follow_own_attributes_under_a_subheader(tmp_path):
+    """Attributes that come from a mixin are listed after the others, under a "Mixin: <name>" row."""
+    schema_path = tmp_path / "mixin_links.yaml"
+    schema_path.write_text(MIXIN_SCHEMA)
+
+    output = MarkdownDataDictGen(str(schema_path)).serialize()
+
+    section = output.split("### Child\n", 1)[1].split("\n### ", 1)[0]
+    rows = [line for line in section.splitlines() if line.startswith("| ")]
+    header = rows.index("| Name | Cardinality: | Type | Description |")
+    names = [row.split(" | ")[0].removeprefix("| ") for row in rows[header + 2 :]]
+
+    assert "[code](#base__code)" in names[0]
+    assert names[1] == "**Mixin: [Timestamped](#timestamped)**"
+    assert "[created_at](#timestamped__created_at)" in names[2]
+    assert len(names) == 3
+
+
 @pytest.mark.network
 @pytest.mark.kroki
 def test_datadict_personinfo(input_path, snapshot):

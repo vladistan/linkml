@@ -1103,6 +1103,10 @@ class MarkdownDataDictGen(Generator):
             # Create link to slot in comprehensive slots table
             slot_link_text = self._slots_table_link(slot, cls)
 
+            # Slots that come from a mixin go in a section of their own
+            origin = self._slot_origin_class(slot, cls)
+            mixin = origin if origin and origin != cls.name and self._schema_view.get_class(origin).mixin else None
+
             # Add source styling (inherited, from mixin, etc.)
             if source_info["source"] == "parent":
                 name_display = f"*{slot_link_text}*"
@@ -1118,17 +1122,34 @@ class MarkdownDataDictGen(Generator):
                     "Type": self.class_type_link(slot.range),
                     "Description": slot.description if slot.description else "",
                     "_slot_name": slot.name,  # Keep original name for sorting
+                    "_mixin": mixin,
                 }
             )
 
         # Custom sort: parents, mixins, own, then alphabetical within each group
         attributes.sort(key=self._create_slot_sort_key(cls))
 
-        # Remove the _slot_name field before creating table
-        for attr in attributes:
-            del attr["_slot_name"]
+        # Own and inherited attributes first, then one subheader row per mixin followed by its attributes
+        rows = [attr for attr in attributes if not attr["_mixin"]]
+        for mixin_name in self._schema_view.class_ancestors(cls.name):
+            mixin_rows = [attr for attr in attributes if attr["_mixin"] == mixin_name]
+            if mixin_rows:
+                rows.append(
+                    {
+                        "Name": f"**Mixin: {self.class_link(mixin_name)}**",
+                        "Cardinality:": "",
+                        "Type": "",
+                        "Description": "",
+                    }
+                )
+                rows.extend(mixin_rows)
 
-        return MarkdownTable(attributes).get_markdown()
+        # Remove the private fields before creating table
+        for row in rows:
+            row.pop("_slot_name", None)
+            row.pop("_mixin", None)
+
+        return MarkdownTable(rows).get_markdown()
 
     def _collect_all_class_slots(self, cls: ClassDefinition) -> list[SlotDefinition]:
         """Collect all slots for a class using SchemaView, handling inheritance and slot_usage."""
@@ -1263,6 +1284,18 @@ class MarkdownDataDictGen(Generator):
             if name:
                 return name
         return slot.name
+
+    def _slot_origin_class(self, slot: SlotDefinition, cls: ClassDefinition) -> str | None:
+        """Return the nearest class in the ancestry of ``cls`` (itself first) that declares the slot."""
+        if not hasattr(self, "_schema_view"):
+            self._schema_view = SchemaView(self.schema_location)
+        for ancestor in self._schema_view.class_ancestors(cls.name):
+            declared = self._schema_view.get_class(ancestor)
+            if slot.name in (declared.attributes or {}) or slot.name in (declared.slots or []):
+                return ancestor
+            if slot.name in (declared.slot_usage or {}):
+                return ancestor
+        return None
 
     def _slots_table_link(self, slot: SlotDefinition, cls: ClassDefinition) -> str:
         """Link a class's slot to its row in the Slots table."""
