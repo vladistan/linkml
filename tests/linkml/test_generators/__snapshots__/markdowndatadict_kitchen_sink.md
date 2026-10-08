@@ -374,7 +374,7 @@ Person ||--}o MedicalEvent : "has medical history"
 | **[is_living](#person__is_living)** | <sub>0..1</sub> | [LifeStatusEnum](#lifestatusenum) |  |
 | **[species name](#person_species name)** | <sub>0..1</sub> | string |  |
 | **[stomach count](#person_stomach count)** | <sub>0..1</sub> | integer |  |
-| **Mixin: [HasAliases](#hasaliases)** |  |  |  |
+| **Mixin:&nbsp;[HasAliases](#hasaliases)** |  |  |  |
 | **[aliases](#hasaliases__aliases)** | <sub>0..\*</sub> | string |  |
 
 #### Uses
@@ -423,7 +423,7 @@ Organization ..> HasAliases
 | --- | --- | --- | --- |
 | **[id](#id)** | <sub>1..1</sub> | string |  |
 | **[name](#name)** | <sub>0..1</sub> | string |  |
-| **Mixin: [HasAliases](#hasaliases)** |  |  |  |
+| **Mixin:&nbsp;[HasAliases](#hasaliases)** |  |  |  |
 | **[aliases](#hasaliases__aliases)** | <sub>0..\*</sub> | string |  |
 
 #### Children
@@ -793,7 +793,7 @@ Person ||--}o MedicalEvent : "has medical history"
 | **[id](#id)** | <sub>1..1</sub> | string |  |
 | **[name](#name)** | <sub>0..1</sub> | string |  |
 | **[ceo](#company__ceo)** | <sub>0..1</sub> | [Person](#person) |  |
-| **Mixin: [HasAliases](#hasaliases)** |  |  |  |
+| **Mixin:&nbsp;[HasAliases](#hasaliases)** |  |  |  |
 | **[aliases](#hasaliases__aliases)** | <sub>0..\*</sub> | string |  |
 
 #### Parents
@@ -1005,7 +1005,7 @@ Person ||--}o MedicalEvent : "has medical history"
 | **[metadata](#metadata)** | <sub>0..1</sub> | [AnyObject](#anyobject) | Example of a slot that has an unconstrained range |
 | **[started at time](#started at time)** | <sub>0..1</sub> | date |  |
 | **[married to](#married to)** | <sub>0..1</sub> | [Person](#person) |  |
-| **Mixin: [WithLocation](#withlocation)** |  |  |  |
+| **Mixin:&nbsp;[WithLocation](#withlocation)** |  |  |  |
 | **[in location](#in location)** | <sub>0..1</sub> | [Place](#place) |  |
 
 #### Parents
@@ -1119,7 +1119,7 @@ WithLocation ||--|o Place : "in location"
 | --- | --- | --- | --- |
 | **[id](#id)** | <sub>1..1</sub> | string |  |
 | **[name](#name)** | <sub>0..1</sub> | string |  |
-| **Mixin: [HasAliases](#hasaliases)** |  |  |  |
+| **Mixin:&nbsp;[HasAliases](#hasaliases)** |  |  |  |
 | **[aliases](#hasaliases__aliases)** | <sub>0..\*</sub> | string |  |
 
 #### Uses

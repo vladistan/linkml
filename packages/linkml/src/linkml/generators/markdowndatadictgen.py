@@ -1136,7 +1136,8 @@ class MarkdownDataDictGen(Generator):
             if mixin_rows:
                 rows.append(
                     {
-                        "Name": f"**Mixin: {self.class_link(mixin_name)}**",
+                        # &nbsp; keeps the label and the mixin name on one line in a narrow first column
+                        "Name": f"**Mixin:&nbsp;{self.class_link(mixin_name)}**",
                         "Cardinality:": "",
                         "Type": "",
                         "Description": "",

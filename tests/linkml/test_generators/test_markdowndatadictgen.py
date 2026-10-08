@@ -154,7 +154,7 @@ def test_mixin_attributes_follow_own_attributes_under_a_subheader(tmp_path):
     names = [row.split(" | ")[0].removeprefix("| ") for row in rows[header + 2 :]]
 
     assert "[code](#base__code)" in names[0]
-    assert names[1] == "**Mixin: [Timestamped](#timestamped)**"
+    assert names[1] == "**Mixin:&nbsp;[Timestamped](#timestamped)**"
     assert "[created_at](#timestamped__created_at)" in names[2]
     assert len(names) == 3
 
