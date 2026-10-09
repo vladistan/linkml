@@ -270,3 +270,19 @@ def test_enum_values_table(input_path):
     assert "StatusEnum" in output, "Should have StatusEnum section"
     assert "active" in output, "Should have 'active' enum value"
     assert "inactive" in output, "Should have 'inactive' enum value"
+
+
+def test_diagram_legend_is_optional_and_comes_first(input_path):
+    """The legend appears only on request, before the class diagram."""
+    schema = str(input_path("connected_components_test.yaml"))
+
+    assert "## Diagram Legend" not in MarkdownDataDictGen(schema).serialize()
+
+    output = MarkdownDataDictGen(schema, erd_legend=True).serialize()
+
+    assert output.index("## Diagram Legend") < output.index("## Class Diagram")
+    for meaning in ("Exactly one", "Zero or one", "One or more", "Zero or more"):
+        assert meaning in output
+    # Without a Kroki server the legend diagrams stay as Mermaid blocks.
+    assert "Owner ||--}o ZeroOrMore" in output
+    assert "Child ..> Mixin" in output
