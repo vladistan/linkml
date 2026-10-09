@@ -660,9 +660,13 @@ class MarkdownDataDictGen(Generator):
             # Slots that agree on name, description, range and cardinality share one row.
             # A class narrows a slot with slot_usage, which adds a slot per class. The merged row
             # keeps one anchor for each merged slot, so links from the class tables still resolve.
+            # A base slot that every class narrows has no users. Its row adds nothing, so skip it.
+            names_with_users = {display_name(s) for s in slots if classes_using.get(s.name)}
             rows: dict[tuple, dict] = {}
             for slot in slots:
                 slot_name = display_name(slot)
+                if not classes_using.get(slot.name) and slot_name in names_with_users:
+                    continue
                 desc = slot.description.strip() if slot.description else ""
                 range_display = self.class_type_link(slot.range) if slot.range else ""
                 cardinality = self.predicate_cardinality(slot)
