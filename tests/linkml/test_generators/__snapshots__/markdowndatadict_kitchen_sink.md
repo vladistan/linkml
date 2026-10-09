@@ -463,11 +463,12 @@ Person ||--}o MedicalEvent : "has medical history"
 
 | Name | Cardinality: | Type | Description |
 | --- | --- | --- | --- |
-| **[ended at time](#ended at time)** | <sub>0..1</sub> | date |  |
-| **[started at time](#started at time)** | <sub>0..1</sub> | date |  |
 | **[cordialness](#familialrelationship_cordialness)** | <sub>0..1</sub> | [CordialnessEnum](#cordialnessenum) |  |
 | **[related to](#familialrelationship_related to)** | <sub>1..1</sub> | [Person](#person) |  |
 | **[type](#familialrelationship_type)** | <sub>1..1</sub> | [FamilialRelationshipType](#familialrelationshiptype) |  |
+| **Inherited from:&nbsp;[Relationship](#relationship)** |  |  |  |
+| **[ended at time](#ended at time)** | <sub>0..1</sub> | date |  |
+| **[started at time](#started at time)** | <sub>0..1</sub> | date |  |
 
 #### Parents
 
@@ -514,12 +515,13 @@ Person ||--}o MedicalEvent : "has medical history"
 
 | Name | Cardinality: | Type | Description |
 | --- | --- | --- | --- |
+| **[employed at](#employed at)** | <sub>0..1</sub> | [Company](#company) |  |
+| **[type](#employmentevent_type)** | <sub>0..1</sub> | string |  |
+| **Inherited from:&nbsp;[Event](#event)** |  |  |  |
 | **[ended at time](#ended at time)** | <sub>0..1</sub> | date |  |
 | **[is current](#is current)** | <sub>0..1</sub> | boolean |  |
 | **[metadata](#metadata)** | <sub>0..1</sub> | [AnyObject](#anyobject) | Example of a slot that has an unconstrained range |
 | **[started at time](#started at time)** | <sub>0..1</sub> | date |  |
-| **[employed at](#employed at)** | <sub>0..1</sub> | [Company](#company) |  |
-| **[type](#employmentevent_type)** | <sub>0..1</sub> | string |  |
 
 #### Parents
 
@@ -693,11 +695,12 @@ Person ||--}o MedicalEvent : "has medical history"
 
 | Name | Cardinality: | Type | Description |
 | --- | --- | --- | --- |
+| **[in location](#in location)** | <sub>0..1</sub> | [Place](#place) |  |
+| **Inherited from:&nbsp;[Event](#event)** |  |  |  |
 | **[ended at time](#ended at time)** | <sub>0..1</sub> | date |  |
 | **[is current](#is current)** | <sub>0..1</sub> | boolean |  |
 | **[metadata](#metadata)** | <sub>0..1</sub> | [AnyObject](#anyobject) | Example of a slot that has an unconstrained range |
 | **[started at time](#started at time)** | <sub>0..1</sub> | date |  |
-| **[in location](#in location)** | <sub>0..1</sub> | [Place](#place) |  |
 
 #### Parents
 
@@ -790,9 +793,10 @@ Person ||--}o MedicalEvent : "has medical history"
 
 | Name | Cardinality: | Type | Description |
 | --- | --- | --- | --- |
+| **[ceo](#company__ceo)** | <sub>0..1</sub> | [Person](#person) |  |
+| **Inherited from:&nbsp;[Organization](#organization)** |  |  |  |
 | **[id](#id)** | <sub>1..1</sub> | string |  |
 | **[name](#name)** | <sub>0..1</sub> | string |  |
-| **[ceo](#company__ceo)** | <sub>0..1</sub> | [Person](#person) |  |
 | **Mixin:&nbsp;[HasAliases](#hasaliases)** |  |  |  |
 | **[aliases](#hasaliases__aliases)** | <sub>0..\*</sub> | string |  |
 
@@ -873,6 +877,7 @@ MedicalEvent ||--|o ProcedureConcept : "procedure"
 
 | Name | Cardinality: | Type | Description |
 | --- | --- | --- | --- |
+| **Inherited from:&nbsp;[Concept](#concept)** |  |  |  |
 | **[id](#id)** | <sub>1..1</sub> | string |  |
 | **[name](#name)** | <sub>0..1</sub> | string |  |
 | **[in code system](#in code system)** | <sub>0..1</sub> | [CodeSystem](#codesystem) |  |
@@ -1000,11 +1005,12 @@ Person ||--}o MedicalEvent : "has medical history"
 
 | Name | Cardinality: | Type | Description |
 | --- | --- | --- | --- |
+| **[married to](#married to)** | <sub>0..1</sub> | [Person](#person) |  |
+| **Inherited from:&nbsp;[Event](#event)** |  |  |  |
 | **[ended at time](#ended at time)** | <sub>0..1</sub> | date |  |
 | **[is current](#is current)** | <sub>0..1</sub> | boolean |  |
 | **[metadata](#metadata)** | <sub>0..1</sub> | [AnyObject](#anyobject) | Example of a slot that has an unconstrained range |
 | **[started at time](#started at time)** | <sub>0..1</sub> | date |  |
-| **[married to](#married to)** | <sub>0..1</sub> | [Person](#person) |  |
 | **Mixin:&nbsp;[WithLocation](#withlocation)** |  |  |  |
 | **[in location](#in location)** | <sub>0..1</sub> | [Place](#place) |  |
 
@@ -1065,13 +1071,14 @@ ProcedureConcept ||--|o CodeSystem : "in code system"
 
 | Name | Cardinality: | Type | Description |
 | --- | --- | --- | --- |
+| **[diagnosis](#diagnosis)** | <sub>0..1</sub> | [DiagnosisConcept](#diagnosisconcept) |  |
+| **[in location](#in location)** | <sub>0..1</sub> | [Place](#place) |  |
+| **[procedure](#procedure)** | <sub>0..1</sub> | [ProcedureConcept](#procedureconcept) |  |
+| **Inherited from:&nbsp;[Event](#event)** |  |  |  |
 | **[ended at time](#ended at time)** | <sub>0..1</sub> | date |  |
 | **[is current](#is current)** | <sub>0..1</sub> | boolean |  |
 | **[metadata](#metadata)** | <sub>0..1</sub> | [AnyObject](#anyobject) | Example of a slot that has an unconstrained range |
 | **[started at time](#started at time)** | <sub>0..1</sub> | date |  |
-| **[diagnosis](#diagnosis)** | <sub>0..1</sub> | [DiagnosisConcept](#diagnosisconcept) |  |
-| **[in location](#in location)** | <sub>0..1</sub> | [Place](#place) |  |
-| **[procedure](#procedure)** | <sub>0..1</sub> | [ProcedureConcept](#procedureconcept) |  |
 
 #### Parents
 
@@ -1163,6 +1170,7 @@ ProcedureConcept ||--|o CodeSystem : "in code system"
 
 | Name | Cardinality: | Type | Description |
 | --- | --- | --- | --- |
+| **Inherited from:&nbsp;[Concept](#concept)** |  |  |  |
 | **[id](#id)** | <sub>1..1</sub> | string |  |
 | **[name](#name)** | <sub>0..1</sub> | string |  |
 | **[in code system](#in code system)** | <sub>0..1</sub> | [CodeSystem](#codesystem) |  |
@@ -1228,8 +1236,10 @@ SubSubClass2 ||--|o ClassWithSpaces : "slot with space 2"
 
 | Name | Cardinality: | Type | Description |
 | --- | --- | --- | --- |
-| **[slot with space 1](#classwithspaces__slot_with_space_1)** | <sub>0..1</sub> | string |  |
+| **Inherited from:&nbsp;[SubclassTest](#subclasstest)** |  |  |  |
 | **[slot with space 2](#subclasstest__slot_with_space_2)** | <sub>0..1</sub> | [ClassWithSpaces](#classwithspaces) |  |
+| **Inherited from:&nbsp;[ClassWithSpaces](#classwithspaces)** |  |  |  |
+| **[slot with space 1](#classwithspaces__slot_with_space_1)** | <sub>0..1</sub> | string |  |
 
 #### Parents
 
@@ -1378,8 +1388,9 @@ SubclassTest ||--|o ClassWithSpaces : "slot with space 2"
 
 | Name | Cardinality: | Type | Description |
 | --- | --- | --- | --- |
-| **[slot with space 1](#classwithspaces__slot_with_space_1)** | <sub>0..1</sub> | string |  |
 | **[slot with space 2](#subclasstest__slot_with_space_2)** | <sub>0..1</sub> | [ClassWithSpaces](#classwithspaces) |  |
+| **Inherited from:&nbsp;[ClassWithSpaces](#classwithspaces)** |  |  |  |
+| **[slot with space 1](#classwithspaces__slot_with_space_1)** | <sub>0..1</sub> | string |  |
 
 #### Parents
 
@@ -1414,8 +1425,10 @@ TubSubClass1 ||--|o ClassWithSpaces : "slot with space 2"
 
 | Name | Cardinality: | Type | Description |
 | --- | --- | --- | --- |
-| **[slot with space 1](#classwithspaces__slot_with_space_1)** | <sub>0..1</sub> | string |  |
+| **Inherited from:&nbsp;[SubclassTest](#subclasstest)** |  |  |  |
 | **[slot with space 2](#subclasstest__slot_with_space_2)** | <sub>0..1</sub> | [ClassWithSpaces](#classwithspaces) |  |
+| **Inherited from:&nbsp;[ClassWithSpaces](#classwithspaces)** |  |  |  |
+| **[slot with space 1](#classwithspaces__slot_with_space_1)** | <sub>0..1</sub> | string |  |
 
 #### Parents
 
