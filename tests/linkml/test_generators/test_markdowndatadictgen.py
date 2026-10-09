@@ -124,6 +124,8 @@ classes:
       code: {}
   Child:
     is_a: Base
+    attributes:
+      extra: {}
 """
 
 
@@ -141,8 +143,8 @@ def test_attribute_of_ancestor_mixin_links_to_slots_table_anchor(tmp_path):
     assert "[Child](#child)" in created_at_row
 
 
-def test_mixin_attributes_follow_own_attributes_under_a_subheader(tmp_path):
-    """Attributes that come from a mixin are listed after the others, under a "Mixin: <name>" row."""
+def test_attributes_are_grouped_as_own_then_inherited_then_mixin(tmp_path):
+    """Own attributes come first, then each parent's under "Inherited from", then each mixin's under "Mixin"."""
     schema_path = tmp_path / "mixin_links.yaml"
     schema_path.write_text(MIXIN_SCHEMA)
 
@@ -153,10 +155,12 @@ def test_mixin_attributes_follow_own_attributes_under_a_subheader(tmp_path):
     header = rows.index("| Name | Cardinality: | Type | Description |")
     names = [row.split(" | ")[0].removeprefix("| ") for row in rows[header + 2 :]]
 
-    assert "[code](#base__code)" in names[0]
-    assert names[1] == "**Mixin:&nbsp;[Timestamped](#timestamped)**"
-    assert "[created_at](#timestamped__created_at)" in names[2]
-    assert len(names) == 3
+    assert "[extra](#child__extra)" in names[0]
+    assert names[1] == "**Inherited from:&nbsp;[Base](#base)**"
+    assert "[code](#base__code)" in names[2]
+    assert names[3] == "**Mixin:&nbsp;[Timestamped](#timestamped)**"
+    assert "[created_at](#timestamped__created_at)" in names[4]
+    assert len(names) == 5
 
 
 @pytest.mark.network

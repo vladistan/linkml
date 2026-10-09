@@ -1103,9 +1103,11 @@ class MarkdownDataDictGen(Generator):
             # Create link to slot in comprehensive slots table
             slot_link_text = self._slots_table_link(slot, cls)
 
-            # Slots that come from a mixin go in a section of their own
+            # Slots that come from a parent class or a mixin go in a section of their own
             origin = self._slot_origin_class(slot, cls)
-            mixin = origin if origin and origin != cls.name and self._schema_view.get_class(origin).mixin else None
+            group = None
+            if origin and origin != cls.name:
+                group = ("mixin" if self._schema_view.get_class(origin).mixin else "inherited", origin)
 
             # Add source styling (inherited, from mixin, etc.)
             if source_info["source"] == "parent":
@@ -1122,33 +1124,36 @@ class MarkdownDataDictGen(Generator):
                     "Type": self.class_type_link(slot.range),
                     "Description": slot.description if slot.description else "",
                     "_slot_name": slot.name,  # Keep original name for sorting
-                    "_mixin": mixin,
+                    "_group": group,
                 }
             )
 
-        # Custom sort: parents, mixins, own, then alphabetical within each group
+        # Sort so that priority slots come first, then alphabetically within each group
         attributes.sort(key=self._create_slot_sort_key(cls))
 
-        # Own and inherited attributes first, then one subheader row per mixin followed by its attributes
-        rows = [attr for attr in attributes if not attr["_mixin"]]
-        for mixin_name in self._schema_view.class_ancestors(cls.name):
-            mixin_rows = [attr for attr in attributes if attr["_mixin"] == mixin_name]
-            if mixin_rows:
-                rows.append(
-                    {
-                        # &nbsp; keeps the label and the mixin name on one line in a narrow first column
-                        "Name": f"**Mixin:&nbsp;{self.class_link(mixin_name)}**",
-                        "Cardinality:": "",
-                        "Type": "",
-                        "Description": "",
-                    }
-                )
-                rows.extend(mixin_rows)
+        # The class's own attributes first. Then a subheader row per parent class, nearest first, followed
+        # by the attributes inherited from it. Then the same for each mixin.
+        rows = [attr for attr in attributes if not attr["_group"]]
+        ancestors = self._schema_view.class_ancestors(cls.name)
+        for kind, label in (("inherited", "Inherited from"), ("mixin", "Mixin")):
+            for ancestor in ancestors:
+                group_rows = [attr for attr in attributes if attr["_group"] == (kind, ancestor)]
+                if group_rows:
+                    rows.append(
+                        {
+                            # &nbsp; keeps the label and the class name on one line in a narrow first column
+                            "Name": f"**{label}:&nbsp;{self.class_link(ancestor)}**",
+                            "Cardinality:": "",
+                            "Type": "",
+                            "Description": "",
+                        }
+                    )
+                    rows.extend(group_rows)
 
         # Remove the private fields before creating table
         for row in rows:
             row.pop("_slot_name", None)
-            row.pop("_mixin", None)
+            row.pop("_group", None)
 
         return MarkdownTable(rows).get_markdown()
 
