@@ -650,44 +650,38 @@ class MarkdownDataDictGen(Generator):
                 for induced in self._collect_all_class_slots(cls):
                     classes_using.setdefault(self._schema_slot_name(induced, cls), set()).add(cls.name)
 
+            # Create anchor for linking from class attribute tables
+            def make_anchor(name: str) -> str:
+                if self.anchor_style == "mkdocs":
+                    return name.lower()
+                else:
+                    return camelcase(name)
+
+            # Slots that agree on name, description, range and cardinality share one row.
+            # A class narrows a slot with slot_usage, which adds a slot per class. The merged row
+            # keeps one anchor for each merged slot, so links from the class tables still resolve.
+            rows: dict[tuple, dict] = {}
+            for slot in slots:
+                slot_name = display_name(slot)
+                desc = slot.description.strip() if slot.description else ""
+                range_display = self.class_type_link(slot.range) if slot.range else ""
+                cardinality = self.predicate_cardinality(slot)
+                key = (slot_name, desc, range_display, cardinality)
+                row = rows.setdefault(key, {"anchors": [], "classes": set()})
+                row["anchors"].append(make_anchor(slot.name))
+                row["classes"] |= classes_using.get(slot.name, set())
+
             # Build table data
             table_data = []
-            for slot in slots:
-                classes_using_slot = classes_using.get(slot.name, set())
-
-                # Format used by as comma-separated links
-                used_by_links = ", ".join([self.class_link(cls_name) for cls_name in sorted(classes_using_slot)])
-                if not used_by_links:
-                    used_by_links = ""
-
-                # Format slot name with anchor
-
-                slot_name = display_name(slot)
-
-                # Create anchor for linking from class attribute tables
-                def make_anchor(name: str) -> str:
-                    if self.anchor_style == "mkdocs":
-                        return name.lower()
-                    else:
-                        return camelcase(name)
-
-                anchor = make_anchor(slot.name)
-                # Add HTML anchor tag before the slot name, with description underneath (not bold)
-                name_with_anchor = f'<a id="{anchor}"></a>**{slot_name}**'
-                if slot.description:
-                    desc = slot.description.strip()
+            for (slot_name, desc, range_display, cardinality), row in rows.items():
+                used_by_links = ", ".join(self.class_link(cls_name) for cls_name in sorted(row["classes"]))
+                # Add HTML anchor tags before the slot name, with description underneath (not bold)
+                name_with_anchor = "".join(f'<a id="{anchor}"></a>' for anchor in row["anchors"]) + f"**{slot_name}**"
+                if desc:
                     # Add description on new line without bold
                     name_with_anchor += f"<br/>{desc}"
-
-                # Get range/type
-                range_display = self.class_type_link(slot.range) if slot.range else ""
-
-                # Get cardinality
-                cardinality = self.predicate_cardinality(slot)
-
                 # Combine cardinality and range on separate lines
                 type_info = f"{cardinality}<br/>{range_display}" if range_display else cardinality
-
                 table_data.append({"Name": name_with_anchor, "Cardinality/Range": type_info, "Used By": used_by_links})
 
             # Create and add the table
