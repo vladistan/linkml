@@ -650,13 +650,6 @@ class MarkdownDataDictGen(Generator):
                 for induced in self._collect_all_class_slots(cls):
                     classes_using.setdefault(self._schema_slot_name(induced, cls), set()).add(cls.name)
 
-            # Create anchor for linking from class attribute tables
-            def make_anchor(name: str) -> str:
-                if self.anchor_style == "mkdocs":
-                    return name.lower()
-                else:
-                    return camelcase(name)
-
             # Slots that agree on name, description, range and cardinality share one row.
             # A class narrows a slot with slot_usage, which adds a slot per class. The merged row
             # keeps one anchor for each merged slot, so links from the class tables still resolve.
@@ -672,7 +665,7 @@ class MarkdownDataDictGen(Generator):
                 cardinality = self.predicate_cardinality(slot)
                 key = (slot_name, desc, range_display, cardinality)
                 row = rows.setdefault(key, {"anchors": [], "classes": set()})
-                row["anchors"].append(make_anchor(slot.name))
+                row["anchors"].append(self._slot_anchor(slot.name))
                 row["classes"] |= classes_using.get(slot.name, set())
 
             # Build table data
@@ -1396,11 +1389,17 @@ class MarkdownDataDictGen(Generator):
                 return ancestor
         return None
 
+    def _slot_anchor(self, name: str) -> str:
+        """Return the anchor of a slot row.
+
+        The prefix keeps it apart from the anchor of a class or enum of the same name.
+        """
+        return "slot-" + (name.lower() if self.anchor_style == "mkdocs" else camelcase(name))
+
     def _slots_table_link(self, slot: SlotDefinition, cls: ClassDefinition) -> str:
         """Link a class's slot to its row in the Slots table."""
         target = self._schema_slot_name(slot, cls)
-        anchor = target.lower() if self.anchor_style == "mkdocs" else camelcase(target)
-        return f"[{slot.name}](#{anchor})"
+        return f"[{slot.name}](#{self._slot_anchor(target)})"
 
     def _create_slot_sort_key(self, cls: ClassDefinition) -> Callable[[dict], tuple]:
         """Create sort key for slots: priority (id/name/description), then source, rank, alphabetical."""
@@ -1589,7 +1588,7 @@ class MarkdownDataDictGen(Generator):
             link_ref = make_anchor(link_name)
         elif isinstance(obj, SlotDefinition):
             link_name = obj.name
-            link_ref = make_anchor(obj.name)
+            link_ref = self._slot_anchor(obj.name)
         elif isinstance(obj, EnumDefinition):
             link_name = camelcase(obj.name)
             link_ref = make_anchor(link_name)
