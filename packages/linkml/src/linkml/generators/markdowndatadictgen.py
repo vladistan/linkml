@@ -654,13 +654,18 @@ class MarkdownDataDictGen(Generator):
 
             # Classes using each slot, keyed by the slot's name in self.schema
             classes_using: dict[str, set[str]] = {}
+            # The induced slot of one user, which carries the cardinality that the class tables show.
+            induced_by_name: dict[str, SlotDefinition] = {}
             for cls in self.schema.classes.values():
                 for induced in self._collect_all_class_slots(cls):
-                    classes_using.setdefault(self._schema_slot_name(induced, cls), set()).add(cls.name)
+                    schema_name = self._schema_slot_name(induced, cls)
+                    classes_using.setdefault(schema_name, set()).add(cls.name)
+                    induced_by_name.setdefault(schema_name, induced)
 
-            # Slots that agree on name, description, range and cardinality share one row.
-            # A class narrows a slot with slot_usage, which adds a slot per class. The merged row
-            # keeps one anchor for each merged slot, so links from the class tables still resolve.
+            # Slots that agree on name, range and cardinality share one row. They can differ in
+            # wording only. A class narrows a slot with slot_usage, which adds a slot per class. The
+            # merged row keeps one anchor for each merged slot, so links from the class tables still
+            # resolve. The row shows the description of the base slot; the class tables show the rest.
             # A base slot that every class narrows has no users. Its row adds nothing, so skip it.
             names_with_users = {display_name(s) for s in slots if classes_using.get(s.name)}
             rows: dict[tuple, dict] = {}
@@ -668,17 +673,24 @@ class MarkdownDataDictGen(Generator):
                 slot_name = display_name(slot)
                 if not classes_using.get(slot.name) and slot_name in names_with_users:
                     continue
-                desc = slot.description.strip() if slot.description else ""
-                range_display = self.class_type_link(slot.range) if slot.range else ""
-                cardinality = self.predicate_cardinality(slot)
-                key = (slot_name, desc, range_display, cardinality)
-                row = rows.setdefault(key, {"anchors": [], "classes": set()})
+                # The induced slot has the cardinality of the class tables. The schema slot can lose a
+                # slot_usage that relaxes a required slot.
+                shown = induced_by_name.get(slot.name, slot)
+                range_display = self.class_type_link(shown.range) if shown.range else ""
+                cardinality = self.predicate_cardinality(shown)
+                key = (slot_name, range_display, cardinality)
+                row = rows.setdefault(key, {"anchors": [], "classes": set(), "desc": ""})
                 row["anchors"].append(self._slot_anchor(slot.name))
                 row["classes"] |= classes_using.get(slot.name, set())
+                if not row["desc"]:
+                    base = self.schema.slots.get(slot_name)
+                    source = base if base is not None else slot
+                    row["desc"] = source.description.strip() if source.description else ""
 
             # Build table data
             table_data = []
-            for (slot_name, desc, range_display, cardinality), row in rows.items():
+            for (slot_name, range_display, cardinality), row in rows.items():
+                desc = row["desc"]
                 used_by_links = ", ".join(self.class_link(cls_name) for cls_name in sorted(row["classes"]))
                 # Add HTML anchor tags before the slot name, with description underneath (not bold)
                 name_with_anchor = "".join(f'<a id="{anchor}"></a>' for anchor in row["anchors"]) + f"**{slot_name}**"
