@@ -334,8 +334,14 @@ class ClassRelationship(pydantic.BaseModel):
         return (self.base, self.derived, self.relationship_type) == (other.base, other.derived, other.relationship_type)
 
 
+# Mermaid style of the class that a per-class diagram is about.
+_FOCUS_STYLE = "fill:#fde68a,stroke:#b45309,stroke-width:3px"
+
+
 class ClassDiagram(pydantic.BaseModel):
     relationships: set[ClassRelationship] = set({})
+    # The class to highlight, when the diagram belongs to one class section.
+    focus: str | None = None
 
     def add_relationship(self, base: str, derived: str, relationship_type: str = "inheritance") -> None:
         self.relationships |= {ClassRelationship(base=base, derived=derived, relationship_type=relationship_type)}
@@ -344,7 +350,8 @@ class ClassDiagram(pydantic.BaseModel):
         # Sort relationships for deterministic output
         sorted_rels = sorted(self.relationships, key=lambda r: (r.relationship_type, r.base, r.derived))
         rels = "\n".join([str(r) for r in sorted_rels])
-        return f"classDiagram\n{rels}\n"
+        highlight = f"style {_sanitize_class_name_for_mermaid(self.focus)} {_FOCUS_STYLE}\n" if self.focus else ""
+        return f"classDiagram\n{rels}\n{highlight}"
 
 
 @dataclass
@@ -485,7 +492,8 @@ class MarkdownDataDictGen(Generator):
             self.para(
                 "A many-to-many link appears as two one-to-many lines that meet at an association class. "
                 "In the class diagram, a solid line with a hollow triangle joins a parent class to a class "
-                "that inherits from it (`is_a`). A dashed arrow joins a class to a mixin that it uses."
+                "that inherits from it (`is_a`). A dashed arrow joins a class to a mixin that it uses. "
+                "In the diagram of a class section, the class itself has a yellow fill."
             )
         )
         items.append(self._diagram_renderer.render(_CLASS_LEGEND_SOURCE, diagram_name="class_diagram_legend"))
@@ -825,7 +833,7 @@ class MarkdownDataDictGen(Generator):
 
     def local_class_diagram(self, cls: ClassDefinition) -> ClassDiagram:
         """Generate a local class diagram showing relationships for a specific class."""
-        class_diagram = ClassDiagram()
+        class_diagram = ClassDiagram(focus=cls.name)
 
         # Add inheritance relationships (ancestors)
         self._add_ancestor_relationships(cls, class_diagram)
@@ -1092,6 +1100,13 @@ class MarkdownDataDictGen(Generator):
             erd_gen = self._get_per_class_erd_generator()
             erd_classes.append(cls.name)
             diagram = erd_gen.serialize_classes(erd_classes, follow_references=False, max_hops=0)
+            # The generator wraps the diagram in a code fence. The style line goes inside it.
+            style = f"style {cls.name} {_FOCUS_STYLE}"
+            body = diagram.rstrip("\n")
+            if body.endswith("```"):
+                diagram = body[:-3].rstrip("\n") + f"\n{style}\n```\n"
+            else:
+                diagram = body + f"\n{style}\n"
             diagram_name = f"class_{cls.name.lower()}_erd"
             items.append(self._diagram_renderer.render(diagram, diagram_name=diagram_name))
         elif children or cls.is_a:
