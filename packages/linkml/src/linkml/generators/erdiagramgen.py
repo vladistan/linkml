@@ -449,7 +449,13 @@ class ERDiagramGenerator(Generator):
             right_cardinality=Cardinality(
                 required=slot.required is True, multivalued=slot.multivalued is True, is_left=True
             ),
-            left_cardinality=Cardinality(is_left=False),
+            # A single-valued slot is a reference that many owners can share, so the owner
+            # side is "zero or more". A multivalued slot holds a list, so it keeps "exactly one".
+            left_cardinality=(
+                Cardinality(is_left=False)
+                if slot.multivalued is True
+                else Cardinality(required=False, multivalued=True, is_left=True)
+            ),
         )
         second_entity_name = (
             sv.get_class(slot.range).name if self.preserve_names else camelcase(sv.get_class(slot.range).name)
