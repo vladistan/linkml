@@ -1,5 +1,5 @@
 @field_validator('{{name}}')
-    def pattern_{{name}}(cls, v):
+    def pattern_{{name}}(cls, v: Any) -> Any:
         pattern=re.compile(r"{{pattern}}")
         if isinstance(v, list):
             for element in v:
