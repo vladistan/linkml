@@ -6,11 +6,11 @@
 <link rel="index" title="Index" href="../genindex.html"><link rel="search" title="Search" href="../search.html"><link rel="next" title="Type designators" href="type-designators.html"><link rel="prev" title="Inlining objects" href="inlining.html">
         <link rel="prefetch" href="https://linkml.io/uploads/linkml-logo_color.png" as="image">
 
-    <link rel="shortcut icon" href="https://linkml.io/uploads/linkml-logo_color-no-words.png"><!-- Generated with Sphinx 8.2.3 and Furo 2025.09.25 -->
+    <link rel="shortcut icon" href="https://linkml.io/uploads/linkml-logo_color-no-words.png"><!-- Generated with Sphinx 8.2.3 and Furo 2025.12.19 -->
         <title>Adding constraints and rules - linkml documentation</title>
       <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=d111a655" />
-    <link rel="stylesheet" type="text/css" href="../_static/styles/furo.css?v=580074bf" />
-    <link rel="stylesheet" type="text/css" href="../_static/mystnb.8ecb98da25f57f5357bf6f572d296f466b2cfe2517ffebfabe82451661e28f02.css" />
+    <link rel="stylesheet" type="text/css" href="../_static/styles/furo.css?v=7bdb33bb" />
+    <link rel="stylesheet" type="text/css" href="../_static/mystnb.11b39860a7a0cbfd473a3ad8a317855267ff0bd372690045ca344a6b62be495e.css" />
     <link rel="stylesheet" type="text/css" href="../_static/plot_directive.css" />
     <link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=95c83b7e" />
     <link rel="stylesheet" type="text/css" href="../_static/styles/furo-extensions.css?v=8dab3a3b" />
@@ -250,6 +250,8 @@
 <li class="toctree-l2"><a class="reference internal" href="../generators/json-schema.html">JSON Schema</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../generators/protobuf.html">ProtoBuf</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../generators/graphql.html">GraphQL</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../generators/openapi.html">OpenAPI</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../generators/ossie.html">Ossie</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../generators/jsonld-context.html">JSON-LD Contexts</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../generators/jsonld.html">JSON-LD</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../generators/rdf.html">RDF</a></li>
@@ -265,10 +267,14 @@
 <li class="toctree-l2"><a class="reference internal" href="../generators/python.html">Python</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../generators/pydantic.html">Pydantic</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../generators/java.html">Java</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../generators/golang.html">Go</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../generators/typescript.html">Typescript</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../generators/rust.html">Rust</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../generators/sqltable.html">SQL DDL</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../generators/sqlalchemy.html">SQL Alchemy</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../generators/sqlvalidation.html">SQL Validation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../generators/bigquery.html">BigQuery DDL</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../generators/typedb.html">TypeDB / TypeQL</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../generators/linkml.html">LinkML Generators</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../generators/prefixmap.html">Prefix Generator</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../generators/sssom.html">SSSOM</a></li>
@@ -277,6 +283,7 @@
 <li class="toctree-l2"><a class="reference internal" href="../generators/csv.html">CSV</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../generators/yaml.html">Yaml</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../generators/pandera.html">Pandera</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../generators/dashboard.html">Generator Feature Dashboard</a></li>
 <li class="toctree-l2 has-children"><a class="reference internal" href="../generators/common/index.html">Common</a><input aria-label="Toggle navigation of Common" class="toctree-checkbox" id="toctree-checkbox-5" name="toctree-checkbox-5" role="switch" type="checkbox"/><label for="toctree-checkbox-5"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
 <li class="toctree-l3"><a class="reference internal" href="../generators/common/build.html">Build</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../generators/common/lifecycle.html">Lifecycle</a></li>
@@ -298,6 +305,7 @@
 <li class="toctree-l2"><a class="reference internal" href="../howtos/generate-ai-prompts.html">How to Generate AI prompts</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../howtos/deprecating-elements.html">Deprecating elements while maintaining PURLs and other URIs</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../howtos/ontologies-as-values.html">Using ontology terms as values in data</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../howtos/implements-instantiates-guide.html">Implements vs Instantiates vs Inheritance: A Best Practices Guide</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../howtos/skip-logic.html">How to implement skip logic in LinkML</a></li>
 </ul>
 </li>
@@ -307,9 +315,15 @@
 <li class="toctree-l1 has-children"><a class="reference internal" href="../get-involved/index.html">Get Involved</a><input aria-label="Toggle navigation of Get Involved" class="toctree-checkbox" id="toctree-checkbox-7" name="toctree-checkbox-7" role="switch" type="checkbox"/><label for="toctree-checkbox-7"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
 <li class="toctree-l2"><a class="reference internal" href="../get-involved/Community-Meetings.html">Community Meetings</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../get-involved/workshops-and-presentations.html">Workshops and Presentations</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../get-involved/office-hours.html">Monthly LinkML Office Hours</a></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../get-involved/symposium-2026.html">Virtual LinkML Symposium 2026</a><input aria-label="Toggle navigation of Virtual LinkML Symposium 2026" class="toctree-checkbox" id="toctree-checkbox-8" name="toctree-checkbox-8" role="switch" type="checkbox"/><label for="toctree-checkbox-8"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l3"><a class="reference internal" href="../get-involved/symposium-2026-schedule.html">Symposium 2026 Schedule</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../get-involved/symposium-2026-abstracts.html">Symposium 2026 Abstracts</a></li>
 </ul>
 </li>
-<li class="toctree-l1 has-children"><a class="reference internal" href="../faq/index.html">FAQ</a><input aria-label="Toggle navigation of FAQ" class="toctree-checkbox" id="toctree-checkbox-8" name="toctree-checkbox-8" role="switch" type="checkbox"/><label for="toctree-checkbox-8"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+</ul>
+</li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../faq/index.html">FAQ</a><input aria-label="Toggle navigation of FAQ" class="toctree-checkbox" id="toctree-checkbox-9" name="toctree-checkbox-9" role="switch" type="checkbox"/><label for="toctree-checkbox-9"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
 <li class="toctree-l2"><a class="reference internal" href="../faq/general.html">FAQ: General</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../faq/why-linkml.html">FAQ: Why LinkML</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../faq/modeling.html">FAQ: Modeling</a></li>
@@ -323,15 +337,16 @@
 </ul>
 <p class="caption" role="heading"><span class="caption-text">Schema Developers Guide:</span></p>
 <ul>
-<li class="toctree-l1 has-children"><a class="reference internal" href="../cli/index.html">CLI</a><input aria-label="Toggle navigation of CLI" class="toctree-checkbox" id="toctree-checkbox-9" name="toctree-checkbox-9" role="switch" type="checkbox"/><label for="toctree-checkbox-9"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../cli/index.html">CLI</a><input aria-label="Toggle navigation of CLI" class="toctree-checkbox" id="toctree-checkbox-10" name="toctree-checkbox-10" role="switch" type="checkbox"/><label for="toctree-checkbox-10"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
 <li class="toctree-l2"><a class="reference internal" href="../cli/linkml.html"><code class="docutils literal notranslate"><span class="pre">linkml</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="../cli/config.html"><code class="docutils literal notranslate"><span class="pre">linkml</span> <span class="pre">config</span></code></a></li>
 <li class="toctree-l2"><a class="reference internal" href="../cli/generate.html"><code class="docutils literal notranslate"><span class="pre">linkml</span> <span class="pre">generate</span></code></a></li>
 <li class="toctree-l2"><a class="reference internal" href="../cli/lint.html"><code class="docutils literal notranslate"><span class="pre">linkml</span> <span class="pre">lint</span></code></a></li>
 <li class="toctree-l2"><a class="reference internal" href="../cli/validate.html"><code class="docutils literal notranslate"><span class="pre">linkml</span> <span class="pre">validate</span></code></a></li>
 <li class="toctree-l2"><a class="reference internal" href="../cli/entrypoints.html">Entrypoints</a></li>
 </ul>
 </li>
-<li class="toctree-l1 has-children"><a class="reference internal" href="../developers/index.html">Schema Developers Guide</a><input aria-label="Toggle navigation of Schema Developers Guide" class="toctree-checkbox" id="toctree-checkbox-10" name="toctree-checkbox-10" role="switch" type="checkbox"/><label for="toctree-checkbox-10"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../developers/index.html">Schema Developers Guide</a><input aria-label="Toggle navigation of Schema Developers Guide" class="toctree-checkbox" id="toctree-checkbox-11" name="toctree-checkbox-11" role="switch" type="checkbox"/><label for="toctree-checkbox-11"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
 <li class="toctree-l2"><a class="reference internal" href="../developers/notebooks.html">Jupyter Notebooks</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../developers/manipulating-schemas.html">Manipulating Schemas</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../developers/manage-releases.html">How to Manage Releases of your LinkML Schema</a></li>
@@ -344,21 +359,25 @@
 <li class="toctree-l2"><a class="reference internal" href="../developers/tool-developer-guide.html">Tool Implementer Guide</a></li>
 </ul>
 </li>
-<li class="toctree-l1 has-children"><a class="reference internal" href="../code/index.html">Code</a><input aria-label="Toggle navigation of Code" class="toctree-checkbox" id="toctree-checkbox-11" name="toctree-checkbox-11" role="switch" type="checkbox"/><label for="toctree-checkbox-11"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../code/index.html">Code</a><input aria-label="Toggle navigation of Code" class="toctree-checkbox" id="toctree-checkbox-12" name="toctree-checkbox-12" role="switch" type="checkbox"/><label for="toctree-checkbox-12"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
 <li class="toctree-l2"><a class="reference internal" href="../code/metamodel.html">MetaModel</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../code/utils.html">Utils</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../code/validator.html">Validator</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../code/deprecation.html">Deprecation Log</a></li>
 </ul>
 </li>
+<li class="toctree-l1"><a class="reference internal" href="../config/index.html">Configuration</a></li>
 </ul>
 <p class="caption" role="heading"><span class="caption-text">Maintainers Guide:</span></p>
 <ul>
-<li class="toctree-l1 has-children"><a class="reference internal" href="../maintainers/index.html">Maintainers Guide</a><input aria-label="Toggle navigation of Maintainers Guide" class="toctree-checkbox" id="toctree-checkbox-12" name="toctree-checkbox-12" role="switch" type="checkbox"/><label for="toctree-checkbox-12"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../maintainers/index.html">Maintainers Guide</a><input aria-label="Toggle navigation of Maintainers Guide" class="toctree-checkbox" id="toctree-checkbox-13" name="toctree-checkbox-13" role="switch" type="checkbox"/><label for="toctree-checkbox-13"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
 <li class="toctree-l2"><a class="reference internal" href="../maintainers/contributing.html">Contribution Guidelines</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../maintainers/organization.html">GitHub Organization</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../maintainers/contributor-hierarchy.html">Contributor Hierarchy</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../maintainers/codeowners.html">CODEOWNERS</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../maintainers/deprecation.html">Deprecations</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../maintainers/code-of-conduct.html">Code of Conduct</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../maintainers/generator-governance.html">Generator and Validator Governance</a></li>
 </ul>
 </li>
 </ul>
@@ -402,9 +421,19 @@
           <section id="adding-constraints-and-rules">
 <h1>Adding constraints and rules<a class="headerlink" href="#adding-constraints-and-rules" title="Link to this heading">¶</a></h1>
 <p>In addition to the basic <a class="reference internal" href="slots.html"><span class="doc std std-doc">cardinality</span></a> constraints for slots, additional constraints can be specified</p>
-<section id="unique-key">
-<h2>Unique Key<a class="headerlink" href="#unique-key" title="Link to this heading">¶</a></h2>
-<p>A class can declare <a class="reference external" href="https://w3id.org/linkml/unique_keys">unique_keys</a>, a set of slots that are unique for members of that class.</p>
+<section id="unique-keys">
+<h2>Unique Keys<a class="headerlink" href="#unique-keys" title="Link to this heading">¶</a></h2>
+<p>A class can have “unique keys”, which uniquely identify instances of that class within a certain scope.</p>
+<p>Unless specified otherwise below, the uniqueness scope is that of the container (the multi-valued slot) that contains instances
+of the identified class. That is, when a multi-valued slot has a range set to a class that has one or more “unique keys”, there
+cannot be two instances with the same values for the keys throughout the entire list.</p>
+<p>Unique keys are inherited: if a class defines a unique key, the unique key’s constraints automatically apply to all the
+subclasses, if any.</p>
+<p>There are two types of “unique keys”: “compound keys” and “singular keys”.</p>
+<section id="compound-keys">
+<h3>Compound keys<a class="headerlink" href="#compound-keys" title="Link to this heading">¶</a></h3>
+<p>Compound keys are defined through the <a class="reference external" href="https://w3id.org/linkml/unique_keys">unique_keys</a> slot, which allows to list the set of
+slots whose combined values must be unique for members of the class.</p>
 <p>For example, a database of chemical entities may with to declare the tuple of atomic number and neutron number
 as a unique key for an isotope:</p>
 <div class="highlight-yaml notranslate"><div class="highlight"><pre><span></span><span class="w">  </span><span class="nt">ChemicalEntity</span><span class="p">:</span>
@@ -433,7 +462,73 @@ as a unique key for an isotope:</p>
 <span class="w">          </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">symbol</span>
 </pre></div>
 </div>
-<p><a class="reference external" href="https://w3id.org/linkml/identifier">identifier</a>s are special cases of unique keys.</p>
+<p>Note that a compound key may very well comprise only one slot (there is no obligation for the <code class="docutils literal notranslate"><span class="pre">unique_key_slots</span></code> to list more than
+one slot). However, such a key would still be considered, as far as this documentation is concerned, a <em>compound</em> key, to
+distinguish it from a “singular unique key” (described below).</p>
+</section>
+<section id="singular-keys">
+<h3>Singular keys<a class="headerlink" href="#singular-keys" title="Link to this heading">¶</a></h3>
+<p>“Singular keys” have the additional constraints, compared to “compound keys”, that:</p>
+<ul class="simple">
+<li><p>there can be only one such key in any given class;</p></li>
+<li><p>they are automatically <em>required</em>, even if the slot holding them is not explicitly marked as such.</p></li>
+</ul>
+<p>Singular keys are required for <a class="reference internal" href="inlining.html"><span class="std std-doc">inlining as a dictionary</span></a>.</p>
+<p>There are two types of singular keys: “singular unique keys” and “identifiers“.</p>
+<section id="singular-unique-keys">
+<h4>Singular unique keys<a class="headerlink" href="#singular-unique-keys" title="Link to this heading">¶</a></h4>
+<p>A “singular unique key” is defined by marking a slot with <a class="reference external" href="https://w3id.org/linkml/key"><code class="docutils literal notranslate"><span class="pre">key:</span> <span class="pre">true</span></code></a>. The slot marked as such is
+known as the “key slot” of the class that holds it.</p>
+<p>Be mindful of the difference between a “singular unique key” and a “compound key” that happens to comprise only one slot!
+Consider the following example:</p>
+<div class="highlight-yaml notranslate"><div class="highlight"><pre><span></span><span class="nt">slots</span><span class="p">:</span>
+<span class="w">  </span><span class="nt">name</span><span class="p">:</span>
+
+<span class="nt">classes</span><span class="p">:</span>
+<span class="w">  </span><span class="nt">Foo</span><span class="p">:</span>
+<span class="w">    </span><span class="nt">slots</span><span class="p">:</span>
+<span class="w">      </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">name</span>
+<span class="w">    </span><span class="nt">unique_keys</span><span class="p">:</span>
+<span class="w">      </span><span class="nt">the_key</span><span class="p">:</span>
+<span class="w">        </span><span class="nt">unique_key_slots</span><span class="p">:</span>
+<span class="w">          </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">name</span>
+</pre></div>
+</div>
+<p>which defines a <em>Foo</em> class that has a “compound unique key” comprising only the <code class="docutils literal notranslate"><span class="pre">name</span></code> slot, and this one:</p>
+<div class="highlight-yaml notranslate"><div class="highlight"><pre><span></span><span class="nt">slots</span><span class="p">:</span>
+<span class="w">  </span><span class="nt">name</span><span class="p">:</span>
+<span class="w">    </span><span class="nt">key</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">true</span>
+
+<span class="nt">classes</span><span class="p">:</span>
+<span class="w">  </span><span class="nt">Foo</span><span class="p">:</span>
+<span class="w">    </span><span class="nt">slots</span><span class="p">:</span>
+<span class="w">      </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">name</span>
+</pre></div>
+</div>
+<p>which defines a <em>Foo</em> class that has a “singular unique key” <code class="docutils literal notranslate"><span class="pre">name</span></code>.</p>
+<p>The unicity constraints in both cases are the same (there cannot be two instances of <em>Foo</em> with the same <code class="docutils literal notranslate"><span class="pre">name</span></code> within a given
+list), but:</p>
+<ul class="simple">
+<li><p>only in the second form is the <em>Foo</em> class eligible for <a class="reference internal" href="inlining.html"><span class="std std-doc">dict inlining</span></a>;</p></li>
+<li><p>in the second form the <code class="docutils literal notranslate"><span class="pre">name</span></code> slot is implicitly required, even without <code class="docutils literal notranslate"><span class="pre">required:</span> <span class="pre">true</span></code> (and in fact trying to explicitly make
+the slot optional with <code class="docutils literal notranslate"><span class="pre">required:</span> <span class="pre">false</span></code> would be ignored).</p></li>
+</ul>
+<p>Or in other words, marking a slot with <code class="docutils literal notranslate"><span class="pre">key:</span> <span class="pre">true</span></code> is <em>not</em> merely a syntactic sugar for a <code class="docutils literal notranslate"><span class="pre">unique_keys</span></code> definition with only
+one slot!</p>
+</section>
+<section id="identifiers">
+<h4>Identifiers<a class="headerlink" href="#identifiers" title="Link to this heading">¶</a></h4>
+<p>An “identifier” is defined by marking a slot with <a class="reference external" href="https://w3id.org/linkml/identifier"><code class="docutils literal notranslate"><span class="pre">identifier:</span> <span class="pre">true</span></code></a>. The slot marked as
+such is known as the “identifier slot” of the class that holds it.</p>
+<p>Identifiers have the additional constraint, compared to singular unique keys, that their value must be <em>globally</em> unique (there
+cannot be two instances with the same identifier anywhere). In other words, their uniqueness scope is global, instead of being
+limited to an enclosing container.</p>
+<p>The presence of an identifier is necessary to allow instances of a class to be <em>referenced</em> rather than <em>inlined</em>.</p>
+<p>(Note that, since (1) singular unique keys and identifiers are two subtypes of singular keys and (2) any given class can have
+only one singular key, it naturally follows that a class can have <em>either</em> a singular unique key <em>or</em> an identifier, but not
+both. Using simultaneously <code class="docutils literal notranslate"><span class="pre">key:</span> <span class="pre">true</span></code> and <code class="docutils literal notranslate"><span class="pre">identifier:</span> <span class="pre">true</span></code> on two slots of the same class is an error.)</p>
+</section>
+</section>
 </section>
 <section id="string-serialization">
 <h2>String serialization<a class="headerlink" href="#string-serialization" title="Link to this heading">¶</a></h2>
@@ -495,7 +590,14 @@ allows you to provide patterns in a more structured way, and to <em>reuse</em> s
 <span class="w">      </span><span class="nt">partial_match</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">false</span>
 </pre></div>
 </div>
-<p>You can use <a class="reference internal" href="../generators/linkml.html"><span class="doc std std-doc">gen-linkml</span></a> to expand these into structured patterns</p>
+<p>Generators that emit pattern constraints resolve structured patterns automatically. This
+resolution does not add a <code class="docutils literal notranslate"><span class="pre">pattern</span></code> to the actual schema definition.</p>
+<p>Python applications can obtain the effective regular expression without modifying the
+schema by using <code class="docutils literal notranslate"><span class="pre">SchemaView.resolve_pattern()</span></code> for a particular slot or type definition.
+<code class="docutils literal notranslate"><span class="pre">SchemaView.induced_slot()</span></code> and <code class="docutils literal notranslate"><span class="pre">SchemaView.induced_type()</span></code> also resolve structured
+patterns while applying inheritance and class-specific slot usage.</p>
+<p>The older <code class="docutils literal notranslate"><span class="pre">materialize_patterns</span></code> generator options are deprecated.
+<code class="docutils literal notranslate"><span class="pre">SchemaView.materialize_patterns()</span></code> is also deprecated because it mutates the schema.</p>
 </section>
 <section id="minimum-and-maximum-values">
 <h2>Minimum and Maximum values<a class="headerlink" href="#minimum-and-maximum-values" title="Link to this heading">¶</a></h2>
@@ -541,7 +643,7 @@ to write rules and expressions for more expressive constraints.</p>
         <div class="bottom-of-page">
           <div class="left-details">
             <div class="copyright">
-                Copyright &#169; 2021-2024, LinkML Authors
+                Copyright &#169; 2021-2026, LinkML Authors
             </div>
             Made with <a href="https://www.sphinx-doc.org/">Sphinx</a> and <a class="muted-link" href="https://pradyunsg.me">@pradyunsg</a>'s
             
@@ -568,7 +670,15 @@ to write rules and expressions for more expressive constraints.</p>
           <div class="toc-tree">
             <ul>
 <li><a class="reference internal" href="#">Adding constraints and rules</a><ul>
-<li><a class="reference internal" href="#unique-key">Unique Key</a></li>
+<li><a class="reference internal" href="#unique-keys">Unique Keys</a><ul>
+<li><a class="reference internal" href="#compound-keys">Compound keys</a></li>
+<li><a class="reference internal" href="#singular-keys">Singular keys</a><ul>
+<li><a class="reference internal" href="#singular-unique-keys">Singular unique keys</a></li>
+<li><a class="reference internal" href="#identifiers">Identifiers</a></li>
+</ul>
+</li>
+</ul>
+</li>
 <li><a class="reference internal" href="#string-serialization">String serialization</a></li>
 <li><a class="reference internal" href="#patterns">Patterns</a></li>
 <li><a class="reference internal" href="#structured-patterns">Structured patterns</a></li>

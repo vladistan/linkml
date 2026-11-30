@@ -6,11 +6,11 @@
 <link rel="index" title="Index" href="../genindex.html"><link rel="search" title="Search" href="../search.html"><link rel="next" title="GitHub Organization" href="organization.html"><link rel="prev" title="Maintainers Guide" href="index.html">
         <link rel="prefetch" href="https://linkml.io/uploads/linkml-logo_color.png" as="image">
 
-    <link rel="shortcut icon" href="https://linkml.io/uploads/linkml-logo_color-no-words.png"><!-- Generated with Sphinx 8.2.3 and Furo 2025.09.25 -->
+    <link rel="shortcut icon" href="https://linkml.io/uploads/linkml-logo_color-no-words.png"><!-- Generated with Sphinx 8.2.3 and Furo 2025.12.19 -->
         <title>Contribution Guidelines - linkml documentation</title>
       <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=d111a655" />
-    <link rel="stylesheet" type="text/css" href="../_static/styles/furo.css?v=580074bf" />
-    <link rel="stylesheet" type="text/css" href="../_static/mystnb.8ecb98da25f57f5357bf6f572d296f466b2cfe2517ffebfabe82451661e28f02.css" />
+    <link rel="stylesheet" type="text/css" href="../_static/styles/furo.css?v=7bdb33bb" />
+    <link rel="stylesheet" type="text/css" href="../_static/mystnb.11b39860a7a0cbfd473a3ad8a317855267ff0bd372690045ca344a6b62be495e.css" />
     <link rel="stylesheet" type="text/css" href="../_static/plot_directive.css" />
     <link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=95c83b7e" />
     <link rel="stylesheet" type="text/css" href="../_static/styles/furo-extensions.css?v=8dab3a3b" />
@@ -250,6 +250,8 @@
 <li class="toctree-l2"><a class="reference internal" href="../generators/json-schema.html">JSON Schema</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../generators/protobuf.html">ProtoBuf</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../generators/graphql.html">GraphQL</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../generators/openapi.html">OpenAPI</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../generators/ossie.html">Ossie</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../generators/jsonld-context.html">JSON-LD Contexts</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../generators/jsonld.html">JSON-LD</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../generators/rdf.html">RDF</a></li>
@@ -265,10 +267,14 @@
 <li class="toctree-l2"><a class="reference internal" href="../generators/python.html">Python</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../generators/pydantic.html">Pydantic</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../generators/java.html">Java</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../generators/golang.html">Go</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../generators/typescript.html">Typescript</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../generators/rust.html">Rust</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../generators/sqltable.html">SQL DDL</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../generators/sqlalchemy.html">SQL Alchemy</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../generators/sqlvalidation.html">SQL Validation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../generators/bigquery.html">BigQuery DDL</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../generators/typedb.html">TypeDB / TypeQL</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../generators/linkml.html">LinkML Generators</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../generators/prefixmap.html">Prefix Generator</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../generators/sssom.html">SSSOM</a></li>
@@ -277,6 +283,7 @@
 <li class="toctree-l2"><a class="reference internal" href="../generators/csv.html">CSV</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../generators/yaml.html">Yaml</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../generators/pandera.html">Pandera</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../generators/dashboard.html">Generator Feature Dashboard</a></li>
 <li class="toctree-l2 has-children"><a class="reference internal" href="../generators/common/index.html">Common</a><input aria-label="Toggle navigation of Common" class="toctree-checkbox" id="toctree-checkbox-5" name="toctree-checkbox-5" role="switch" type="checkbox"/><label for="toctree-checkbox-5"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
 <li class="toctree-l3"><a class="reference internal" href="../generators/common/build.html">Build</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../generators/common/lifecycle.html">Lifecycle</a></li>
@@ -298,6 +305,7 @@
 <li class="toctree-l2"><a class="reference internal" href="../howtos/generate-ai-prompts.html">How to Generate AI prompts</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../howtos/deprecating-elements.html">Deprecating elements while maintaining PURLs and other URIs</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../howtos/ontologies-as-values.html">Using ontology terms as values in data</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../howtos/implements-instantiates-guide.html">Implements vs Instantiates vs Inheritance: A Best Practices Guide</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../howtos/skip-logic.html">How to implement skip logic in LinkML</a></li>
 </ul>
 </li>
@@ -307,9 +315,15 @@
 <li class="toctree-l1 has-children"><a class="reference internal" href="../get-involved/index.html">Get Involved</a><input aria-label="Toggle navigation of Get Involved" class="toctree-checkbox" id="toctree-checkbox-7" name="toctree-checkbox-7" role="switch" type="checkbox"/><label for="toctree-checkbox-7"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
 <li class="toctree-l2"><a class="reference internal" href="../get-involved/Community-Meetings.html">Community Meetings</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../get-involved/workshops-and-presentations.html">Workshops and Presentations</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../get-involved/office-hours.html">Monthly LinkML Office Hours</a></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../get-involved/symposium-2026.html">Virtual LinkML Symposium 2026</a><input aria-label="Toggle navigation of Virtual LinkML Symposium 2026" class="toctree-checkbox" id="toctree-checkbox-8" name="toctree-checkbox-8" role="switch" type="checkbox"/><label for="toctree-checkbox-8"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l3"><a class="reference internal" href="../get-involved/symposium-2026-schedule.html">Symposium 2026 Schedule</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../get-involved/symposium-2026-abstracts.html">Symposium 2026 Abstracts</a></li>
 </ul>
 </li>
-<li class="toctree-l1 has-children"><a class="reference internal" href="../faq/index.html">FAQ</a><input aria-label="Toggle navigation of FAQ" class="toctree-checkbox" id="toctree-checkbox-8" name="toctree-checkbox-8" role="switch" type="checkbox"/><label for="toctree-checkbox-8"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+</ul>
+</li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../faq/index.html">FAQ</a><input aria-label="Toggle navigation of FAQ" class="toctree-checkbox" id="toctree-checkbox-9" name="toctree-checkbox-9" role="switch" type="checkbox"/><label for="toctree-checkbox-9"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
 <li class="toctree-l2"><a class="reference internal" href="../faq/general.html">FAQ: General</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../faq/why-linkml.html">FAQ: Why LinkML</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../faq/modeling.html">FAQ: Modeling</a></li>
@@ -323,15 +337,16 @@
 </ul>
 <p class="caption" role="heading"><span class="caption-text">Schema Developers Guide:</span></p>
 <ul>
-<li class="toctree-l1 has-children"><a class="reference internal" href="../cli/index.html">CLI</a><input aria-label="Toggle navigation of CLI" class="toctree-checkbox" id="toctree-checkbox-9" name="toctree-checkbox-9" role="switch" type="checkbox"/><label for="toctree-checkbox-9"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../cli/index.html">CLI</a><input aria-label="Toggle navigation of CLI" class="toctree-checkbox" id="toctree-checkbox-10" name="toctree-checkbox-10" role="switch" type="checkbox"/><label for="toctree-checkbox-10"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
 <li class="toctree-l2"><a class="reference internal" href="../cli/linkml.html"><code class="docutils literal notranslate"><span class="pre">linkml</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="../cli/config.html"><code class="docutils literal notranslate"><span class="pre">linkml</span> <span class="pre">config</span></code></a></li>
 <li class="toctree-l2"><a class="reference internal" href="../cli/generate.html"><code class="docutils literal notranslate"><span class="pre">linkml</span> <span class="pre">generate</span></code></a></li>
 <li class="toctree-l2"><a class="reference internal" href="../cli/lint.html"><code class="docutils literal notranslate"><span class="pre">linkml</span> <span class="pre">lint</span></code></a></li>
 <li class="toctree-l2"><a class="reference internal" href="../cli/validate.html"><code class="docutils literal notranslate"><span class="pre">linkml</span> <span class="pre">validate</span></code></a></li>
 <li class="toctree-l2"><a class="reference internal" href="../cli/entrypoints.html">Entrypoints</a></li>
 </ul>
 </li>
-<li class="toctree-l1 has-children"><a class="reference internal" href="../developers/index.html">Schema Developers Guide</a><input aria-label="Toggle navigation of Schema Developers Guide" class="toctree-checkbox" id="toctree-checkbox-10" name="toctree-checkbox-10" role="switch" type="checkbox"/><label for="toctree-checkbox-10"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../developers/index.html">Schema Developers Guide</a><input aria-label="Toggle navigation of Schema Developers Guide" class="toctree-checkbox" id="toctree-checkbox-11" name="toctree-checkbox-11" role="switch" type="checkbox"/><label for="toctree-checkbox-11"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
 <li class="toctree-l2"><a class="reference internal" href="../developers/notebooks.html">Jupyter Notebooks</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../developers/manipulating-schemas.html">Manipulating Schemas</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../developers/manage-releases.html">How to Manage Releases of your LinkML Schema</a></li>
@@ -344,21 +359,25 @@
 <li class="toctree-l2"><a class="reference internal" href="../developers/tool-developer-guide.html">Tool Implementer Guide</a></li>
 </ul>
 </li>
-<li class="toctree-l1 has-children"><a class="reference internal" href="../code/index.html">Code</a><input aria-label="Toggle navigation of Code" class="toctree-checkbox" id="toctree-checkbox-11" name="toctree-checkbox-11" role="switch" type="checkbox"/><label for="toctree-checkbox-11"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../code/index.html">Code</a><input aria-label="Toggle navigation of Code" class="toctree-checkbox" id="toctree-checkbox-12" name="toctree-checkbox-12" role="switch" type="checkbox"/><label for="toctree-checkbox-12"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
 <li class="toctree-l2"><a class="reference internal" href="../code/metamodel.html">MetaModel</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../code/utils.html">Utils</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../code/validator.html">Validator</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../code/deprecation.html">Deprecation Log</a></li>
 </ul>
 </li>
+<li class="toctree-l1"><a class="reference internal" href="../config/index.html">Configuration</a></li>
 </ul>
 <p class="caption" role="heading"><span class="caption-text">Maintainers Guide:</span></p>
 <ul class="current">
-<li class="toctree-l1 current has-children"><a class="reference internal" href="index.html">Maintainers Guide</a><input aria-label="Toggle navigation of Maintainers Guide" checked="" class="toctree-checkbox" id="toctree-checkbox-12" name="toctree-checkbox-12" role="switch" type="checkbox"/><label for="toctree-checkbox-12"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul class="current">
+<li class="toctree-l1 current has-children"><a class="reference internal" href="index.html">Maintainers Guide</a><input aria-label="Toggle navigation of Maintainers Guide" checked="" class="toctree-checkbox" id="toctree-checkbox-13" name="toctree-checkbox-13" role="switch" type="checkbox"/><label for="toctree-checkbox-13"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul class="current">
 <li class="toctree-l2 current current-page"><a class="current reference internal" href="#">Contribution Guidelines</a></li>
 <li class="toctree-l2"><a class="reference internal" href="organization.html">GitHub Organization</a></li>
+<li class="toctree-l2"><a class="reference internal" href="contributor-hierarchy.html">Contributor Hierarchy</a></li>
+<li class="toctree-l2"><a class="reference internal" href="codeowners.html">CODEOWNERS</a></li>
 <li class="toctree-l2"><a class="reference internal" href="deprecation.html">Deprecations</a></li>
 <li class="toctree-l2"><a class="reference internal" href="code-of-conduct.html">Code of Conduct</a></li>
+<li class="toctree-l2"><a class="reference internal" href="generator-governance.html">Generator and Validator Governance</a></li>
 </ul>
 </li>
 </ul>
@@ -545,50 +564,29 @@ work without running <code class="docutils literal notranslate"><span class="pre
 <p><strong>Warning</strong>: snapshot testing can be very powerful, but it can also lead to brittle tests. You should <strong>seriously consider alternatives</strong> before writing this type of test.</p>
 <p>If you make a change that intentionally causes some output to not match the saved snapshot file(s), you should update the snapshots by running <code class="docutils literal notranslate"><span class="pre">pytest</span></code> with the <code class="docutils literal notranslate"><span class="pre">--generate-snapshots</span></code> flag. You should try to run only a single or small group of tests with this flag (as opposed to the entire test suite). An exception to this rule is when preparing a new minor version of linkml after the metamodel changes, changes to the metamodel can have many (inconsequential) changes to multiple snapshots.
 The updated snapshot files should be checked in to Git alongside your other code changes.</p>
+<p>Examples:</p>
+<p><code class="docutils literal notranslate"><span class="pre">uv</span> <span class="pre">run</span> <span class="pre">pytest</span> <span class="pre">tests/linkml/test_scripts/test_gen_owl.py</span> <span class="pre">--with-slow</span> <span class="pre">--generate-snapshots</span></code>
+<code class="docutils literal notranslate"><span class="pre">uv</span> <span class="pre">run</span> <span class="pre">pytest</span> <span class="pre">tests/linkml/test_scripts/test_gen_shex.py</span> <span class="pre">--generate-snapshots</span></code></p>
+<p>Tests marked <code class="docutils literal notranslate"><span class="pre">network</span></code> run against local stubs by default (no network needed); pass
+<code class="docutils literal notranslate"><span class="pre">--with-network</span></code> only if you specifically want to exercise the live network instead.</p>
 <p>Debugging tip: sometimes a snapshot-based test may fail on GitHub actions, but may appear to pass locally. This can happen if the test is marked as a slow test,
 in which case you may need to use <code class="docutils literal notranslate"><span class="pre">--generate-snapshots</span></code> in combination with <code class="docutils literal notranslate"><span class="pre">--with-slow</span></code> (see below).</p>
 </li>
 </ul>
 </section>
-<section id="testing-linkml-prs-with-development-versions-of-linkml-runtime">
-<h3>Testing linkml PRs with development versions of linkml-runtime<a class="headerlink" href="#testing-linkml-prs-with-development-versions-of-linkml-runtime" title="Link to this heading">¶</a></h3>
-<p><code class="docutils literal notranslate"><span class="pre">linkml</span></code> is tightly coupled to upstream <code class="docutils literal notranslate"><span class="pre">linkml-runtime</span></code>.</p>
-<p>In some circumstances, paired changes need to be made against <em>both</em> <code class="docutils literal notranslate"><span class="pre">linkml</span></code> and <code class="docutils literal notranslate"><span class="pre">linkml-runtime</span></code>.
-Then testing with the last release of <code class="docutils literal notranslate"><span class="pre">linkml-runtime</span></code> is insufficient.</p>
-<p>In such cases, you can specify that your PR needs to be tested with a specific linkml-runtime branch and repository.
-Specifying this information in the first two lines of your pull request´s opening message like this:</p>
-<blockquote>
-<div><p>upstream_repo: user-or-org-name/linkml-runtime<BR>
-upstream_branch: some-complicated-feature</p>
-<p>Hey everyone … (PR continues)</p>
-</div></blockquote>
-<p>The order of the lines with <code class="docutils literal notranslate"><span class="pre">upstream_repo</span></code> and <code class="docutils literal notranslate"><span class="pre">upstream_branch</span></code> tags does not matter,
-but they must be the first two lines of the pull request comment.</p>
-<p>Maintainers can also specify upstream branches to test against when dispatching the <code class="docutils literal notranslate"><span class="pre">test_with_unreleased_runtime</span></code> workflow manually via the GUI prompt.</p>
-<p>Testing against an unverified upstream branch is not necessarily dangerous.
-The <a class="reference external" href="https://docs.github.com/en/actions/security-for-github-actions/security-guides/security-hardening-for-github-actions#using-an-intermediate-environment-variable">input is stored as a variable first and not executed as untrusted code</a>.
-But maintainers should take care to verify that the upstream branch and repo are correct and expected given the context of the PR.</p>
-</section>
-<section id="testing-linkml-runtime-prs-against-any-upstream-linkml-repository-branch">
-<h3>Testing linkml-runtime PRs against any upstream linkml repository/branch<a class="headerlink" href="#testing-linkml-runtime-prs-against-any-upstream-linkml-repository-branch" title="Link to this heading">¶</a></h3>
-<p>For linkml-runtime a similar action as above is available allowing you to select a linkml repository to test against.
-For more see <a class="reference external" href="https://github.com/linkml/linkml-runtime/blob/main/CONTRIBUTING.md">linkml-runtime/CONTRIBUTING</a>.</p>
-</section>
 </section>
 <section id="code-formatting-and-linting">
 <h2>Code formatting and linting<a class="headerlink" href="#code-formatting-and-linting" title="Link to this heading">¶</a></h2>
-<p>This repository is configured to use <a class="reference external" href="https://black.readthedocs.io/en/stable/index.html#">Black</a> and <a class="reference external" href="https://beta.ruff.rs/docs/">Ruff</a> to ensure good  formatting and code quality standards.</p>
-<p>Each of these tools can be run on-demand via <code class="docutils literal notranslate"><span class="pre">tox</span></code>. To check the code for issues run:</p>
-<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>uv<span class="w"> </span>run<span class="w"> </span>tox<span class="w"> </span>-e<span class="w"> </span>lint
+<p>This repository is configured to use <a class="reference external" href="https://docs.astral.sh/ruff/">Ruff</a> to ensure good formatting and code quality standards, and <a class="reference external" href="https://github.com/codespell-project/codespell">codespell</a> to catch common misspellings.</p>
+<p>These checks run through <a class="reference external" href="https://pre-commit.com/">pre-commit</a>, which pins the tool versions in <code class="docutils literal notranslate"><span class="pre">.pre-commit-config.yaml</span></code>. To check the whole repository, fixing formatting and some code quality issues automatically, run:</p>
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>uvx<span class="w"> </span>pre-commit<span class="w"> </span>run<span class="w"> </span>--all-files
 </pre></div>
 </div>
-<p>Any issues should be fixed before committing or pushing changes. This command is automatically run against pull requests and the testing workflow will fail if issues are found.</p>
-<p>Formatting and some code quality issues can be fixed automatically by running:</p>
-<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>uv<span class="w"> </span>run<span class="w"> </span>tox<span class="w"> </span>-e<span class="w"> </span>format
-</pre></div>
-</div>
-<p>You can configure these tools to run automatically before each commit by using <a class="reference external" href="https://pre-commit.com/">pre-commit</a>. To set this up, first ensure that you have the pre-commit package installed globally. This can be done via <a class="reference external" href="https://pipx.pypa.io/">pipx</a>:</p>
+<p>(<code class="docutils literal notranslate"><span class="pre">make</span> <span class="pre">format</span></code> does the same.) Any remaining issues should be fixed before committing or pushing changes. The same checks run against pull requests, and the testing workflow will fail if issues are found.</p>
+<p>You can also run the checks automatically before each commit. To set this up, first ensure that you have the pre-commit package installed globally. This can be done via <a class="reference external" href="https://pipx.pypa.io/">pipx</a> or uv:</p>
 <div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>pipx<span class="w"> </span>install<span class="w"> </span>pre-commit
+<span class="c1"># or</span>
+uv<span class="w"> </span>tool<span class="w"> </span>install<span class="w"> </span>pre-commit
 </pre></div>
 </div>
 <p>Or one of their <a class="reference external" href="https://pre-commit.com/#installation">other supported installation options</a>.</p>
@@ -610,16 +608,21 @@ For more see <a class="reference external" href="https://github.com/linkml/linkm
 <section id="prs">
 <h3>PRs<a class="headerlink" href="#prs" title="Link to this heading">¶</a></h3>
 <ul class="simple">
-<li><p>PRs should be in a DRAFT state until they are ready for review and tests are passing. Draft PRs minimize notification noise for maintainers—GitHub sends notifications on PR creation and each automated review, which can overwhelm those subscribed to “All Activity.”</p></li>
-<li><p>PRs should be reviewed by at least one other person.</p>
+<li><p>PRs MUST be in a DRAFT state until they are ready for review and tests are passing. Draft PRs minimize notification noise for maintainers—GitHub sends notifications on PR creation and each automated review, which can overwhelm those subscribed to “All Activity.”</p></li>
+<li><p>PRs MUST be approved by at least one member of the <a class="reference external" href="https://github.com/orgs/linkml/teams/core-team">LinkML core team</a> or a CODEOWNER from the <a class="reference external" href="https://github.com/orgs/linkml/teams/developers-collaborators">developers-collaborators team</a>.</p></li>
+<li><p>PRs MUST be merged by a member of the <a class="reference external" href="https://github.com/orgs/linkml/teams/core-team">LinkML core team</a> or a CODEOWNER from the <a class="reference external" href="https://github.com/orgs/linkml/teams/developers-collaborators">developers-collaborators team</a>.</p>
 <ul>
 <li><p>All automated tests should be passing via GitHub actions before a code review is requested.</p></li>
-<li><p>Reviews can be requested of any contributing member of the LinkML organization.</p></li>
+<li><p>Reviews can be requested of any member of the <a class="reference external" href="https://github.com/orgs/linkml/teams/core-team">core team</a> or the <a class="reference external" href="https://github.com/orgs/linkml/teams/developers-collaborators">developers-collaborators team</a>.</p></li>
 </ul>
 </li>
+<li><p>PRs SHOULD be linked to at least one issue in on the <a class="reference external" href="https://github.com/linkml/linkml/issues/">LinkML issue tracker</a>. This ensures that the community is aware of the work before it has started, understands its motivation and is able to respond before the work is performed. This also helps with process management and progress reporting. CODEOWNERs may choose to ignore this recommendation - the assumption being that this responsibility can add unnecessary busy work if larger tasks are broken into multiple small PRs.</p></li>
+<li><p>All <em>open</em> PRs MUST be assigned to someone to be reviewed / processed by the core team. This assignment means: the author (and no one else) is responsible for seeing this PR through. This is a critical component of a scalable Open Data effort - do not abandon your PRs hoping someone will finish them / deal with them. The <a class="reference external" href="https://github.com/orgs/linkml/teams/core-team">LinkML core team</a> will do its best to find reviewers for your work, but a nudge from time to time helps with prioritisation. If you want you be assigned to your own PR but are not in the system, we will add you to the respective GitHub team. If you want someone else to be assigned to your PR, please clearly say so in the PR description. If a PR author withdraws themselves from a PR (by unassigning themselves), the PR is considered <em>orphaned</em>. <em>orphaned</em> PRs are reverted to <em>draft</em> state and stay open for up to 3 months for possible adoption before being closed automatically.</p></li>
+</ul>
+<p>Optional:</p>
+<ul class="simple">
 <li><p>Make a DRAFT PR for your branch even if you’ve just started working on something.  This gives other developers
 insight into your work and allows them to provide feedback early on.</p></li>
-<li><p>In general, each PR should be associated with a ticket.</p></li>
 </ul>
 </section>
 <section id="ticket-issue-creation">
@@ -679,7 +682,7 @@ insight into your work and allows them to provide feedback early on.</p></li>
         <div class="bottom-of-page">
           <div class="left-details">
             <div class="copyright">
-                Copyright &#169; 2021-2024, LinkML Authors
+                Copyright &#169; 2021-2026, LinkML Authors
             </div>
             Made with <a href="https://www.sphinx-doc.org/">Sphinx</a> and <a class="muted-link" href="https://pradyunsg.me">@pradyunsg</a>'s
             
@@ -714,8 +717,6 @@ insight into your work and allows them to provide feedback early on.</p></li>
 <li><a class="reference internal" href="#ide-tips">IDE Tips</a></li>
 <li><a class="reference internal" href="#unittest-to-pytest-conversion">Unittest to pytest conversion</a></li>
 <li><a class="reference internal" href="#custom-pytest-fixtures">Custom pytest fixtures</a></li>
-<li><a class="reference internal" href="#testing-linkml-prs-with-development-versions-of-linkml-runtime">Testing linkml PRs with development versions of linkml-runtime</a></li>
-<li><a class="reference internal" href="#testing-linkml-runtime-prs-against-any-upstream-linkml-repository-branch">Testing linkml-runtime PRs against any upstream linkml repository/branch</a></li>
 </ul>
 </li>
 <li><a class="reference internal" href="#code-formatting-and-linting">Code formatting and linting</a></li>

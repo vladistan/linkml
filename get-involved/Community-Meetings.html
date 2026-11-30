@@ -6,11 +6,11 @@
 <link rel="index" title="Index" href="../genindex.html"><link rel="search" title="Search" href="../search.html"><link rel="next" title="Workshops and Presentations" href="workshops-and-presentations.html"><link rel="prev" title="Get Involved" href="index.html">
         <link rel="prefetch" href="https://linkml.io/uploads/linkml-logo_color.png" as="image">
 
-    <link rel="shortcut icon" href="https://linkml.io/uploads/linkml-logo_color-no-words.png"><!-- Generated with Sphinx 8.2.3 and Furo 2025.09.25 -->
+    <link rel="shortcut icon" href="https://linkml.io/uploads/linkml-logo_color-no-words.png"><!-- Generated with Sphinx 8.2.3 and Furo 2025.12.19 -->
         <title>Community Meetings - linkml documentation</title>
       <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=d111a655" />
-    <link rel="stylesheet" type="text/css" href="../_static/styles/furo.css?v=580074bf" />
-    <link rel="stylesheet" type="text/css" href="../_static/mystnb.8ecb98da25f57f5357bf6f572d296f466b2cfe2517ffebfabe82451661e28f02.css" />
+    <link rel="stylesheet" type="text/css" href="../_static/styles/furo.css?v=7bdb33bb" />
+    <link rel="stylesheet" type="text/css" href="../_static/mystnb.11b39860a7a0cbfd473a3ad8a317855267ff0bd372690045ca344a6b62be495e.css" />
     <link rel="stylesheet" type="text/css" href="../_static/plot_directive.css" />
     <link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=95c83b7e" />
     <link rel="stylesheet" type="text/css" href="../_static/styles/furo-extensions.css?v=8dab3a3b" />
@@ -250,6 +250,8 @@
 <li class="toctree-l2"><a class="reference internal" href="../generators/json-schema.html">JSON Schema</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../generators/protobuf.html">ProtoBuf</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../generators/graphql.html">GraphQL</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../generators/openapi.html">OpenAPI</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../generators/ossie.html">Ossie</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../generators/jsonld-context.html">JSON-LD Contexts</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../generators/jsonld.html">JSON-LD</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../generators/rdf.html">RDF</a></li>
@@ -265,10 +267,14 @@
 <li class="toctree-l2"><a class="reference internal" href="../generators/python.html">Python</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../generators/pydantic.html">Pydantic</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../generators/java.html">Java</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../generators/golang.html">Go</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../generators/typescript.html">Typescript</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../generators/rust.html">Rust</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../generators/sqltable.html">SQL DDL</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../generators/sqlalchemy.html">SQL Alchemy</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../generators/sqlvalidation.html">SQL Validation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../generators/bigquery.html">BigQuery DDL</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../generators/typedb.html">TypeDB / TypeQL</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../generators/linkml.html">LinkML Generators</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../generators/prefixmap.html">Prefix Generator</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../generators/sssom.html">SSSOM</a></li>
@@ -277,6 +283,7 @@
 <li class="toctree-l2"><a class="reference internal" href="../generators/csv.html">CSV</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../generators/yaml.html">Yaml</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../generators/pandera.html">Pandera</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../generators/dashboard.html">Generator Feature Dashboard</a></li>
 <li class="toctree-l2 has-children"><a class="reference internal" href="../generators/common/index.html">Common</a><input aria-label="Toggle navigation of Common" class="toctree-checkbox" id="toctree-checkbox-5" name="toctree-checkbox-5" role="switch" type="checkbox"/><label for="toctree-checkbox-5"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
 <li class="toctree-l3"><a class="reference internal" href="../generators/common/build.html">Build</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../generators/common/lifecycle.html">Lifecycle</a></li>
@@ -298,6 +305,7 @@
 <li class="toctree-l2"><a class="reference internal" href="../howtos/generate-ai-prompts.html">How to Generate AI prompts</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../howtos/deprecating-elements.html">Deprecating elements while maintaining PURLs and other URIs</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../howtos/ontologies-as-values.html">Using ontology terms as values in data</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../howtos/implements-instantiates-guide.html">Implements vs Instantiates vs Inheritance: A Best Practices Guide</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../howtos/skip-logic.html">How to implement skip logic in LinkML</a></li>
 </ul>
 </li>
@@ -307,9 +315,15 @@
 <li class="toctree-l1 current has-children"><a class="reference internal" href="index.html">Get Involved</a><input aria-label="Toggle navigation of Get Involved" checked="" class="toctree-checkbox" id="toctree-checkbox-7" name="toctree-checkbox-7" role="switch" type="checkbox"/><label for="toctree-checkbox-7"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul class="current">
 <li class="toctree-l2 current current-page"><a class="current reference internal" href="#">Community Meetings</a></li>
 <li class="toctree-l2"><a class="reference internal" href="workshops-and-presentations.html">Workshops and Presentations</a></li>
+<li class="toctree-l2"><a class="reference internal" href="office-hours.html">Monthly LinkML Office Hours</a></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="symposium-2026.html">Virtual LinkML Symposium 2026</a><input aria-label="Toggle navigation of Virtual LinkML Symposium 2026" class="toctree-checkbox" id="toctree-checkbox-8" name="toctree-checkbox-8" role="switch" type="checkbox"/><label for="toctree-checkbox-8"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l3"><a class="reference internal" href="symposium-2026-schedule.html">Symposium 2026 Schedule</a></li>
+<li class="toctree-l3"><a class="reference internal" href="symposium-2026-abstracts.html">Symposium 2026 Abstracts</a></li>
 </ul>
 </li>
-<li class="toctree-l1 has-children"><a class="reference internal" href="../faq/index.html">FAQ</a><input aria-label="Toggle navigation of FAQ" class="toctree-checkbox" id="toctree-checkbox-8" name="toctree-checkbox-8" role="switch" type="checkbox"/><label for="toctree-checkbox-8"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+</ul>
+</li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../faq/index.html">FAQ</a><input aria-label="Toggle navigation of FAQ" class="toctree-checkbox" id="toctree-checkbox-9" name="toctree-checkbox-9" role="switch" type="checkbox"/><label for="toctree-checkbox-9"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
 <li class="toctree-l2"><a class="reference internal" href="../faq/general.html">FAQ: General</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../faq/why-linkml.html">FAQ: Why LinkML</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../faq/modeling.html">FAQ: Modeling</a></li>
@@ -323,15 +337,16 @@
 </ul>
 <p class="caption" role="heading"><span class="caption-text">Schema Developers Guide:</span></p>
 <ul>
-<li class="toctree-l1 has-children"><a class="reference internal" href="../cli/index.html">CLI</a><input aria-label="Toggle navigation of CLI" class="toctree-checkbox" id="toctree-checkbox-9" name="toctree-checkbox-9" role="switch" type="checkbox"/><label for="toctree-checkbox-9"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../cli/index.html">CLI</a><input aria-label="Toggle navigation of CLI" class="toctree-checkbox" id="toctree-checkbox-10" name="toctree-checkbox-10" role="switch" type="checkbox"/><label for="toctree-checkbox-10"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
 <li class="toctree-l2"><a class="reference internal" href="../cli/linkml.html"><code class="docutils literal notranslate"><span class="pre">linkml</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="../cli/config.html"><code class="docutils literal notranslate"><span class="pre">linkml</span> <span class="pre">config</span></code></a></li>
 <li class="toctree-l2"><a class="reference internal" href="../cli/generate.html"><code class="docutils literal notranslate"><span class="pre">linkml</span> <span class="pre">generate</span></code></a></li>
 <li class="toctree-l2"><a class="reference internal" href="../cli/lint.html"><code class="docutils literal notranslate"><span class="pre">linkml</span> <span class="pre">lint</span></code></a></li>
 <li class="toctree-l2"><a class="reference internal" href="../cli/validate.html"><code class="docutils literal notranslate"><span class="pre">linkml</span> <span class="pre">validate</span></code></a></li>
 <li class="toctree-l2"><a class="reference internal" href="../cli/entrypoints.html">Entrypoints</a></li>
 </ul>
 </li>
-<li class="toctree-l1 has-children"><a class="reference internal" href="../developers/index.html">Schema Developers Guide</a><input aria-label="Toggle navigation of Schema Developers Guide" class="toctree-checkbox" id="toctree-checkbox-10" name="toctree-checkbox-10" role="switch" type="checkbox"/><label for="toctree-checkbox-10"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../developers/index.html">Schema Developers Guide</a><input aria-label="Toggle navigation of Schema Developers Guide" class="toctree-checkbox" id="toctree-checkbox-11" name="toctree-checkbox-11" role="switch" type="checkbox"/><label for="toctree-checkbox-11"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
 <li class="toctree-l2"><a class="reference internal" href="../developers/notebooks.html">Jupyter Notebooks</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../developers/manipulating-schemas.html">Manipulating Schemas</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../developers/manage-releases.html">How to Manage Releases of your LinkML Schema</a></li>
@@ -344,21 +359,25 @@
 <li class="toctree-l2"><a class="reference internal" href="../developers/tool-developer-guide.html">Tool Implementer Guide</a></li>
 </ul>
 </li>
-<li class="toctree-l1 has-children"><a class="reference internal" href="../code/index.html">Code</a><input aria-label="Toggle navigation of Code" class="toctree-checkbox" id="toctree-checkbox-11" name="toctree-checkbox-11" role="switch" type="checkbox"/><label for="toctree-checkbox-11"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../code/index.html">Code</a><input aria-label="Toggle navigation of Code" class="toctree-checkbox" id="toctree-checkbox-12" name="toctree-checkbox-12" role="switch" type="checkbox"/><label for="toctree-checkbox-12"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
 <li class="toctree-l2"><a class="reference internal" href="../code/metamodel.html">MetaModel</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../code/utils.html">Utils</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../code/validator.html">Validator</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../code/deprecation.html">Deprecation Log</a></li>
 </ul>
 </li>
+<li class="toctree-l1"><a class="reference internal" href="../config/index.html">Configuration</a></li>
 </ul>
 <p class="caption" role="heading"><span class="caption-text">Maintainers Guide:</span></p>
 <ul>
-<li class="toctree-l1 has-children"><a class="reference internal" href="../maintainers/index.html">Maintainers Guide</a><input aria-label="Toggle navigation of Maintainers Guide" class="toctree-checkbox" id="toctree-checkbox-12" name="toctree-checkbox-12" role="switch" type="checkbox"/><label for="toctree-checkbox-12"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../maintainers/index.html">Maintainers Guide</a><input aria-label="Toggle navigation of Maintainers Guide" class="toctree-checkbox" id="toctree-checkbox-13" name="toctree-checkbox-13" role="switch" type="checkbox"/><label for="toctree-checkbox-13"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
 <li class="toctree-l2"><a class="reference internal" href="../maintainers/contributing.html">Contribution Guidelines</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../maintainers/organization.html">GitHub Organization</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../maintainers/contributor-hierarchy.html">Contributor Hierarchy</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../maintainers/codeowners.html">CODEOWNERS</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../maintainers/deprecation.html">Deprecations</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../maintainers/code-of-conduct.html">Code of Conduct</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../maintainers/generator-governance.html">Generator and Validator Governance</a></li>
 </ul>
 </li>
 </ul>
@@ -404,24 +423,49 @@
 <p>Join the LinkML community for regular sessions featuring presentations on LinkML applications, best practices, and community projects. The community meeting is hosted on the third Thursday of the month 8:00 AM PT / 4:00 PM UTC.</p>
 <section id="organizers">
 <h2>Organizers<a class="headerlink" href="#organizers" title="Link to this heading">¶</a></h2>
-<p><a class="reference external" href="https://tislab.org/members/kevin-schaper.html">Kevin Schaper</a>, University of North Carolina at Chapel Hill <br>
-<a class="reference external" href="https://tislab.org/members/corey-cox.html">Corey Cox</a>, University of North Carolina at Chapel Hill <br>
-<a class="reference external" href="https://berkeleybop.org/people/sierra-moxon/">Sierra Moxon</a>, Lawernce Berkeley National Laboratory <br>
-<a class="reference external" href="https://tislab.org/members/sarah-gehrke.html">Sarah Gehrke</a>, University of North Carolina at Chapel Hill <br></p>
+<div class="table-wrapper colwidths-auto docutils container">
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Name</p></th>
+<th class="head"><p>Affiliation</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><a class="reference external" href="https://tislab.org/members/sarah-gehrke.html">Sarah Gehrke</a></p></td>
+<td><p>University of North Carolina at Chapel Hill</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference external" href="https://tislab.org/members/kevin-schaper.html">Kevin Schaper</a></p></td>
+<td><p>University of North Carolina at Chapel Hill</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference external" href="https://tislab.org/members/corey-cox.html">Corey Cox</a></p></td>
+<td><p>University of North Carolina at Chapel Hill</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference external" href="https://berkeleybop.org/people/sierra-moxon/">Sierra Moxon</a></p></td>
+<td><p>Lawernce Berkeley National Laboratory</p></td>
+</tr>
+</tbody>
+</table>
+</div>
 </section>
-<section id="what-to-present-at-a-community-meeting">
-<h2>What to present at a Community meeting?<a class="headerlink" href="#what-to-present-at-a-community-meeting" title="Link to this heading">¶</a></h2>
-<p>Contact Sarah Gehrke on <a class="reference external" href="https://join.slack.com/t/obo-communitygroup/shared_invite/zt-1oq48ttk7-kKo0i6TwntYtAq~Jcjjg4g">Slack</a> and they can help get you on the schedule!</p>
+<section id="guidelines-for-presenting-at-a-community-meeting">
+<h2>Guidelines for presenting at a Community meeting<a class="headerlink" href="#guidelines-for-presenting-at-a-community-meeting" title="Link to this heading">¶</a></h2>
+<ul class="simple">
+<li><p>All presenters, whether from academia, non-profit, or industry, share our <strong>Open Science philosophy</strong>. At a minimum, this means all LinkML models and documentation shown during a Community Call must be openly accessible for anyone to view e.g. in a public repository.</p></li>
+<li><p>Slides will be shared and made publicly viewable unless there is an exception approved by the Core LinkML Developer team.</p></li>
+<li><p>Community Meetings are recorded and uploaded to our <a class="reference external" href="https://www.youtube.com/&#64;LinkML-org">YouTube channel</a>. This is the default. If you don’t want your presentation posted online, it is the responsibility of the presenter to communicate that to the meeting organizers before your presentation.</p></li>
+</ul>
+<p><strong>Interested in presenting?</strong> Contact Sarah Gehrke on Slack and they can help get you on the schedule!</p>
 </section>
 <section id="helpful-links">
 <h2>Helpful links<a class="headerlink" href="#helpful-links" title="Link to this heading">¶</a></h2>
 <ul class="simple">
-<li><p><a class="reference external" href="https://docs.google.com/document/d/1MStpDyh9LOZYJTjLtnpOsNYc3HaeU-bz0CHAI9xOjfQ/edit?tab=t.0#heading=h.6sqkx1xhumse">Community Meeting Agenda</a>: In this document you can find the zoom link to join the monthly call as well as recordings of previous sessions.</p></li>
-<li><p>As of 2026, community calls are recorded and uploaded to the <a class="reference external" href="https://www.youtube.com/&#64;LinkML-org">LinkML Youtube channel</a> to view anytime.</p></li>
+<li><p><strong><a class="reference external" href="https://docs.google.com/document/d/1MStpDyh9LOZYJTjLtnpOsNYc3HaeU-bz0CHAI9xOjfQ/edit?tab=t.0#heading=h.6sqkx1xhumse">Community Meeting Agenda</a></strong>: In this document you can find the Zoom link to join the monthly call along with other helpful content.</p></li>
+<li><p>Community Meeting updates are often shared in the <strong>#linkml-community Slack channel</strong>. To join the LinkML Slack workspace, fill out this <a class="reference external" href="https://docs.google.com/forms/d/e/1FAIpQLScJbdW0QcCS3432mHkTiir9D-HwT5g2iaXYiiy2aOOiCFS3RQ/viewform?usp=dialog">form</a>.</p></li>
+<li><p>As of 2026, find community calls on the <a class="reference external" href="https://www.youtube.com/&#64;LinkML-org">LinkML Youtube channel</a> to view anytime.</p></li>
 </ul>
 </section>
 <section id="schedule">
-<h2>Schedule<a class="headerlink" href="#schedule" title="Link to this heading">¶</a></h2>
+<h2>2026 Schedule<a class="headerlink" href="#schedule" title="Link to this heading">¶</a></h2>
 <div class="table-wrapper colwidths-auto docutils container">
 <table class="docutils align-default">
 <thead>
@@ -430,92 +474,167 @@
 <th class="head text-center"><p>Topic 1</p></th>
 <th class="head text-center"><p>Presenter 2</p></th>
 <th class="head text-center"><p>Topic 2</p></th>
+<th class="head text-center"><p>Recording</p></th>
 </tr>
 </thead>
 <tbody>
-<tr class="row-even"><td class="text-center"><p>March 19, 2026</p></td>
+<tr class="row-even"><td class="text-center"><p><a class="reference external" href="https://docs.google.com/presentation/d/1wvKvVE40OzTYNWIW9iPpXDiJdMHf2sAigEvi3FmSeqY/edit?slide=id.g3787ece5496_0_13#slide=id.g3787ece5496_0_13">October 15, 2026</a></p></td>
+<td class="text-center"><p>Piotr Sowiński</p></td>
+<td class="text-center"><p><a class="reference external" href="https://drive.google.com/file/d/1r-Eia79u-UpAKFHh80FcLtlqTksfszVh/view?usp=sharing">LinkML-Scala: a cross-platform, robust, and fast LinkML implementation</a></p></td>
+<td class="text-center"><p>Maia Kapur</p></td>
+<td class="text-center"><p><a class="reference external" href="https://drive.google.com/file/d/1VeZ2vUn7GJAqIFiqi_x6W88d4SWZGu4r/view?usp=sharing">How LinkML supports autonomous science at EMSL</a></p></td>
+<td class="text-center"><p><a class="reference external" href="https://youtu.be/InEw-k24qMY?si=bvxvyWRUECCLJyhi">here</a></p></td>
+</tr>
+<tr class="row-odd"><td class="text-center"><p><a class="reference external" href="https://docs.google.com/presentation/d/1b_XGol4vnEKsAp0zwCKludfVP_IOFnYoxwW3gBRbbLU/edit?slide=id.g36e69bd970c_1_50#slide=id.g36e69bd970c_1_50">September 17, 2026</a></p></td>
+<td class="text-center"><p>Matt Gehring</p></td>
+<td class="text-center"><p>How <a class="reference external" href="https://sniff.world/">sniff.world</a> uses LinkML: from consuming Biolink to publishing its own schemas</p></td>
+<td class="text-center"><p>Nolan Nicols</p></td>
+<td class="text-center"><p><a class="reference external" href="https://docs.google.com/presentation/d/155JuRM4nBrLsFOFkMv3ZQfgQleqwieP27c0vWAo9SZM/edit?slide=id.p1#slide=id.p1">Provenance as a Primitive: Building Knowledge Graphs with LOKF</a></p></td>
+<td class="text-center"><p><a class="reference external" href="https://youtu.be/AKq8pGpG_Cc?si=3-ocBcW2RFK8YZW8">link</a></p></td>
+</tr>
+<tr class="row-even"><td class="text-center"><p><a class="reference external" href="https://docs.google.com/presentation/d/1_DgJTclLsi9XEcnmgAfftVD5HZ1Aa0TF6abGB_YCGx0/edit?slide=id.g36e69bd970c_1_50#slide=id.g36e69bd970c_1_50">August 20, 2026</a></p></td>
+<td class="text-center"><p>Patrick Golden</p></td>
+<td class="text-center"><p>Working across boundaries: LinkML in the <a class="reference external" href="https://zappfish.org/">Zebrafish Phenotype Atlas Project</a></p></td>
+<td class="text-center"><p>Alex Anderson</p></td>
+<td class="text-center"><p>Semantic Converters for Power Systems Data Interoperability and Agentic AI</p></td>
+<td class="text-center"><p><a class="reference external" href="https://youtu.be/JrzJSwX_vqg?si=5XprExL9lzyoOwGZ">link</a></p></td>
+</tr>
+<tr class="row-odd"><td class="text-center"><p><a class="reference external" href="https://docs.google.com/presentation/d/1A05qfTbmI8RXyvoBSplpjSU9e4OP6BlIKJvQ1-eWhGw/edit?slide=id.g36e69bd970c_1_50#slide=id.g36e69bd970c_1_50">July 16, 2026</a></p></td>
+<td class="text-center"><p>Sierra Moxon</p></td>
+<td class="text-center"><p>LinkML Microschemas</p></td>
+<td class="text-center"><p>Stephan Heunis</p></td>
+<td class="text-center"><p><a class="reference external" href="https://pool.psychoinformatics.de/ui/?sh%3ANodeShape=xyzri%3AXYZProject&amp;amp;pid=xyzrins%3Aprojects%2Forinoco">The ORINOCO project at Research Center Jülich - building self-hostable research information infrastructure</a></p></td>
+<td class="text-center"><p><a class="reference external" href="https://youtu.be/6B02yS7doKc?si=g01aFrQdhSSEz02t">link</a></p></td>
+</tr>
+<tr class="row-even"><td class="text-center"><p><a class="reference external" href="https://docs.google.com/presentation/d/1mA3xBfPglJLtMPbDLXT8lJ7SAu6iDPNL_HBJs_DZuB0/edit?slide=id.g36e69bd970c_1_50#slide=id.g36e69bd970c_1_50">June 18, 2026</a></p></td>
+<td class="text-center"><p>Anh Nguyet Vu</p></td>
+<td class="text-center"><p>Adopting LinkML at Sage: Workflows, Wins, and Works in Progress</p></td>
+<td class="text-center"><p>Cory Levinson</p></td>
+<td class="text-center"><p>OAE Data Protocol: Data standardization for carbon removal research and deployment with LinkML</p></td>
+<td class="text-center"><p><a class="reference external" href="https://youtu.be/jLbeSswJ3Do?si=8mhN1GW4D_wq8zwK">link</a></p></td>
+</tr>
+<tr class="row-odd"><td class="text-center"><p><a class="reference external" href="https://docs.google.com/presentation/d/13KL_5xUkXBNg9IoGrv62OXUfzWXp-M94Pu4GF2TnIBc/edit?slide=id.g36e69bd970c_1_50#slide=id.g36e69bd970c_1_50">May 21, 2026</a></p></td>
+<td class="text-center"><p>Inge Vejsbjerg</p></td>
+<td class="text-center"><p><a class="reference external" href="https://ibm.github.io/ai-atlas-nexus/">LinkML for AI Governance at IBM</a></p></td>
+<td class="text-center"><p>Joshua Send</p></td>
+<td class="text-center"><p>Why <a class="reference external" href="https://typedb.com/">TypeDB</a> is the Natural Backend for LinkML</p></td>
+<td class="text-center"><p><a class="reference external" href="https://youtu.be/6eftKDDpyxk?si=WSvgqUQ9ZDUQ2pqF">link</a></p></td>
+</tr>
+<tr class="row-even"><td class="text-center"><p><a class="reference external" href="https://docs.google.com/presentation/d/1d2AjM9TBESO6njMXBB-lw5A6WDIFMBb14ZhCRKN2GiY/edit?slide=id.g36e69bd970c_1_50#slide=id.g36e69bd970c_1_50">April 16, 2026</a></p></td>
+<td class="text-center"><p>Daniel Kapitan</p></td>
+<td class="text-center"><p><a class="reference external" href="https://docs.google.com/presentation/d/1KqwKnq-f4JsSwHVRtCXZrwqBI7JIP1aqbUqlO7iEjd0/edit?slide=id.p1#slide=id.p1">Introducing PLUGIN and why we fell in love with LinkML</a></p></td>
+<td class="text-center"><p>Community Discussion Topics</p></td>
+<td class="text-center"><p>RareLink/REDCap + LinkML with Adam Graefe</p></td>
+<td class="text-center"><p><a class="reference external" href="https://youtu.be/_eTFkdHBuBc?si=2ctQEGsMOjjoavlM">link</a></p></td>
+</tr>
+<tr class="row-odd"><td class="text-center"><p><a class="reference external" href="https://docs.google.com/presentation/d/13gQtrlTJcF3V8XzW4ruva9_D1tzyp8ZzDLATp2TuuMY/edit?slide=id.g36e69bd970c_1_50#slide=id.g36e69bd970c_1_50">March 19, 2026</a></p></td>
+<td class="text-center"><p>Damien Goutte-Gattat</p></td>
+<td class="text-center"><p><a class="reference external" href="https://drive.google.com/file/d/1-hXJo9FFmIvpERrKNJjb_-tTO_6354cM/view?usp=sharing">linkml-java: a LinkML runtime library for the Java language</a></p></td>
 <td class="text-center"><p>Chris Mungall</p></td>
-<td class="text-center"><p><a class="reference external" href="https://github.com/linkml/linkml-term-validator">Term validator</a> and <a class="reference external" href="https://github.com/linkml/valuesets">Valuesets</a></p></td>
-<td class="text-center"><p></p></td>
-<td class="text-center"><p></p></td>
+<td class="text-center"><p><a class="reference external" href="https://docs.google.com/presentation/d/1lhdDImxBQDaj8yFgpRYF_pnCTNDVn3Ilkb_pHfoR7Po/edit?slide=id.p#slide=id.p">Validating dynamic value sets with linkml-term-validator</a></p></td>
+<td class="text-center"><p><a class="reference external" href="https://youtu.be/TxVdCvFouPw?si=yHCPHiMwm-K401TP">link</a></p></td>
 </tr>
-<tr class="row-odd"><td class="text-center"><p>February 19, 2026</p></td>
+<tr class="row-even"><td class="text-center"><p><a class="reference external" href="https://docs.google.com/presentation/d/1Wa_vX8JhLeA_5b7dsRDDoWAA7uTG9fsiH0nMYjxjSz0/edit?slide=id.g36e69bd970c_1_50#slide=id.g36e69bd970c_1_50">February 19, 2026</a></p></td>
 <td class="text-center"><p>David Linke</p></td>
-<td class="text-center"><p><a class="reference external" href="https://github.com/linkml/linkml-project-copier">linkml-project-copier</a> template</p></td>
+<td class="text-center"><p><a class="reference external" href="https://zenodo.org/records/18704589">The new LinkML project template based on copier and why we built it</a> <br> Repo: <a class="reference external" href="https://github.com/linkml/linkml-project-copier">linkml-project-copier</a></p></td>
 <td class="text-center"><p>Nico Matentzoglu</p></td>
-<td class="text-center"><p><a class="reference external" href="https://github.com/linkml/linkml/blob/main/AI_COVENANT.md">LinkML Community AI Covenant</a></p></td>
+<td class="text-center"><p><a class="reference external" href="https://drive.google.com/file/d/1s2Fslc2pN6ig2-TDkdtzjtBKa5z1oFqC/view?usp=sharing">The LinkML Community Governance &amp; Community Discussion</a></p></td>
+<td class="text-center"><p><a class="reference external" href="https://youtu.be/EOYypShdKdw?si=YxlnWwsWdoWuWw3y">link</a></p></td>
 </tr>
-<tr class="row-even"><td class="text-center"><p><a class="reference external" href="https://docs.google.com/presentation/d/1ed5P1BsAylCiifEw6ATHmnNY24j91mViK62oZKcVYyo/edit?slide=id.g36e69bd970c_1_50#slide=id.g36e69bd970c_1_50">January 15, 2026</a></p></td>
+<tr class="row-odd"><td class="text-center"><p><a class="reference external" href="https://docs.google.com/presentation/d/1ed5P1BsAylCiifEw6ATHmnNY24j91mViK62oZKcVYyo/edit?slide=id.g36e69bd970c_1_50#slide=id.g36e69bd970c_1_50">January 15, 2026</a></p></td>
 <td class="text-center"><p>Adam Graefe</p></td>
 <td class="text-center"><p><a class="reference external" href="https://docs.google.com/presentation/d/1Zeme_WzQOMyyMjHkx5UIkvZMyTIzDVHy/edit?usp=sharing&amp;amp;ouid=113016219988110049925&amp;amp;rtpof=true&amp;amp;sd=true">LinkML in Rare Diseases: Ontology-Based Interoperability for Clinical Registries and Analysis</a></p></td>
 <td class="text-center"><p>Community Discussion Topics</p></td>
 <td class="text-center"><p>Markdown-data-dictionary generator with Vlad Korolev</p></td>
+<td class="text-center"><p><a class="reference external" href="https://youtu.be/HxGktw97Efo?si=UVgWNYXNcFF15rHk">link</a></p></td>
 </tr>
-<tr class="row-odd"><td class="text-center"><p></p></td>
-<td class="text-center"><p><strong>— 2025 —</strong></p></td>
-<td class="text-center"><p></p></td>
-<td class="text-center"><p></p></td>
-<td class="text-center"><p></p></td>
+</tbody>
+</table>
+</div>
+</section>
+<section id="id1">
+<h2>2025 Schedule<a class="headerlink" href="#id1" title="Link to this heading">¶</a></h2>
+<div class="table-wrapper colwidths-auto docutils container">
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head text-center"><p>Date</p></th>
+<th class="head text-center"><p>Presenter 1</p></th>
+<th class="head text-center"><p>Topic 1</p></th>
+<th class="head text-center"><p>Presenter 2</p></th>
+<th class="head text-center"><p>Topic 2</p></th>
+<th class="head text-center"><p>Recording</p></th>
 </tr>
+</thead>
+<tbody>
 <tr class="row-even"><td class="text-center"><p><a class="reference external" href="https://docs.google.com/presentation/d/1WL35y7Ok4IgTMylOvvKPi1CoVDeYEsJUAUDExx3foJA/edit?slide=id.g36e69bd970c_1_50#slide=id.g36e69bd970c_1_50">November 20, 2025</a></p></td>
 <td class="text-center"><p>Sigfried Gold</p></td>
 <td class="text-center"><p>Interactive Visualization of a LinkML Schema: The BioData Catalyst Harmonized Model Explorer</p></td>
 <td class="text-center"><p>Sierra Moxon</p></td>
 <td class="text-center"><p>From spreadsheet to validated data entry: Vibe coding LinkML Schema and GH Pages Data Harmonizer Instance</p></td>
+<td class="text-center"><p><a class="reference external" href="https://drive.google.com/drive/folders/1kW5Ox8v1IaRMZp0Qt7EyyVBDzc3GhaOC">link</a></p></td>
 </tr>
 <tr class="row-odd"><td class="text-center"><p><a class="reference external" href="https://docs.google.com/presentation/d/1n_UvJ7dMieaENLFNrPlgoTpUlgQg0axQS1BTyrXxBo0/edit?slide=id.g36e69bd970c_1_50#slide=id.g36e69bd970c_1_50">October 16, 2025</a></p></td>
 <td class="text-center"><p>Community Discussion Topics</p></td>
 <td class="text-center"><p>(1) Multilingual support; (2) ID handling; (3) Likert enumerations</p></td>
 <td class="text-center"><p>-</p></td>
 <td class="text-center"><p>-</p></td>
+<td class="text-center"><p><a class="reference external" href="https://drive.google.com/drive/folders/1KTsiDrATf6bywXqFohByoMrn5mPddbI8">link</a></p></td>
 </tr>
 <tr class="row-even"><td class="text-center"><p><a class="reference external" href="https://docs.google.com/presentation/d/1fVYxth4vROhAc-GuU6mx99sdSH-UekjdXqZZHGm9y5w/edit?slide=id.g36e69bd970c_1_50#slide=id.g36e69bd970c_1_50">September 18, 2025</a></p></td>
 <td class="text-center"><p>Joonas Kesäniemi</p></td>
 <td class="text-center"><p>Adapting existing RAiD service implementation with LinkML - Generating artefacts for initialization. documentation, and validation</p></td>
 <td class="text-center"><p>Corey Cox</p></td>
-<td class="text-center"><p>The Data Model-Based Ingestion Pipeline Pilot (<a class="reference external" href="https://github.com/linkml/dm-bip">dm-bip</a>)</p></td>
+<td class="text-center"><p>The Data Model-Based Ingestion Pipeline Pilot: <a class="reference external" href="https://github.com/linkml/dm-bip">dm-bip</a></p></td>
+<td class="text-center"><p><a class="reference external" href="https://drive.google.com/drive/folders/1xEndy1tMwW9k7QN-N4pFVHpoaoucNlYc">link</a></p></td>
 </tr>
 <tr class="row-odd"><td class="text-center"><p><a class="reference external" href="https://docs.google.com/presentation/d/1RRDVeAAup3DCOR4vxPi4Mv6dL54dCDKJDcGvhd6II1s/edit">August 21, 2025</a></p></td>
 <td class="text-center"><p>Caterina Strambio De Castillia</p></td>
 <td class="text-center"><p>A LinkML-based metadata framework for the Open Microscopy Metadata model to enable easy extension, data exchange with instrument manufacturers, and integration with related models.</p></td>
 <td class="text-center"><p>Frank Dekervel</p></td>
 <td class="text-center"><p>LinkML in Rust</p></td>
+<td class="text-center"><p><a class="reference external" href="https://drive.google.com/drive/folders/1X5uLV1NG3n7XoYJ0SwQyB93OPvI9bWSx">link</a></p></td>
 </tr>
 <tr class="row-even"><td class="text-center"><p><a class="reference external" href="https://docs.google.com/presentation/d/1Mkjjnf07cOwbp0UMO2yoHB2Yx3cd0uuLYB6S63Mm5X0/edit?slide=id.g36e69bd970c_1_50#slide=id.g36e69bd970c_1_50">July 17, 2025</a></p></td>
 <td class="text-center"><p>Lex Jansen</p></td>
-<td class="text-center"><p>Modeling at CDISC with LinkML</p></td>
+<td class="text-center"><p><a class="reference external" href="https://drive.google.com/file/d/1wQd-PchoKUC7XPjOLMIgwnyC2LoH7pUv/view?usp=sharing">Modeling at CDISC with LinkML</a></p></td>
 <td class="text-center"><p>-</p></td>
 <td class="text-center"><p>-</p></td>
+<td class="text-center"><p><a class="reference external" href="https://drive.google.com/drive/folders/1Jbqzx2vaouCf2GAeyHgzdmrPY0oVnTyp?usp=drive_link">link</a></p></td>
 </tr>
 <tr class="row-odd"><td class="text-center"><p>June 20, 2025</p></td>
 <td class="text-center"><p>Matt Diller</p></td>
-<td class="text-center"><p>Modeling CDEs with LinkML</p></td>
+<td class="text-center"><p><a class="reference external" href="https://docs.google.com/presentation/d/1AkQqGl0sR5qXuEpYhyVviRfU9lrMbfV2/edit?slide=id.p1#slide=id.p1">Common Data Element Development for Myositis</a></p></td>
 <td class="text-center"><p>Anson Parker</p></td>
 <td class="text-center"><p>Lexipedia + Merging legal ontologies</p></td>
+<td class="text-center"><p></p></td>
 </tr>
 <tr class="row-even"><td class="text-center"><p>May 15, 2025</p></td>
 <td class="text-center"><p>Damion Dooley</p></td>
 <td class="text-center"><p>Recent developments in DataHarmonizer</p></td>
 <td class="text-center"><p>Corey Cox</p></td>
 <td class="text-center"><p>“deprecation protocol” and best practices for feature deprecation in LinkML</p></td>
+<td class="text-center"><p><a class="reference external" href="https://drive.google.com/drive/folders/1hRaWBnmQ6j5EW4p0qlRmMSdw2Jwpoup3">link</a></p></td>
 </tr>
 <tr class="row-odd"><td class="text-center"><p>April 17, 2025</p></td>
 <td class="text-center"><p>Adrian Gschwend</p></td>
 <td class="text-center"><p>Demonstrating LinkML output of a new DSL data modeling specification</p></td>
 <td class="text-center"><p>-</p></td>
 <td class="text-center"><p>-</p></td>
+<td class="text-center"><p><a class="reference external" href="https://drive.google.com/drive/folders/1rv8cr9u1_Mi6Qy1e3bFLcTR9OhbZGGro">link</a></p></td>
 </tr>
 <tr class="row-even"><td class="text-center"><p>March 20, 2025</p></td>
 <td class="text-center"><p>Tim Fliss</p></td>
 <td class="text-center"><p>Pandera generator</p></td>
 <td class="text-center"><p>Mark Miller</p></td>
 <td class="text-center"><p>MIxS Implementation Of LinkML</p></td>
+<td class="text-center"><p><a class="reference external" href="https://drive.google.com/drive/folders/1MhMXDGm3L7AoEuHUkVCYZKFgs9zK2bDk">link</a></p></td>
 </tr>
 <tr class="row-odd"><td class="text-center"><p>February 20, 2025</p></td>
 <td class="text-center"><p>Marco Mesiti &amp; Emanuele Cavalleri</p></td>
 <td class="text-center"><p>SchemaLink demo / Q&amp;A</p></td>
 <td class="text-center"><p>-</p></td>
 <td class="text-center"><p>-</p></td>
+<td class="text-center"><p><a class="reference external" href="https://drive.google.com/drive/folders/1UZvmcDNeZHGSojfhZDyq7__geo7Al3-6?usp=drive_link">link</a></p></td>
 </tr>
 </tbody>
 </table>
@@ -552,7 +671,7 @@
         <div class="bottom-of-page">
           <div class="left-details">
             <div class="copyright">
-                Copyright &#169; 2021-2024, LinkML Authors
+                Copyright &#169; 2021-2026, LinkML Authors
             </div>
             Made with <a href="https://www.sphinx-doc.org/">Sphinx</a> and <a class="muted-link" href="https://pradyunsg.me">@pradyunsg</a>'s
             
@@ -580,9 +699,10 @@
             <ul>
 <li><a class="reference internal" href="#">Community Meetings</a><ul>
 <li><a class="reference internal" href="#organizers">Organizers</a></li>
-<li><a class="reference internal" href="#what-to-present-at-a-community-meeting">What to present at a Community meeting?</a></li>
+<li><a class="reference internal" href="#guidelines-for-presenting-at-a-community-meeting">Guidelines for presenting at a Community meeting</a></li>
 <li><a class="reference internal" href="#helpful-links">Helpful links</a></li>
-<li><a class="reference internal" href="#schedule">Schedule</a></li>
+<li><a class="reference internal" href="#schedule">2026 Schedule</a></li>
+<li><a class="reference internal" href="#id1">2025 Schedule</a></li>
 </ul>
 </li>
 </ul>
