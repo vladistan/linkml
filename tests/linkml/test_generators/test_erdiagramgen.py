@@ -46,7 +46,7 @@ Person ||--}o MedicalEvent : "has medical history"
 
 FAMILIALRELATIONSHIP2PERSON = remove_whitespace(
     """
-FamilialRelationship ||--|| Person : "related to"
+FamilialRelationship }o--|| Person : "related to"
 """
 )
 
@@ -197,7 +197,7 @@ def test_preserve_names():
     assert "MyClass {" in diagram_default
     assert "AnotherClassName {" in diagram_default
     assert "string my_slot" in diagram_default
-    assert "MyClass ||--" in diagram_default and 'AnotherClassName : "related_object"' in diagram_default
+    assert "MyClass }o--|o" in diagram_default and 'AnotherClassName : "related_object"' in diagram_default
 
     # Test preserve_names behavior (names are preserved)
     gen_preserve = ERDiagramGenerator(schema=schema, preserve_names=True)
@@ -206,7 +206,7 @@ def test_preserve_names():
     assert "My_Class {" in diagram_preserve
     assert "Another_Class_Name {" in diagram_preserve
     assert "string my_slot" in diagram_preserve
-    assert "My_Class ||--" in diagram_preserve and 'Another_Class_Name : "related_object"' in diagram_preserve
+    assert "My_Class }o--|o" in diagram_preserve and 'Another_Class_Name : "related_object"' in diagram_preserve
 
     # Test add_upstream_class method for branch coverage
     gen_test = ERDiagramGenerator(schema=schema, preserve_names=True)
@@ -311,7 +311,7 @@ def test_slot_usage_relationships():
     diagram = gen.serialize()
 
     # The slot_usage override should create a relationship to Organization
-    assert "Person ||--" in diagram
+    assert "Person }o--|o" in diagram
     assert 'Organization : "employer"' in diagram
 
 
@@ -345,5 +345,5 @@ def test_parent_slot_usage_relationships():
     diagram = gen.serialize()
 
     # Person should inherit the slot_usage from BaseEntity and have a relationship to Organization
-    assert "Person ||--" in diagram
+    assert "Person }o--|o" in diagram
     assert 'Organization : "related_org"' in diagram

@@ -136,37 +136,37 @@ ProcedureConcept {
     string name  
 }
 
-Activity ||--|o Activity : "was informed by"
-Activity ||--|o Agent : "was associated with"
-Agent ||--|o Activity : "was informed by"
-Agent ||--|o Agent : "acted on behalf of"
-BirthEvent ||--|o AnyObject : "metadata"
-BirthEvent ||--|o Place : "in location"
-Company ||--|o Person : "ceo"
-Concept ||--|o CodeSystem : "in code system"
-Dataset ||--|o AnyObject : "metadata"
+Activity }o--|o Activity : "was informed by"
+Activity }o--|o Agent : "was associated with"
+Agent }o--|o Activity : "was informed by"
+Agent }o--|o Agent : "acted on behalf of"
+BirthEvent }o--|o AnyObject : "metadata"
+BirthEvent }o--|o Place : "in location"
+Company }o--|o Person : "ceo"
+Concept }o--|o CodeSystem : "in code system"
 Dataset ||--}o Activity : "activities"
 Dataset ||--}o CodeSystem : "code systems"
 Dataset ||--}o Company : "companies"
 Dataset ||--}o Person : "persons"
-DiagnosisConcept ||--|o CodeSystem : "in code system"
-EmploymentEvent ||--|o AnyObject : "metadata"
-EmploymentEvent ||--|o Company : "employed at"
-Event ||--|o AnyObject : "metadata"
-FamilialRelationship ||--|| Person : "related to"
-MarriageEvent ||--|o AnyObject : "metadata"
-MarriageEvent ||--|o Person : "married to"
-MarriageEvent ||--|o Place : "in location"
-MedicalEvent ||--|o AnyObject : "metadata"
-MedicalEvent ||--|o DiagnosisConcept : "diagnosis"
-MedicalEvent ||--|o Place : "in location"
-MedicalEvent ||--|o ProcedureConcept : "procedure"
-Person ||--|o BirthEvent : "has birth event"
+Dataset }o--|o AnyObject : "metadata"
+DiagnosisConcept }o--|o CodeSystem : "in code system"
+EmploymentEvent }o--|o AnyObject : "metadata"
+EmploymentEvent }o--|o Company : "employed at"
+Event }o--|o AnyObject : "metadata"
+FamilialRelationship }o--|| Person : "related to"
+MarriageEvent }o--|o AnyObject : "metadata"
+MarriageEvent }o--|o Person : "married to"
+MarriageEvent }o--|o Place : "in location"
+MedicalEvent }o--|o AnyObject : "metadata"
+MedicalEvent }o--|o DiagnosisConcept : "diagnosis"
+MedicalEvent }o--|o Place : "in location"
+MedicalEvent }o--|o ProcedureConcept : "procedure"
 Person ||--}o Address : "addresses"
 Person ||--}o EmploymentEvent : "has employment history"
 Person ||--}o FamilialRelationship : "has familial relationships"
 Person ||--}o MedicalEvent : "has medical history"
-ProcedureConcept ||--|o CodeSystem : "in code system"
+Person }o--|o BirthEvent : "has birth event"
+ProcedureConcept }o--|o CodeSystem : "in code system"
 
 ```
 
@@ -187,9 +187,9 @@ TubSubClass1 {
     string slot_with_space_1  
 }
 
-SubSubClass2 ||--|o ClassWithSpaces : "slot with space 2"
-SubclassTest ||--|o ClassWithSpaces : "slot with space 2"
-TubSubClass1 ||--|o ClassWithSpaces : "slot with space 2"
+SubSubClass2 }o--|o ClassWithSpaces : "slot with space 2"
+SubclassTest }o--|o ClassWithSpaces : "slot with space 2"
+TubSubClass1 }o--|o ClassWithSpaces : "slot with space 2"
 
 ```
 
@@ -233,7 +233,7 @@ These classes are completely isolated with no relationships and are not used as 
 
 | Name | Cardinality: | Type | Description |
 | --- | --- | --- | --- |
-| **[name](#name)** | <sub>0..1</sub> | string |  |
+| **[name](#slot-name)** | <sub>0..1</sub> | string |  |
 
 
 
@@ -266,31 +266,31 @@ Person {
 
 }
 
-Activity ||--|o Activity : "was informed by"
-Activity ||--|o Agent : "was associated with"
-Company ||--|o Person : "ceo"
-Dataset ||--|o AnyObject : "metadata"
+Activity }o--|o Activity : "was informed by"
+Activity }o--|o Agent : "was associated with"
+Company }o--|o Person : "ceo"
 Dataset ||--}o Activity : "activities"
 Dataset ||--}o CodeSystem : "code systems"
 Dataset ||--}o Company : "companies"
 Dataset ||--}o Person : "persons"
-Person ||--|o BirthEvent : "has birth event"
+Dataset }o--|o AnyObject : "metadata"
 Person ||--}o Address : "addresses"
 Person ||--}o EmploymentEvent : "has employment history"
 Person ||--}o FamilialRelationship : "has familial relationships"
 Person ||--}o MedicalEvent : "has medical history"
-
+Person }o--|o BirthEvent : "has birth event"
+style Dataset fill:#fde68a,stroke:#b45309,stroke-width:3px
 ```
 
 #### Attributes
 
 | Name | Cardinality: | Type | Description |
 | --- | --- | --- | --- |
-| **[activities](#dataset__activities)** | <sub>0..\*</sub> | [Activity](#activity) |  |
-| **[code systems](#dataset__code_systems)** | <sub>0..\*</sub> | [CodeSystem](#codesystem) |  |
-| **[companies](#dataset__companies)** | <sub>0..\*</sub> | [Company](#company) |  |
-| **[metadata](#metadata)** | <sub>0..1</sub> | [AnyObject](#anyobject) | Example of a slot that has an unconstrained range |
-| **[persons](#dataset__persons)** | <sub>0..\*</sub> | [Person](#person) |  |
+| **[activities](#slot-dataset__activities)** | <sub>0..\*</sub> | [Activity](#activity) |  |
+| **[code systems](#slot-dataset__code_systems)** | <sub>0..\*</sub> | [CodeSystem](#codesystem) |  |
+| **[companies](#slot-dataset__companies)** | <sub>0..\*</sub> | [Company](#company) |  |
+| **[metadata](#slot-metadata)** | <sub>0..1</sub> | [AnyObject](#anyobject) | Example of a slot that has an unconstrained range |
+| **[persons](#slot-dataset__persons)** | <sub>0..\*</sub> | [Person](#person) |  |
 
 
 
@@ -329,30 +329,30 @@ Person {
 
 }
 
-BirthEvent ||--|o AnyObject : "metadata"
-BirthEvent ||--|o Place : "in location"
-Company ||--|o Person : "ceo"
-Dataset ||--|o AnyObject : "metadata"
+BirthEvent }o--|o AnyObject : "metadata"
+BirthEvent }o--|o Place : "in location"
+Company }o--|o Person : "ceo"
 Dataset ||--}o Activity : "activities"
 Dataset ||--}o CodeSystem : "code systems"
 Dataset ||--}o Company : "companies"
 Dataset ||--}o Person : "persons"
-EmploymentEvent ||--|o AnyObject : "metadata"
-EmploymentEvent ||--|o Company : "employed at"
-FamilialRelationship ||--|| Person : "related to"
-MarriageEvent ||--|o AnyObject : "metadata"
-MarriageEvent ||--|o Person : "married to"
-MarriageEvent ||--|o Place : "in location"
-MedicalEvent ||--|o AnyObject : "metadata"
-MedicalEvent ||--|o DiagnosisConcept : "diagnosis"
-MedicalEvent ||--|o Place : "in location"
-MedicalEvent ||--|o ProcedureConcept : "procedure"
-Person ||--|o BirthEvent : "has birth event"
+Dataset }o--|o AnyObject : "metadata"
+EmploymentEvent }o--|o AnyObject : "metadata"
+EmploymentEvent }o--|o Company : "employed at"
+FamilialRelationship }o--|| Person : "related to"
+MarriageEvent }o--|o AnyObject : "metadata"
+MarriageEvent }o--|o Person : "married to"
+MarriageEvent }o--|o Place : "in location"
+MedicalEvent }o--|o AnyObject : "metadata"
+MedicalEvent }o--|o DiagnosisConcept : "diagnosis"
+MedicalEvent }o--|o Place : "in location"
+MedicalEvent }o--|o ProcedureConcept : "procedure"
 Person ||--}o Address : "addresses"
 Person ||--}o EmploymentEvent : "has employment history"
 Person ||--}o FamilialRelationship : "has familial relationships"
 Person ||--}o MedicalEvent : "has medical history"
-
+Person }o--|o BirthEvent : "has birth event"
+style Person fill:#fde68a,stroke:#b45309,stroke-width:3px
 ```
 
 ### Identifier prefixes
@@ -363,19 +363,19 @@ Person ||--}o MedicalEvent : "has medical history"
 
 | Name | Cardinality: | Type | Description |
 | --- | --- | --- | --- |
-| **[id](#id)** | <sub>1..1</sub> | string |  |
-| **[name](#person_name)** | <sub>0..1</sub> | string |  |
-| **[has medical history](#has medical history)** | <sub>0..\*</sub> | [MedicalEvent](#medicalevent) |  |
-| **[has employment history](#has employment history)** | <sub>0..\*</sub> | [EmploymentEvent](#employmentevent) |  |
-| **[addresses](#addresses)** | <sub>0..\*</sub> | [Address](#address) |  |
-| **[age in years](#age in years)** | <sub>0..1</sub> | integer | number of years since birth |
-| **[has birth event](#has birth event)** | <sub>0..1</sub> | [BirthEvent](#birthevent) |  |
-| **[has familial relationships](#has familial relationships)** | <sub>0..\*</sub> | [FamilialRelationship](#familialrelationship) |  |
-| **[is_living](#person__is_living)** | <sub>0..1</sub> | [LifeStatusEnum](#lifestatusenum) |  |
-| **[species name](#person_species name)** | <sub>0..1</sub> | string |  |
-| **[stomach count](#person_stomach count)** | <sub>0..1</sub> | integer |  |
+| **[id](#slot-id)** | <sub>1..1</sub> | string |  |
+| **[name](#slot-person_name)** | <sub>0..1</sub> | string |  |
+| **[has medical history](#slot-has medical history)** | <sub>0..\*</sub> | [MedicalEvent](#medicalevent) |  |
+| **[has employment history](#slot-has employment history)** | <sub>0..\*</sub> | [EmploymentEvent](#employmentevent) |  |
+| **[addresses](#slot-addresses)** | <sub>0..\*</sub> | [Address](#address) |  |
+| **[age in years](#slot-age in years)** | <sub>0..1</sub> | integer | number of years since birth |
+| **[has birth event](#slot-has birth event)** | <sub>0..1</sub> | [BirthEvent](#birthevent) |  |
+| **[has familial relationships](#slot-has familial relationships)** | <sub>0..\*</sub> | [FamilialRelationship](#familialrelationship) |  |
+| **[is_living](#slot-person__is_living)** | <sub>0..1</sub> | [LifeStatusEnum](#lifestatusenum) |  |
+| **[species name](#slot-person_species name)** | <sub>0..1</sub> | string |  |
+| **[stomach count](#slot-person_stomach count)** | <sub>0..1</sub> | integer |  |
 | **Mixin:&nbsp;[HasAliases](#hasaliases)** |  |  |  |
-| **[aliases](#hasaliases__aliases)** | <sub>0..\*</sub> | string |  |
+| **[aliases](#slot-hasaliases__aliases)** | <sub>0..\*</sub> | string |  |
 
 #### Uses
 
@@ -411,6 +411,7 @@ includes newlines
 classDiagram
 Organization <|-- Company
 Organization ..> HasAliases
+style Organization fill:#fde68a,stroke:#b45309,stroke-width:3px
 ```
 
 ### Identifier prefixes
@@ -421,10 +422,10 @@ Organization ..> HasAliases
 
 | Name | Cardinality: | Type | Description |
 | --- | --- | --- | --- |
-| **[id](#id)** | <sub>1..1</sub> | string |  |
-| **[name](#name)** | <sub>0..1</sub> | string |  |
+| **[id](#slot-id)** | <sub>1..1</sub> | string |  |
+| **[name](#slot-name)** | <sub>0..1</sub> | string |  |
 | **Mixin:&nbsp;[HasAliases](#hasaliases)** |  |  |  |
-| **[aliases](#hasaliases__aliases)** | <sub>0..\*</sub> | string |  |
+| **[aliases](#slot-hasaliases__aliases)** | <sub>0..\*</sub> | string |  |
 
 #### Children
 
@@ -450,25 +451,25 @@ Person {
 
 }
 
-FamilialRelationship ||--|| Person : "related to"
-Person ||--|o BirthEvent : "has birth event"
+FamilialRelationship }o--|| Person : "related to"
 Person ||--}o Address : "addresses"
 Person ||--}o EmploymentEvent : "has employment history"
 Person ||--}o FamilialRelationship : "has familial relationships"
 Person ||--}o MedicalEvent : "has medical history"
-
+Person }o--|o BirthEvent : "has birth event"
+style FamilialRelationship fill:#fde68a,stroke:#b45309,stroke-width:3px
 ```
 
 #### Attributes
 
 | Name | Cardinality: | Type | Description |
 | --- | --- | --- | --- |
-| **[cordialness](#familialrelationship_cordialness)** | <sub>0..1</sub> | [CordialnessEnum](#cordialnessenum) |  |
-| **[related to](#familialrelationship_related to)** | <sub>1..1</sub> | [Person](#person) |  |
-| **[type](#familialrelationship_type)** | <sub>1..1</sub> | [FamilialRelationshipType](#familialrelationshiptype) |  |
+| **[cordialness](#slot-familialrelationship_cordialness)** | <sub>0..1</sub> | [CordialnessEnum](#cordialnessenum) |  |
+| **[related to](#slot-familialrelationship_related to)** | <sub>1..1</sub> | [Person](#person) |  |
+| **[type](#slot-familialrelationship_type)** | <sub>1..1</sub> | [FamilialRelationshipType](#familialrelationshiptype) |  |
 | **Inherited from:&nbsp;[Relationship](#relationship)** |  |  |  |
-| **[ended at time](#ended at time)** | <sub>0..1</sub> | date |  |
-| **[started at time](#started at time)** | <sub>0..1</sub> | date |  |
+| **[ended at time](#slot-ended at time)** | <sub>0..1</sub> | date |  |
+| **[started at time](#slot-started at time)** | <sub>0..1</sub> | date |  |
 
 #### Parents
 
@@ -500,28 +501,28 @@ Person {
 
 }
 
-Company ||--|o Person : "ceo"
-EmploymentEvent ||--|o AnyObject : "metadata"
-EmploymentEvent ||--|o Company : "employed at"
-Person ||--|o BirthEvent : "has birth event"
+Company }o--|o Person : "ceo"
+EmploymentEvent }o--|o AnyObject : "metadata"
+EmploymentEvent }o--|o Company : "employed at"
 Person ||--}o Address : "addresses"
 Person ||--}o EmploymentEvent : "has employment history"
 Person ||--}o FamilialRelationship : "has familial relationships"
 Person ||--}o MedicalEvent : "has medical history"
-
+Person }o--|o BirthEvent : "has birth event"
+style EmploymentEvent fill:#fde68a,stroke:#b45309,stroke-width:3px
 ```
 
 #### Attributes
 
 | Name | Cardinality: | Type | Description |
 | --- | --- | --- | --- |
-| **[employed at](#employed at)** | <sub>0..1</sub> | [Company](#company) |  |
-| **[type](#employmentevent_type)** | <sub>0..1</sub> | string |  |
+| **[employed at](#slot-employed at)** | <sub>0..1</sub> | [Company](#company) |  |
+| **[type](#slot-employmentevent_type)** | <sub>0..1</sub> | string |  |
 | **Inherited from:&nbsp;[Event](#event)** |  |  |  |
-| **[ended at time](#ended at time)** | <sub>0..1</sub> | date |  |
-| **[is current](#is current)** | <sub>0..1</sub> | boolean |  |
-| **[metadata](#metadata)** | <sub>0..1</sub> | [AnyObject](#anyobject) | Example of a slot that has an unconstrained range |
-| **[started at time](#started at time)** | <sub>0..1</sub> | date |  |
+| **[ended at time](#slot-ended at time)** | <sub>0..1</sub> | date |  |
+| **[is current](#slot-is current)** | <sub>0..1</sub> | boolean |  |
+| **[metadata](#slot-metadata)** | <sub>0..1</sub> | [AnyObject](#anyobject) | Example of a slot that has an unconstrained range |
+| **[started at time](#slot-started at time)** | <sub>0..1</sub> | date |  |
 
 #### Parents
 
@@ -547,21 +548,21 @@ Person {
 
 }
 
-Person ||--|o BirthEvent : "has birth event"
 Person ||--}o Address : "addresses"
 Person ||--}o EmploymentEvent : "has employment history"
 Person ||--}o FamilialRelationship : "has familial relationships"
 Person ||--}o MedicalEvent : "has medical history"
-
+Person }o--|o BirthEvent : "has birth event"
+style Address fill:#fde68a,stroke:#b45309,stroke-width:3px
 ```
 
 #### Attributes
 
 | Name | Cardinality: | Type | Description |
 | --- | --- | --- | --- |
-| **[altitude](#altitude)** | <sub>0..1</sub> | decimal |  |
-| **[city](#city)** | <sub>0..1</sub> | string |  |
-| **[street](#street)** | <sub>0..1</sub> | string |  |
+| **[altitude](#slot-altitude)** | <sub>0..1</sub> | decimal |  |
+| **[city](#slot-city)** | <sub>0..1</sub> | string |  |
+| **[street](#slot-street)** | <sub>0..1</sub> | string |  |
 
 #### Referenced by:
 
@@ -586,13 +587,13 @@ Event {
 
 }
 
-Dataset ||--|o AnyObject : "metadata"
 Dataset ||--}o Activity : "activities"
 Dataset ||--}o CodeSystem : "code systems"
 Dataset ||--}o Company : "companies"
 Dataset ||--}o Person : "persons"
-Event ||--|o AnyObject : "metadata"
-
+Dataset }o--|o AnyObject : "metadata"
+Event }o--|o AnyObject : "metadata"
+style AnyObject fill:#fde68a,stroke:#b45309,stroke-width:3px
 ```
 
 This class has no attributes
@@ -615,7 +616,7 @@ This class has no attributes
 
 | Name | Cardinality: | Type | Description |
 | --- | --- | --- | --- |
-| **[attribute2](#anyofclasses__attribute2)** | <sub>0..1</sub> | string |  |
+| **[attribute2](#slot-anyofclasses__attribute2)** | <sub>0..1</sub> | string |  |
 
 
 
@@ -629,7 +630,7 @@ This class has no attributes
 
 | Name | Cardinality: | Type | Description |
 | --- | --- | --- | --- |
-| **[attribute3](#anyofenums__attribute3)** | <sub>0..1</sub> | string |  |
+| **[attribute3](#slot-anyofenums__attribute3)** | <sub>0..1</sub> | string |  |
 
 
 
@@ -643,7 +644,7 @@ This class has no attributes
 
 | Name | Cardinality: | Type | Description |
 | --- | --- | --- | --- |
-| **[attribute4](#anyofmix__attribute4)** | <sub>0..1</sub> | string |  |
+| **[attribute4](#slot-anyofmix__attribute4)** | <sub>0..1</sub> | string |  |
 
 
 
@@ -657,7 +658,7 @@ This class has no attributes
 
 | Name | Cardinality: | Type | Description |
 | --- | --- | --- | --- |
-| **[attribute1](#anyofsimpletype__attribute1)** | <sub>0..1</sub> | string |  |
+| **[attribute1](#slot-anyofsimpletype__attribute1)** | <sub>0..1</sub> | string |  |
 
 
 
@@ -681,26 +682,26 @@ Place {
 
 }
 
-BirthEvent ||--|o AnyObject : "metadata"
-BirthEvent ||--|o Place : "in location"
-Person ||--|o BirthEvent : "has birth event"
+BirthEvent }o--|o AnyObject : "metadata"
+BirthEvent }o--|o Place : "in location"
 Person ||--}o Address : "addresses"
 Person ||--}o EmploymentEvent : "has employment history"
 Person ||--}o FamilialRelationship : "has familial relationships"
 Person ||--}o MedicalEvent : "has medical history"
-
+Person }o--|o BirthEvent : "has birth event"
+style BirthEvent fill:#fde68a,stroke:#b45309,stroke-width:3px
 ```
 
 #### Attributes
 
 | Name | Cardinality: | Type | Description |
 | --- | --- | --- | --- |
-| **[in location](#in location)** | <sub>0..1</sub> | [Place](#place) |  |
+| **[in location](#slot-in location)** | <sub>0..1</sub> | [Place](#place) |  |
 | **Inherited from:&nbsp;[Event](#event)** |  |  |  |
-| **[ended at time](#ended at time)** | <sub>0..1</sub> | date |  |
-| **[is current](#is current)** | <sub>0..1</sub> | boolean |  |
-| **[metadata](#metadata)** | <sub>0..1</sub> | [AnyObject](#anyobject) | Example of a slot that has an unconstrained range |
-| **[started at time](#started at time)** | <sub>0..1</sub> | date |  |
+| **[ended at time](#slot-ended at time)** | <sub>0..1</sub> | date |  |
+| **[is current](#slot-is current)** | <sub>0..1</sub> | boolean |  |
+| **[metadata](#slot-metadata)** | <sub>0..1</sub> | [AnyObject](#anyobject) | Example of a slot that has an unconstrained range |
+| **[started at time](#slot-started at time)** | <sub>0..1</sub> | date |  |
 
 #### Parents
 
@@ -729,22 +730,22 @@ Dataset {
 
 }
 
-Concept ||--|o CodeSystem : "in code system"
-Dataset ||--|o AnyObject : "metadata"
+Concept }o--|o CodeSystem : "in code system"
 Dataset ||--}o Activity : "activities"
 Dataset ||--}o CodeSystem : "code systems"
 Dataset ||--}o Company : "companies"
 Dataset ||--}o Person : "persons"
-
+Dataset }o--|o AnyObject : "metadata"
+style CodeSystem fill:#fde68a,stroke:#b45309,stroke-width:3px
 ```
 
 #### Attributes
 
 | Name | Cardinality: | Type | Description |
 | --- | --- | --- | --- |
-| **[id](#id)** | <sub>1..1</sub> | string |  |
-| **[name](#name)** | <sub>0..1</sub> | string |  |
-| **[long_id](#long_id)** | <sub>0..1</sub> | [LongEnum](#longenum) |  |
+| **[id](#slot-id)** | <sub>1..1</sub> | string |  |
+| **[name](#slot-name)** | <sub>0..1</sub> | string |  |
+| **[long_id](#slot-long_id)** | <sub>0..1</sub> | [LongEnum](#longenum) |  |
 
 #### Referenced by:
 
@@ -773,32 +774,32 @@ Person {
 
 }
 
-Company ||--|o Person : "ceo"
-Dataset ||--|o AnyObject : "metadata"
+Company }o--|o Person : "ceo"
 Dataset ||--}o Activity : "activities"
 Dataset ||--}o CodeSystem : "code systems"
 Dataset ||--}o Company : "companies"
 Dataset ||--}o Person : "persons"
-EmploymentEvent ||--|o AnyObject : "metadata"
-EmploymentEvent ||--|o Company : "employed at"
-Person ||--|o BirthEvent : "has birth event"
+Dataset }o--|o AnyObject : "metadata"
+EmploymentEvent }o--|o AnyObject : "metadata"
+EmploymentEvent }o--|o Company : "employed at"
 Person ||--}o Address : "addresses"
 Person ||--}o EmploymentEvent : "has employment history"
 Person ||--}o FamilialRelationship : "has familial relationships"
 Person ||--}o MedicalEvent : "has medical history"
-
+Person }o--|o BirthEvent : "has birth event"
+style Company fill:#fde68a,stroke:#b45309,stroke-width:3px
 ```
 
 #### Attributes
 
 | Name | Cardinality: | Type | Description |
 | --- | --- | --- | --- |
-| **[ceo](#company__ceo)** | <sub>0..1</sub> | [Person](#person) |  |
+| **[ceo](#slot-company__ceo)** | <sub>0..1</sub> | [Person](#person) |  |
 | **Inherited from:&nbsp;[Organization](#organization)** |  |  |  |
-| **[id](#id)** | <sub>1..1</sub> | string |  |
-| **[name](#name)** | <sub>0..1</sub> | string |  |
+| **[id](#slot-id)** | <sub>1..1</sub> | string |  |
+| **[name](#slot-name)** | <sub>0..1</sub> | string |  |
 | **Mixin:&nbsp;[HasAliases](#hasaliases)** |  |  |  |
-| **[aliases](#hasaliases__aliases)** | <sub>0..\*</sub> | string |  |
+| **[aliases](#slot-hasaliases__aliases)** | <sub>0..\*</sub> | string |  |
 
 #### Parents
 
@@ -825,8 +826,8 @@ Concept {
 
 }
 
-Concept ||--|o CodeSystem : "in code system"
-
+Concept }o--|o CodeSystem : "in code system"
+style Concept fill:#fde68a,stroke:#b45309,stroke-width:3px
 ```
 
 ### Identifier prefixes
@@ -837,9 +838,9 @@ Concept ||--|o CodeSystem : "in code system"
 
 | Name | Cardinality: | Type | Description |
 | --- | --- | --- | --- |
-| **[id](#id)** | <sub>1..1</sub> | string |  |
-| **[name](#name)** | <sub>0..1</sub> | string |  |
-| **[in code system](#in code system)** | <sub>0..1</sub> | [CodeSystem](#codesystem) |  |
+| **[id](#slot-id)** | <sub>1..1</sub> | string |  |
+| **[name](#slot-name)** | <sub>0..1</sub> | string |  |
+| **[in code system](#slot-in code system)** | <sub>0..1</sub> | [CodeSystem](#codesystem) |  |
 
 #### Children
 
@@ -865,12 +866,12 @@ MedicalEvent {
 
 }
 
-DiagnosisConcept ||--|o CodeSystem : "in code system"
-MedicalEvent ||--|o AnyObject : "metadata"
-MedicalEvent ||--|o DiagnosisConcept : "diagnosis"
-MedicalEvent ||--|o Place : "in location"
-MedicalEvent ||--|o ProcedureConcept : "procedure"
-
+DiagnosisConcept }o--|o CodeSystem : "in code system"
+MedicalEvent }o--|o AnyObject : "metadata"
+MedicalEvent }o--|o DiagnosisConcept : "diagnosis"
+MedicalEvent }o--|o Place : "in location"
+MedicalEvent }o--|o ProcedureConcept : "procedure"
+style DiagnosisConcept fill:#fde68a,stroke:#b45309,stroke-width:3px
 ```
 
 #### Attributes
@@ -878,9 +879,9 @@ MedicalEvent ||--|o ProcedureConcept : "procedure"
 | Name | Cardinality: | Type | Description |
 | --- | --- | --- | --- |
 | **Inherited from:&nbsp;[Concept](#concept)** |  |  |  |
-| **[id](#id)** | <sub>1..1</sub> | string |  |
-| **[name](#name)** | <sub>0..1</sub> | string |  |
-| **[in code system](#in code system)** | <sub>0..1</sub> | [CodeSystem](#codesystem) |  |
+| **[id](#slot-id)** | <sub>1..1</sub> | string |  |
+| **[name](#slot-name)** | <sub>0..1</sub> | string |  |
+| **[in code system](#slot-in code system)** | <sub>0..1</sub> | [CodeSystem](#codesystem) |  |
 
 #### Parents
 
@@ -902,7 +903,7 @@ MedicalEvent ||--|o ProcedureConcept : "procedure"
 
 | Name | Cardinality: | Type | Description |
 | --- | --- | --- | --- |
-| **[attribute5](#equalsstring__attribute5)** | <sub>0..1</sub> | string |  |
+| **[attribute5](#slot-equalsstring__attribute5)** | <sub>0..1</sub> | string |  |
 
 
 
@@ -916,7 +917,7 @@ MedicalEvent ||--|o ProcedureConcept : "procedure"
 
 | Name | Cardinality: | Type | Description |
 | --- | --- | --- | --- |
-| **[attribute6](#equalsstringin__attribute6)** | <sub>0..1</sub> | string |  |
+| **[attribute6](#slot-equalsstringin__attribute6)** | <sub>0..1</sub> | string |  |
 
 
 
@@ -934,18 +935,18 @@ Event {
 
 }
 
-Event ||--|o AnyObject : "metadata"
-
+Event }o--|o AnyObject : "metadata"
+style Event fill:#fde68a,stroke:#b45309,stroke-width:3px
 ```
 
 #### Attributes
 
 | Name | Cardinality: | Type | Description |
 | --- | --- | --- | --- |
-| **[ended at time](#ended at time)** | <sub>0..1</sub> | date |  |
-| **[is current](#is current)** | <sub>0..1</sub> | boolean |  |
-| **[metadata](#metadata)** | <sub>0..1</sub> | [AnyObject](#anyobject) | Example of a slot that has an unconstrained range |
-| **[started at time](#started at time)** | <sub>0..1</sub> | date |  |
+| **[ended at time](#slot-ended at time)** | <sub>0..1</sub> | date |  |
+| **[is current](#slot-is current)** | <sub>0..1</sub> | boolean |  |
+| **[metadata](#slot-metadata)** | <sub>0..1</sub> | [AnyObject](#anyobject) | Example of a slot that has an unconstrained range |
+| **[started at time](#slot-started at time)** | <sub>0..1</sub> | date |  |
 
 #### Children
 
@@ -966,7 +967,7 @@ Event ||--|o AnyObject : "metadata"
 
 | Name | Cardinality: | Type | Description |
 | --- | --- | --- | --- |
-| **[test_attribute](#fakeclass__test_attribute)** | <sub>0..1</sub> | string |  |
+| **[test_attribute](#slot-fakeclass__test_attribute)** | <sub>0..1</sub> | string |  |
 
 
 
@@ -990,29 +991,29 @@ Place {
 
 }
 
-MarriageEvent ||--|o AnyObject : "metadata"
-MarriageEvent ||--|o Person : "married to"
-MarriageEvent ||--|o Place : "in location"
-Person ||--|o BirthEvent : "has birth event"
+MarriageEvent }o--|o AnyObject : "metadata"
+MarriageEvent }o--|o Person : "married to"
+MarriageEvent }o--|o Place : "in location"
 Person ||--}o Address : "addresses"
 Person ||--}o EmploymentEvent : "has employment history"
 Person ||--}o FamilialRelationship : "has familial relationships"
 Person ||--}o MedicalEvent : "has medical history"
-
+Person }o--|o BirthEvent : "has birth event"
+style MarriageEvent fill:#fde68a,stroke:#b45309,stroke-width:3px
 ```
 
 #### Attributes
 
 | Name | Cardinality: | Type | Description |
 | --- | --- | --- | --- |
-| **[married to](#married to)** | <sub>0..1</sub> | [Person](#person) |  |
+| **[married to](#slot-married to)** | <sub>0..1</sub> | [Person](#person) |  |
 | **Inherited from:&nbsp;[Event](#event)** |  |  |  |
-| **[ended at time](#ended at time)** | <sub>0..1</sub> | date |  |
-| **[is current](#is current)** | <sub>0..1</sub> | boolean |  |
-| **[metadata](#metadata)** | <sub>0..1</sub> | [AnyObject](#anyobject) | Example of a slot that has an unconstrained range |
-| **[started at time](#started at time)** | <sub>0..1</sub> | date |  |
+| **[ended at time](#slot-ended at time)** | <sub>0..1</sub> | date |  |
+| **[is current](#slot-is current)** | <sub>0..1</sub> | boolean |  |
+| **[metadata](#slot-metadata)** | <sub>0..1</sub> | [AnyObject](#anyobject) | Example of a slot that has an unconstrained range |
+| **[started at time](#slot-started at time)** | <sub>0..1</sub> | date |  |
 | **Mixin:&nbsp;[WithLocation](#withlocation)** |  |  |  |
-| **[in location](#in location)** | <sub>0..1</sub> | [Place](#place) |  |
+| **[in location](#slot-in location)** | <sub>0..1</sub> | [Place](#place) |  |
 
 #### Parents
 
@@ -1053,32 +1054,32 @@ ProcedureConcept {
 
 }
 
-DiagnosisConcept ||--|o CodeSystem : "in code system"
-MedicalEvent ||--|o AnyObject : "metadata"
-MedicalEvent ||--|o DiagnosisConcept : "diagnosis"
-MedicalEvent ||--|o Place : "in location"
-MedicalEvent ||--|o ProcedureConcept : "procedure"
-Person ||--|o BirthEvent : "has birth event"
+DiagnosisConcept }o--|o CodeSystem : "in code system"
+MedicalEvent }o--|o AnyObject : "metadata"
+MedicalEvent }o--|o DiagnosisConcept : "diagnosis"
+MedicalEvent }o--|o Place : "in location"
+MedicalEvent }o--|o ProcedureConcept : "procedure"
 Person ||--}o Address : "addresses"
 Person ||--}o EmploymentEvent : "has employment history"
 Person ||--}o FamilialRelationship : "has familial relationships"
 Person ||--}o MedicalEvent : "has medical history"
-ProcedureConcept ||--|o CodeSystem : "in code system"
-
+Person }o--|o BirthEvent : "has birth event"
+ProcedureConcept }o--|o CodeSystem : "in code system"
+style MedicalEvent fill:#fde68a,stroke:#b45309,stroke-width:3px
 ```
 
 #### Attributes
 
 | Name | Cardinality: | Type | Description |
 | --- | --- | --- | --- |
-| **[diagnosis](#diagnosis)** | <sub>0..1</sub> | [DiagnosisConcept](#diagnosisconcept) |  |
-| **[in location](#in location)** | <sub>0..1</sub> | [Place](#place) |  |
-| **[procedure](#procedure)** | <sub>0..1</sub> | [ProcedureConcept](#procedureconcept) |  |
+| **[diagnosis](#slot-diagnosis)** | <sub>0..1</sub> | [DiagnosisConcept](#diagnosisconcept) |  |
+| **[in location](#slot-in location)** | <sub>0..1</sub> | [Place](#place) |  |
+| **[procedure](#slot-procedure)** | <sub>0..1</sub> | [ProcedureConcept](#procedureconcept) |  |
 | **Inherited from:&nbsp;[Event](#event)** |  |  |  |
-| **[ended at time](#ended at time)** | <sub>0..1</sub> | date |  |
-| **[is current](#is current)** | <sub>0..1</sub> | boolean |  |
-| **[metadata](#metadata)** | <sub>0..1</sub> | [AnyObject](#anyobject) | Example of a slot that has an unconstrained range |
-| **[started at time](#started at time)** | <sub>0..1</sub> | date |  |
+| **[ended at time](#slot-ended at time)** | <sub>0..1</sub> | date |  |
+| **[is current](#slot-is current)** | <sub>0..1</sub> | boolean |  |
+| **[metadata](#slot-metadata)** | <sub>0..1</sub> | [AnyObject](#anyobject) | Example of a slot that has an unconstrained range |
+| **[started at time](#slot-started at time)** | <sub>0..1</sub> | date |  |
 
 #### Parents
 
@@ -1110,24 +1111,24 @@ WithLocation {
 
 }
 
-BirthEvent ||--|o AnyObject : "metadata"
-BirthEvent ||--|o Place : "in location"
-MedicalEvent ||--|o AnyObject : "metadata"
-MedicalEvent ||--|o DiagnosisConcept : "diagnosis"
-MedicalEvent ||--|o Place : "in location"
-MedicalEvent ||--|o ProcedureConcept : "procedure"
-WithLocation ||--|o Place : "in location"
-
+BirthEvent }o--|o AnyObject : "metadata"
+BirthEvent }o--|o Place : "in location"
+MedicalEvent }o--|o AnyObject : "metadata"
+MedicalEvent }o--|o DiagnosisConcept : "diagnosis"
+MedicalEvent }o--|o Place : "in location"
+MedicalEvent }o--|o ProcedureConcept : "procedure"
+WithLocation }o--|o Place : "in location"
+style Place fill:#fde68a,stroke:#b45309,stroke-width:3px
 ```
 
 #### Attributes
 
 | Name | Cardinality: | Type | Description |
 | --- | --- | --- | --- |
-| **[id](#id)** | <sub>1..1</sub> | string |  |
-| **[name](#name)** | <sub>0..1</sub> | string |  |
+| **[id](#slot-id)** | <sub>1..1</sub> | string |  |
+| **[name](#slot-name)** | <sub>0..1</sub> | string |  |
 | **Mixin:&nbsp;[HasAliases](#hasaliases)** |  |  |  |
-| **[aliases](#hasaliases__aliases)** | <sub>0..\*</sub> | string |  |
+| **[aliases](#slot-hasaliases__aliases)** | <sub>0..\*</sub> | string |  |
 
 #### Uses
 
@@ -1158,12 +1159,12 @@ ProcedureConcept {
 
 }
 
-MedicalEvent ||--|o AnyObject : "metadata"
-MedicalEvent ||--|o DiagnosisConcept : "diagnosis"
-MedicalEvent ||--|o Place : "in location"
-MedicalEvent ||--|o ProcedureConcept : "procedure"
-ProcedureConcept ||--|o CodeSystem : "in code system"
-
+MedicalEvent }o--|o AnyObject : "metadata"
+MedicalEvent }o--|o DiagnosisConcept : "diagnosis"
+MedicalEvent }o--|o Place : "in location"
+MedicalEvent }o--|o ProcedureConcept : "procedure"
+ProcedureConcept }o--|o CodeSystem : "in code system"
+style ProcedureConcept fill:#fde68a,stroke:#b45309,stroke-width:3px
 ```
 
 #### Attributes
@@ -1171,9 +1172,9 @@ ProcedureConcept ||--|o CodeSystem : "in code system"
 | Name | Cardinality: | Type | Description |
 | --- | --- | --- | --- |
 | **Inherited from:&nbsp;[Concept](#concept)** |  |  |  |
-| **[id](#id)** | <sub>1..1</sub> | string |  |
-| **[name](#name)** | <sub>0..1</sub> | string |  |
-| **[in code system](#in code system)** | <sub>0..1</sub> | [CodeSystem](#codesystem) |  |
+| **[id](#slot-id)** | <sub>1..1</sub> | string |  |
+| **[name](#slot-name)** | <sub>0..1</sub> | string |  |
+| **[in code system](#slot-in code system)** | <sub>0..1</sub> | [CodeSystem](#codesystem) |  |
 
 #### Parents
 
@@ -1196,17 +1197,18 @@ ProcedureConcept ||--|o CodeSystem : "in code system"
 ```mermaid
 classDiagram
 Relationship <|-- FamilialRelationship
+style Relationship fill:#fde68a,stroke:#b45309,stroke-width:3px
 ```
 
 #### Attributes
 
 | Name | Cardinality: | Type | Description |
 | --- | --- | --- | --- |
-| **[cordialness](#relationship_cordialness)** | <sub>0..1</sub> | [CordialnessEnum](#cordialnessenum) |  |
-| **[ended at time](#ended at time)** | <sub>0..1</sub> | date |  |
-| **[related to](#related to)** | <sub>0..1</sub> | string |  |
-| **[started at time](#started at time)** | <sub>0..1</sub> | date |  |
-| **[type](#type)** | <sub>0..1</sub> | string |  |
+| **[cordialness](#slot-relationship_cordialness)** | <sub>0..1</sub> | [CordialnessEnum](#cordialnessenum) |  |
+| **[ended at time](#slot-ended at time)** | <sub>0..1</sub> | date |  |
+| **[related to](#slot-related to)** | <sub>0..1</sub> | string |  |
+| **[started at time](#slot-started at time)** | <sub>0..1</sub> | date |  |
+| **[type](#slot-type)** | <sub>0..1</sub> | string |  |
 
 #### Children
 
@@ -1228,8 +1230,8 @@ SubSubClass2 {
 
 }
 
-SubSubClass2 ||--|o ClassWithSpaces : "slot with space 2"
-
+SubSubClass2 }o--|o ClassWithSpaces : "slot with space 2"
+style Sub sub class 2 fill:#fde68a,stroke:#b45309,stroke-width:3px
 ```
 
 #### Attributes
@@ -1237,9 +1239,9 @@ SubSubClass2 ||--|o ClassWithSpaces : "slot with space 2"
 | Name | Cardinality: | Type | Description |
 | --- | --- | --- | --- |
 | **Inherited from:&nbsp;[SubclassTest](#subclasstest)** |  |  |  |
-| **[slot with space 2](#subclasstest__slot_with_space_2)** | <sub>0..1</sub> | [ClassWithSpaces](#classwithspaces) |  |
+| **[slot with space 2](#slot-subclasstest__slot_with_space_2)** | <sub>0..1</sub> | [ClassWithSpaces](#classwithspaces) |  |
 | **Inherited from:&nbsp;[ClassWithSpaces](#classwithspaces)** |  |  |  |
-| **[slot with space 1](#classwithspaces__slot_with_space_1)** | <sub>0..1</sub> | string |  |
+| **[slot with space 1](#slot-classwithspaces__slot_with_space_1)** | <sub>0..1</sub> | string |  |
 
 #### Parents
 
@@ -1264,29 +1266,29 @@ Dataset {
 
 }
 
-Activity ||--|o Activity : "was informed by"
-Activity ||--|o Agent : "was associated with"
-Agent ||--|o Activity : "was informed by"
-Agent ||--|o Agent : "acted on behalf of"
-Dataset ||--|o AnyObject : "metadata"
+Activity }o--|o Activity : "was informed by"
+Activity }o--|o Agent : "was associated with"
+Agent }o--|o Activity : "was informed by"
+Agent }o--|o Agent : "acted on behalf of"
 Dataset ||--}o Activity : "activities"
 Dataset ||--}o CodeSystem : "code systems"
 Dataset ||--}o Company : "companies"
 Dataset ||--}o Person : "persons"
-
+Dataset }o--|o AnyObject : "metadata"
+style activity fill:#fde68a,stroke:#b45309,stroke-width:3px
 ```
 
 #### Attributes
 
 | Name | Cardinality: | Type | Description |
 | --- | --- | --- | --- |
-| **[id](#id)** | <sub>1..1</sub> | string |  |
-| **[description](#description)** | <sub>0..1</sub> | string |  |
-| **[ended at time](#ended at time)** | <sub>0..1</sub> | date |  |
-| **[started at time](#started at time)** | <sub>0..1</sub> | date |  |
-| **[used](#used)** | <sub>0..1</sub> | string |  |
-| **[was associated with](#was associated with)** | <sub>0..1</sub> | [Agent](#agent) |  |
-| **[was informed by](#was informed by)** | <sub>0..1</sub> | [Activity](#activity) |  |
+| **[id](#slot-id)** | <sub>1..1</sub> | string |  |
+| **[description](#slot-description)** | <sub>0..1</sub> | string |  |
+| **[ended at time](#slot-ended at time)** | <sub>0..1</sub> | date |  |
+| **[started at time](#slot-started at time)** | <sub>0..1</sub> | date |  |
+| **[used](#slot-used)** | <sub>0..1</sub> | string |  |
+| **[was associated with](#slot-was associated with)** | <sub>0..1</sub> | [Agent](#agent) |  |
+| **[was informed by](#slot-was informed by)** | <sub>0..1</sub> | [Activity](#activity) |  |
 
 #### Referenced by:
 
@@ -1310,20 +1312,20 @@ Agent {
 
 }
 
-Activity ||--|o Activity : "was informed by"
-Activity ||--|o Agent : "was associated with"
-Agent ||--|o Activity : "was informed by"
-Agent ||--|o Agent : "acted on behalf of"
-
+Activity }o--|o Activity : "was informed by"
+Activity }o--|o Agent : "was associated with"
+Agent }o--|o Activity : "was informed by"
+Agent }o--|o Agent : "acted on behalf of"
+style agent fill:#fde68a,stroke:#b45309,stroke-width:3px
 ```
 
 #### Attributes
 
 | Name | Cardinality: | Type | Description |
 | --- | --- | --- | --- |
-| **[id](#id)** | <sub>1..1</sub> | string |  |
-| **[acted on behalf of](#acted on behalf of)** | <sub>0..1</sub> | [Agent](#agent) |  |
-| **[was informed by](#was informed by)** | <sub>0..1</sub> | [Activity](#activity) |  |
+| **[id](#slot-id)** | <sub>1..1</sub> | string |  |
+| **[acted on behalf of](#slot-acted on behalf of)** | <sub>0..1</sub> | [Agent](#agent) |  |
+| **[was informed by](#slot-was informed by)** | <sub>0..1</sub> | [Activity](#activity) |  |
 
 #### Referenced by:
 
@@ -1346,15 +1348,15 @@ SubclassTest {
 
 }
 
-SubclassTest ||--|o ClassWithSpaces : "slot with space 2"
-
+SubclassTest }o--|o ClassWithSpaces : "slot with space 2"
+style class with spaces fill:#fde68a,stroke:#b45309,stroke-width:3px
 ```
 
 #### Attributes
 
 | Name | Cardinality: | Type | Description |
 | --- | --- | --- | --- |
-| **[slot with space 1](#classwithspaces__slot_with_space_1)** | <sub>0..1</sub> | string |  |
+| **[slot with space 1](#slot-classwithspaces__slot_with_space_1)** | <sub>0..1</sub> | string |  |
 
 #### Children
 
@@ -1380,17 +1382,17 @@ SubclassTest {
 
 }
 
-SubclassTest ||--|o ClassWithSpaces : "slot with space 2"
-
+SubclassTest }o--|o ClassWithSpaces : "slot with space 2"
+style subclass test fill:#fde68a,stroke:#b45309,stroke-width:3px
 ```
 
 #### Attributes
 
 | Name | Cardinality: | Type | Description |
 | --- | --- | --- | --- |
-| **[slot with space 2](#subclasstest__slot_with_space_2)** | <sub>0..1</sub> | [ClassWithSpaces](#classwithspaces) |  |
+| **[slot with space 2](#slot-subclasstest__slot_with_space_2)** | <sub>0..1</sub> | [ClassWithSpaces](#classwithspaces) |  |
 | **Inherited from:&nbsp;[ClassWithSpaces](#classwithspaces)** |  |  |  |
-| **[slot with space 1](#classwithspaces__slot_with_space_1)** | <sub>0..1</sub> | string |  |
+| **[slot with space 1](#slot-classwithspaces__slot_with_space_1)** | <sub>0..1</sub> | string |  |
 
 #### Parents
 
@@ -1417,8 +1419,8 @@ TubSubClass1 {
 
 }
 
-TubSubClass1 ||--|o ClassWithSpaces : "slot with space 2"
-
+TubSubClass1 }o--|o ClassWithSpaces : "slot with space 2"
+style tub sub class 1 fill:#fde68a,stroke:#b45309,stroke-width:3px
 ```
 
 #### Attributes
@@ -1426,9 +1428,9 @@ TubSubClass1 ||--|o ClassWithSpaces : "slot with space 2"
 | Name | Cardinality: | Type | Description |
 | --- | --- | --- | --- |
 | **Inherited from:&nbsp;[SubclassTest](#subclasstest)** |  |  |  |
-| **[slot with space 2](#subclasstest__slot_with_space_2)** | <sub>0..1</sub> | [ClassWithSpaces](#classwithspaces) |  |
+| **[slot with space 2](#slot-subclasstest__slot_with_space_2)** | <sub>0..1</sub> | [ClassWithSpaces](#classwithspaces) |  |
 | **Inherited from:&nbsp;[ClassWithSpaces](#classwithspaces)** |  |  |  |
-| **[slot with space 1](#classwithspaces__slot_with_space_1)** | <sub>0..1</sub> | string |  |
+| **[slot with space 1](#slot-classwithspaces__slot_with_space_1)** | <sub>0..1</sub> | string |  |
 
 #### Parents
 
@@ -1449,7 +1451,7 @@ TubSubClass1 ||--|o ClassWithSpaces : "slot with space 2"
 
 | Name | Cardinality: | Type | Description |
 | --- | --- | --- | --- |
-| **[aliases](#hasaliases__aliases)** | <sub>0..\*</sub> | string |  |
+| **[aliases](#slot-hasaliases__aliases)** | <sub>0..\*</sub> | string |  |
 
 #### Used as mixin by
 
@@ -1470,15 +1472,15 @@ WithLocation {
 
 }
 
-WithLocation ||--|o Place : "in location"
-
+WithLocation }o--|o Place : "in location"
+style WithLocation fill:#fde68a,stroke:#b45309,stroke-width:3px
 ```
 
 #### Attributes
 
 | Name | Cardinality: | Type | Description |
 | --- | --- | --- | --- |
-| **[in location](#in location)** | <sub>0..1</sub> | [Place](#place) |  |
+| **[in location](#slot-in location)** | <sub>0..1</sub> | [Place](#place) |  |
 
 #### Used as mixin by
 
@@ -1488,71 +1490,65 @@ WithLocation ||--|o Place : "in location"
 
 | Name | Cardinality/Range | Used By |
 | --- | --- | --- |
-| <a id="id"></a>**id** | <sub>1..1</sub><br/>string | [CodeSystem](#codesystem), [Company](#company), [Concept](#concept), [DiagnosisConcept](#diagnosisconcept), [Organization](#organization), [Person](#person), [Place](#place), [ProcedureConcept](#procedureconcept), [Activity](#activity), [Agent](#agent) |
-| <a id="person_name"></a>**name** | <sub>0..1</sub><br/>string | [Person](#person) |
-| <a id="name"></a>**name** | <sub>0..1</sub><br/>string | [CodeSystem](#codesystem), [Company](#company), [Concept](#concept), [DiagnosisConcept](#diagnosisconcept), [Friend](#friend), [Organization](#organization), [Place](#place), [ProcedureConcept](#procedureconcept) |
-| <a id="description"></a>**description** | <sub>0..1</sub><br/>string | [Activity](#activity) |
-| <a id="has medical history"></a>**has medical history** | <sub>0..\*</sub><br/>[MedicalEvent](#medicalevent) | [Person](#person) |
-| <a id="has employment history"></a>**has employment history** | <sub>0..\*</sub><br/>[EmploymentEvent](#employmentevent) | [Person](#person) |
-| <a id="acted on behalf of"></a>**acted on behalf of** | <sub>0..1</sub><br/>[Agent](#agent) | [Agent](#agent) |
-| <a id="dataset__activities"></a>**activities** | <sub>0..\*</sub><br/>[Activity](#activity) | [Dataset](#dataset) |
-| <a id="activity set"></a>**activity set** | <sub>0..\*</sub><br/>[Activity](#activity) |  |
-| <a id="addresses"></a>**addresses** | <sub>0..\*</sub><br/>[Address](#address) | [Person](#person) |
-| <a id="age in years"></a>**age in years**<br/>number of years since birth | <sub>0..1</sub><br/>integer | [Person](#person) |
-| <a id="agent set"></a>**agent set** | <sub>0..\*</sub><br/>[Agent](#agent) |  |
-| <a id="hasaliases__aliases"></a>**aliases** | <sub>0..\*</sub><br/>string | [Company](#company), [HasAliases](#hasaliases), [Organization](#organization), [Person](#person), [Place](#place) |
-| <a id="altitude"></a>**altitude** | <sub>0..1</sub><br/>decimal | [Address](#address) |
-| <a id="anyofsimpletype__attribute1"></a>**attribute1** | <sub>0..1</sub><br/>string | [AnyOfSimpleType](#anyofsimpletype) |
-| <a id="anyofclasses__attribute2"></a>**attribute2** | <sub>0..1</sub><br/>string | [AnyOfClasses](#anyofclasses) |
-| <a id="anyofenums__attribute3"></a>**attribute3** | <sub>0..1</sub><br/>string | [AnyOfEnums](#anyofenums) |
-| <a id="anyofmix__attribute4"></a>**attribute4** | <sub>0..1</sub><br/>string | [AnyOfMix](#anyofmix) |
-| <a id="equalsstring__attribute5"></a>**attribute5** | <sub>0..1</sub><br/>string | [EqualsString](#equalsstring) |
-| <a id="equalsstringin__attribute6"></a>**attribute6** | <sub>0..1</sub><br/>string | [EqualsStringIn](#equalsstringin) |
-| <a id="company__ceo"></a>**ceo** | <sub>0..1</sub><br/>[Person](#person) | [Company](#company) |
-| <a id="city"></a>**city** | <sub>0..1</sub><br/>string | [Address](#address) |
-| <a id="dataset__code_systems"></a>**code systems** | <sub>0..\*</sub><br/>[CodeSystem](#codesystem) | [Dataset](#dataset) |
-| <a id="dataset__companies"></a>**companies** | <sub>0..\*</sub><br/>[Company](#company) | [Dataset](#dataset) |
-| <a id="familialrelationship_cordialness"></a>**cordialness** | <sub>0..1</sub><br/>[CordialnessEnum](#cordialnessenum) | [FamilialRelationship](#familialrelationship) |
-| <a id="relationship_cordialness"></a>**cordialness** | <sub>0..1</sub><br/>[CordialnessEnum](#cordialnessenum) | [Relationship](#relationship) |
-| <a id="cordialness"></a>**cordialness** | <sub>0..1</sub><br/>string |  |
-| <a id="diagnosis"></a>**diagnosis** | <sub>0..1</sub><br/>[DiagnosisConcept](#diagnosisconcept) | [MedicalEvent](#medicalevent) |
-| <a id="employed at"></a>**employed at** | <sub>0..1</sub><br/>[Company](#company) | [EmploymentEvent](#employmentevent) |
-| <a id="ended at time"></a>**ended at time** | <sub>0..1</sub><br/>date | [BirthEvent](#birthevent), [EmploymentEvent](#employmentevent), [Event](#event), [FamilialRelationship](#familialrelationship), [MarriageEvent](#marriageevent), [MedicalEvent](#medicalevent), [Relationship](#relationship), [Activity](#activity) |
-| <a id="has birth event"></a>**has birth event** | <sub>0..1</sub><br/>[BirthEvent](#birthevent) | [Person](#person) |
-| <a id="has familial relationships"></a>**has familial relationships** | <sub>0..\*</sub><br/>[FamilialRelationship](#familialrelationship) | [Person](#person) |
-| <a id="has marriage history"></a>**has marriage history** | <sub>0..\*</sub><br/>[MarriageEvent](#marriageevent) |  |
-| <a id="in code system"></a>**in code system** | <sub>0..1</sub><br/>[CodeSystem](#codesystem) | [Concept](#concept), [DiagnosisConcept](#diagnosisconcept), [ProcedureConcept](#procedureconcept) |
-| <a id="in location"></a>**in location** | <sub>0..1</sub><br/>[Place](#place) | [BirthEvent](#birthevent), [MarriageEvent](#marriageevent), [MedicalEvent](#medicalevent), [WithLocation](#withlocation) |
-| <a id="is current"></a>**is current** | <sub>0..1</sub><br/>boolean | [BirthEvent](#birthevent), [EmploymentEvent](#employmentevent), [Event](#event), [MarriageEvent](#marriageevent), [MedicalEvent](#medicalevent) |
-| <a id="person__is_living"></a>**is_living** | <sub>0..1</sub><br/>[LifeStatusEnum](#lifestatusenum) | [Person](#person) |
-| <a id="life_status"></a>**life_status** | <sub>0..1</sub><br/>[LifeStatusEnum](#lifestatusenum) |  |
-| <a id="long_id"></a>**long_id** | <sub>0..1</sub><br/>[LongEnum](#longenum) | [CodeSystem](#codesystem) |
-| <a id="married to"></a>**married to** | <sub>0..1</sub><br/>[Person](#person) | [MarriageEvent](#marriageevent) |
-| <a id="metadata"></a>**metadata**<br/>Example of a slot that has an unconstrained range | <sub>0..1</sub><br/>[AnyObject](#anyobject) | [BirthEvent](#birthevent), [Dataset](#dataset), [EmploymentEvent](#employmentevent), [Event](#event), [MarriageEvent](#marriageevent), [MedicalEvent](#medicalevent) |
-| <a id="mixin_slot_i"></a>**mixin_slot_I** | <sub>0..1</sub><br/>string |  |
-| <a id="dataset__persons"></a>**persons** | <sub>0..\*</sub><br/>[Person](#person) | [Dataset](#dataset) |
-| <a id="procedure"></a>**procedure** | <sub>0..1</sub><br/>[ProcedureConcept](#procedureconcept) | [MedicalEvent](#medicalevent) |
-| <a id="familialrelationship_related to"></a>**related to** | <sub>1..1</sub><br/>[Person](#person) | [FamilialRelationship](#familialrelationship) |
-| <a id="related to"></a>**related to** | <sub>0..1</sub><br/>string | [Relationship](#relationship) |
-| <a id="classwithspaces__slot_with_space_1"></a>**slot with space 1** | <sub>0..1</sub><br/>string | [SubSubClass2](#subsubclass2), [ClassWithSpaces](#classwithspaces), [SubclassTest](#subclasstest), [TubSubClass1](#tubsubclass1) |
-| <a id="subclasstest__slot_with_space_2"></a>**slot with space 2** | <sub>0..1</sub><br/>[ClassWithSpaces](#classwithspaces) | [SubSubClass2](#subsubclass2), [SubclassTest](#subclasstest), [TubSubClass1](#tubsubclass1) |
-| <a id="person_species name"></a>**species name** | <sub>0..1</sub><br/>string | [Person](#person) |
-| <a id="species name"></a>**species name** | <sub>0..1</sub><br/>string |  |
-| <a id="started at time"></a>**started at time** | <sub>0..1</sub><br/>date | [BirthEvent](#birthevent), [EmploymentEvent](#employmentevent), [Event](#event), [FamilialRelationship](#familialrelationship), [MarriageEvent](#marriageevent), [MedicalEvent](#medicalevent), [Relationship](#relationship), [Activity](#activity) |
-| <a id="person_stomach count"></a>**stomach count** | <sub>0..1</sub><br/>integer | [Person](#person) |
-| <a id="stomach count"></a>**stomach count** | <sub>0..1</sub><br/>integer |  |
-| <a id="street"></a>**street** | <sub>0..1</sub><br/>string | [Address](#address) |
-| <a id="fakeclass__test_attribute"></a>**test_attribute** | <sub>0..1</sub><br/>string | [FakeClass](#fakeclass) |
-| <a id="tree_slot_a"></a>**tree_slot_A** | <sub>0..1</sub><br/>string |  |
-| <a id="tree_slot_b"></a>**tree_slot_B** | <sub>0..1</sub><br/>string |  |
-| <a id="tree_slot_c"></a>**tree_slot_C** | <sub>0..1</sub><br/>string |  |
-| <a id="employmentevent_type"></a>**type** | <sub>0..1</sub><br/>string | [EmploymentEvent](#employmentevent) |
-| <a id="familialrelationship_type"></a>**type** | <sub>1..1</sub><br/>[FamilialRelationshipType](#familialrelationshiptype) | [FamilialRelationship](#familialrelationship) |
-| <a id="type"></a>**type** | <sub>0..1</sub><br/>string | [Relationship](#relationship) |
-| <a id="used"></a>**used** | <sub>0..1</sub><br/>string | [Activity](#activity) |
-| <a id="was associated with"></a>**was associated with** | <sub>0..1</sub><br/>[Agent](#agent) | [Activity](#activity) |
-| <a id="was generated by"></a>**was generated by** | <sub>0..1</sub><br/>[Activity](#activity) |  |
-| <a id="was informed by"></a>**was informed by** | <sub>0..1</sub><br/>[Activity](#activity) | [Activity](#activity), [Agent](#agent) |
+| <a id="slot-id"></a>**id** | <sub>1..1</sub><br/>string | [CodeSystem](#codesystem), [Company](#company), [Concept](#concept), [DiagnosisConcept](#diagnosisconcept), [Organization](#organization), [Person](#person), [Place](#place), [ProcedureConcept](#procedureconcept), [Activity](#activity), [Agent](#agent) |
+| <a id="slot-person_name"></a><a id="slot-name"></a>**name** | <sub>0..1</sub><br/>string | [CodeSystem](#codesystem), [Company](#company), [Concept](#concept), [DiagnosisConcept](#diagnosisconcept), [Friend](#friend), [Organization](#organization), [Person](#person), [Place](#place), [ProcedureConcept](#procedureconcept) |
+| <a id="slot-description"></a>**description** | <sub>0..1</sub><br/>string | [Activity](#activity) |
+| <a id="slot-has medical history"></a>**has medical history** | <sub>0..\*</sub><br/>[MedicalEvent](#medicalevent) | [Person](#person) |
+| <a id="slot-has employment history"></a>**has employment history** | <sub>0..\*</sub><br/>[EmploymentEvent](#employmentevent) | [Person](#person) |
+| <a id="slot-acted on behalf of"></a>**acted on behalf of** | <sub>0..1</sub><br/>[Agent](#agent) | [Agent](#agent) |
+| <a id="slot-dataset__activities"></a>**activities** | <sub>0..\*</sub><br/>[Activity](#activity) | [Dataset](#dataset) |
+| <a id="slot-activity set"></a>**activity set** | <sub>0..\*</sub><br/>[Activity](#activity) |  |
+| <a id="slot-addresses"></a>**addresses** | <sub>0..\*</sub><br/>[Address](#address) | [Person](#person) |
+| <a id="slot-age in years"></a>**age in years**<br/>number of years since birth | <sub>0..1</sub><br/>integer | [Person](#person) |
+| <a id="slot-agent set"></a>**agent set** | <sub>0..\*</sub><br/>[Agent](#agent) |  |
+| <a id="slot-hasaliases__aliases"></a>**aliases** | <sub>0..\*</sub><br/>string | [Company](#company), [HasAliases](#hasaliases), [Organization](#organization), [Person](#person), [Place](#place) |
+| <a id="slot-altitude"></a>**altitude** | <sub>0..1</sub><br/>decimal | [Address](#address) |
+| <a id="slot-anyofsimpletype__attribute1"></a>**attribute1** | <sub>0..1</sub><br/>string | [AnyOfSimpleType](#anyofsimpletype) |
+| <a id="slot-anyofclasses__attribute2"></a>**attribute2** | <sub>0..1</sub><br/>string | [AnyOfClasses](#anyofclasses) |
+| <a id="slot-anyofenums__attribute3"></a>**attribute3** | <sub>0..1</sub><br/>string | [AnyOfEnums](#anyofenums) |
+| <a id="slot-anyofmix__attribute4"></a>**attribute4** | <sub>0..1</sub><br/>string | [AnyOfMix](#anyofmix) |
+| <a id="slot-equalsstring__attribute5"></a>**attribute5** | <sub>0..1</sub><br/>string | [EqualsString](#equalsstring) |
+| <a id="slot-equalsstringin__attribute6"></a>**attribute6** | <sub>0..1</sub><br/>string | [EqualsStringIn](#equalsstringin) |
+| <a id="slot-company__ceo"></a>**ceo** | <sub>0..1</sub><br/>[Person](#person) | [Company](#company) |
+| <a id="slot-city"></a>**city** | <sub>0..1</sub><br/>string | [Address](#address) |
+| <a id="slot-dataset__code_systems"></a>**code systems** | <sub>0..\*</sub><br/>[CodeSystem](#codesystem) | [Dataset](#dataset) |
+| <a id="slot-dataset__companies"></a>**companies** | <sub>0..\*</sub><br/>[Company](#company) | [Dataset](#dataset) |
+| <a id="slot-familialrelationship_cordialness"></a><a id="slot-relationship_cordialness"></a>**cordialness** | <sub>0..1</sub><br/>[CordialnessEnum](#cordialnessenum) | [FamilialRelationship](#familialrelationship), [Relationship](#relationship) |
+| <a id="slot-diagnosis"></a>**diagnosis** | <sub>0..1</sub><br/>[DiagnosisConcept](#diagnosisconcept) | [MedicalEvent](#medicalevent) |
+| <a id="slot-employed at"></a>**employed at** | <sub>0..1</sub><br/>[Company](#company) | [EmploymentEvent](#employmentevent) |
+| <a id="slot-ended at time"></a>**ended at time** | <sub>0..1</sub><br/>date | [BirthEvent](#birthevent), [EmploymentEvent](#employmentevent), [Event](#event), [FamilialRelationship](#familialrelationship), [MarriageEvent](#marriageevent), [MedicalEvent](#medicalevent), [Relationship](#relationship), [Activity](#activity) |
+| <a id="slot-has birth event"></a>**has birth event** | <sub>0..1</sub><br/>[BirthEvent](#birthevent) | [Person](#person) |
+| <a id="slot-has familial relationships"></a>**has familial relationships** | <sub>0..\*</sub><br/>[FamilialRelationship](#familialrelationship) | [Person](#person) |
+| <a id="slot-has marriage history"></a>**has marriage history** | <sub>0..\*</sub><br/>[MarriageEvent](#marriageevent) |  |
+| <a id="slot-in code system"></a>**in code system** | <sub>0..1</sub><br/>[CodeSystem](#codesystem) | [Concept](#concept), [DiagnosisConcept](#diagnosisconcept), [ProcedureConcept](#procedureconcept) |
+| <a id="slot-in location"></a>**in location** | <sub>0..1</sub><br/>[Place](#place) | [BirthEvent](#birthevent), [MarriageEvent](#marriageevent), [MedicalEvent](#medicalevent), [WithLocation](#withlocation) |
+| <a id="slot-is current"></a>**is current** | <sub>0..1</sub><br/>boolean | [BirthEvent](#birthevent), [EmploymentEvent](#employmentevent), [Event](#event), [MarriageEvent](#marriageevent), [MedicalEvent](#medicalevent) |
+| <a id="slot-person__is_living"></a>**is_living** | <sub>0..1</sub><br/>[LifeStatusEnum](#lifestatusenum) | [Person](#person) |
+| <a id="slot-life_status"></a>**life_status** | <sub>0..1</sub><br/>[LifeStatusEnum](#lifestatusenum) |  |
+| <a id="slot-long_id"></a>**long_id** | <sub>0..1</sub><br/>[LongEnum](#longenum) | [CodeSystem](#codesystem) |
+| <a id="slot-married to"></a>**married to** | <sub>0..1</sub><br/>[Person](#person) | [MarriageEvent](#marriageevent) |
+| <a id="slot-metadata"></a>**metadata**<br/>Example of a slot that has an unconstrained range | <sub>0..1</sub><br/>[AnyObject](#anyobject) | [BirthEvent](#birthevent), [Dataset](#dataset), [EmploymentEvent](#employmentevent), [Event](#event), [MarriageEvent](#marriageevent), [MedicalEvent](#medicalevent) |
+| <a id="slot-mixin_slot_i"></a>**mixin_slot_I** | <sub>0..1</sub><br/>string |  |
+| <a id="slot-dataset__persons"></a>**persons** | <sub>0..\*</sub><br/>[Person](#person) | [Dataset](#dataset) |
+| <a id="slot-procedure"></a>**procedure** | <sub>0..1</sub><br/>[ProcedureConcept](#procedureconcept) | [MedicalEvent](#medicalevent) |
+| <a id="slot-familialrelationship_related to"></a>**related to** | <sub>1..1</sub><br/>[Person](#person) | [FamilialRelationship](#familialrelationship) |
+| <a id="slot-related to"></a>**related to** | <sub>0..1</sub><br/>string | [Relationship](#relationship) |
+| <a id="slot-classwithspaces__slot_with_space_1"></a>**slot with space 1** | <sub>0..1</sub><br/>string | [SubSubClass2](#subsubclass2), [ClassWithSpaces](#classwithspaces), [SubclassTest](#subclasstest), [TubSubClass1](#tubsubclass1) |
+| <a id="slot-subclasstest__slot_with_space_2"></a>**slot with space 2** | <sub>0..1</sub><br/>[ClassWithSpaces](#classwithspaces) | [SubSubClass2](#subsubclass2), [SubclassTest](#subclasstest), [TubSubClass1](#tubsubclass1) |
+| <a id="slot-person_species name"></a>**species name** | <sub>0..1</sub><br/>string | [Person](#person) |
+| <a id="slot-started at time"></a>**started at time** | <sub>0..1</sub><br/>date | [BirthEvent](#birthevent), [EmploymentEvent](#employmentevent), [Event](#event), [FamilialRelationship](#familialrelationship), [MarriageEvent](#marriageevent), [MedicalEvent](#medicalevent), [Relationship](#relationship), [Activity](#activity) |
+| <a id="slot-person_stomach count"></a>**stomach count** | <sub>0..1</sub><br/>integer | [Person](#person) |
+| <a id="slot-street"></a>**street** | <sub>0..1</sub><br/>string | [Address](#address) |
+| <a id="slot-fakeclass__test_attribute"></a>**test_attribute** | <sub>0..1</sub><br/>string | [FakeClass](#fakeclass) |
+| <a id="slot-tree_slot_a"></a>**tree_slot_A** | <sub>0..1</sub><br/>string |  |
+| <a id="slot-tree_slot_b"></a>**tree_slot_B** | <sub>0..1</sub><br/>string |  |
+| <a id="slot-tree_slot_c"></a>**tree_slot_C** | <sub>0..1</sub><br/>string |  |
+| <a id="slot-employmentevent_type"></a><a id="slot-type"></a>**type** | <sub>0..1</sub><br/>string | [EmploymentEvent](#employmentevent), [Relationship](#relationship) |
+| <a id="slot-familialrelationship_type"></a>**type** | <sub>1..1</sub><br/>[FamilialRelationshipType](#familialrelationshiptype) | [FamilialRelationship](#familialrelationship) |
+| <a id="slot-used"></a>**used** | <sub>0..1</sub><br/>string | [Activity](#activity) |
+| <a id="slot-was associated with"></a>**was associated with** | <sub>0..1</sub><br/>[Agent](#agent) | [Activity](#activity) |
+| <a id="slot-was generated by"></a>**was generated by** | <sub>0..1</sub><br/>[Activity](#activity) |  |
+| <a id="slot-was informed by"></a>**was informed by** | <sub>0..1</sub><br/>[Activity](#activity) | [Activity](#activity), [Agent](#agent) |
 
 ## Enums
 
@@ -1569,8 +1565,8 @@ WithLocation ||--|o Place : "in location"
 
 #### Used by
 
- *  **[FamilialRelationship](#familialrelationship)** *[FamilialRelationship_cordialness](#familialrelationship_cordialness)*  <sub>0..1</sub> 
- *  **[Relationship](#relationship)** *[Relationship_cordialness](#relationship_cordialness)*  <sub>0..1</sub> 
+ *  **[FamilialRelationship](#familialrelationship)** *[FamilialRelationship_cordialness](#slot-familialrelationship_cordialness)*  <sub>0..1</sub> 
+ *  **[Relationship](#relationship)** *[Relationship_cordialness](#slot-relationship_cordialness)*  <sub>0..1</sub> 
 
 ### DiagnosisType
 
@@ -1603,7 +1599,7 @@ codes for different kinds of employment/HR related events
 
 #### Used by
 
- *  **[FamilialRelationship](#familialrelationship)** *[FamilialRelationship_type](#familialrelationship_type)*  <sub>1..1</sub> 
+ *  **[FamilialRelationship](#familialrelationship)** *[FamilialRelationship_type](#slot-familialrelationship_type)*  <sub>1..1</sub> 
 
 ### KitchenStatus
 
@@ -1626,7 +1622,7 @@ codes for different kinds of employment/HR related events
 
 #### Used by
 
- *  **[Person](#person)** *[person__is_living](#person__is_living)*  <sub>0..1</sub> 
+ *  **[Person](#person)** *[person__is_living](#slot-person__is_living)*  <sub>0..1</sub> 
 
 ### LongEnum
 
@@ -1654,7 +1650,7 @@ An example enum whose joined values will exceed 255 characters.
 
 #### Used by
 
- *  **[CodeSystem](#codesystem)** *[long_id](#long_id)*  <sub>0..1</sub> 
+ *  **[CodeSystem](#codesystem)** *[long_id](#slot-long_id)*  <sub>0..1</sub> 
 
 ### OtherCodes
 

@@ -100,26 +100,26 @@ classes:
 
 
 def test_attribute_links_point_to_slots_table_anchors(tmp_path):
-    """Attribute links target the slot's anchor, and Used By lists only the owning class."""
+    """Attribute links target the slot anchor; identical attributes share one row."""
     schema_path = tmp_path / "attribute_links.yaml"
     schema_path.write_text(ATTRIBUTE_SCHEMA)
 
     output = MarkdownDataDictGen(str(schema_path)).serialize()
 
     # The Slots table names each attribute slot <class>__<attribute> and anchors it that way.
-    assert '<a id="person__name"></a>' in output
-    assert '<a id="pet__name"></a>' in output
-    # The row shows the attribute name, not the flattened slot name.
-    assert '<a id="person__name"></a>**name**' in output
+    assert '<a id="slot-person__name"></a>' in output
+    assert '<a id="slot-pet__name"></a>' in output
+    # Identical attributes share one row that carries both anchors.
+    assert '<a id="slot-person__name"></a><a id="slot-pet__name"></a>**name**' in output
     assert "**person__name**" not in output
     # Each class links its own attribute to that anchor, never to the bare attribute name.
-    assert "[name](#person__name)" in output
-    assert "[name](#pet__name)" in output
+    assert "[name](#slot-person__name)" in output
+    assert "[name](#slot-pet__name)" in output
     assert "(#name)" not in output
 
-    person_row = next(line for line in output.splitlines() if line.startswith('| <a id="person__name">'))
+    person_row = next(line for line in output.splitlines() if line.startswith('| <a id="slot-person__name">'))
     assert "[Person](#person)" in person_row
-    assert "[Pet]" not in person_row
+    assert "[Pet](#pet)" in person_row
 
 
 MIXIN_SCHEMA = """
@@ -155,10 +155,11 @@ def test_attribute_of_ancestor_mixin_links_to_slots_table_anchor(tmp_path):
 
     output = MarkdownDataDictGen(str(schema_path)).serialize()
 
-    assert '<a id="timestamped__created_at"></a>' in output
-    assert "[created_at](#timestamped__created_at)" in output
+    assert '<a id="slot-timestamped__created_at"></a>' in output
+    assert "[created_at](#slot-timestamped__created_at)" in output
     assert "(#created_at)" not in output
-    created_at_row = next(line for line in output.splitlines() if line.startswith('| <a id="timestamped__created_at">'))
+    row_start = '| <a id="slot-timestamped__created_at">'
+    created_at_row = next(line for line in output.splitlines() if line.startswith(row_start))
     assert "[Child](#child)" in created_at_row
 
 
@@ -174,11 +175,11 @@ def test_attributes_are_grouped_as_own_then_inherited_then_mixin(tmp_path):
     header = rows.index("| Name | Cardinality: | Type | Description |")
     names = [row.split(" | ")[0].removeprefix("| ") for row in rows[header + 2 :]]
 
-    assert "[extra](#child__extra)" in names[0]
+    assert "[extra](#slot-child__extra)" in names[0]
     assert names[1] == "**Inherited from:&nbsp;[Base](#base)**"
-    assert "[code](#base__code)" in names[2]
+    assert "[code](#slot-base__code)" in names[2]
     assert names[3] == "**Mixin:&nbsp;[Timestamped](#timestamped)**"
-    assert "[created_at](#timestamped__created_at)" in names[4]
+    assert "[created_at](#slot-timestamped__created_at)" in names[4]
     assert len(names) == 5
 
 
