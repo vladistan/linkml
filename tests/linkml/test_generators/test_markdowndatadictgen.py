@@ -599,3 +599,63 @@ def test_standalone_section_lists_only_classes_outside_the_hierarchy(tmp_path):
     assert "[Lone](#lone)" in standalone
     for name in ("Base", "Middle", "Leaf", "Marked"):
         assert f"[{name}](" not in standalone, name
+
+
+_NARROWING_SCHEMA = """
+id: https://example.org/narrowing
+name: narrowing
+prefixes:
+  ex: https://example.org/narrowing/
+  linkml: https://w3id.org/linkml/
+default_prefix: ex
+imports:
+  - linkml:types
+classes:
+  Thing:
+    slots:
+      - label
+      - part
+  Named:
+    is_a: Thing
+    slot_usage:
+      label:
+        required: true
+      part:
+        range: Named
+  Plain:
+    is_a: Thing
+slots:
+  label:
+    range: string
+  part:
+    range: Thing
+"""
+
+
+def _class_section(output: str, name: str) -> str:
+    return output.split(f"### {name}\n")[1].split("\n### ")[0]
+
+
+def test_slot_usage_keeps_a_slot_under_the_class_it_is_inherited_from(tmp_path):
+    path = tmp_path / "narrowing.yaml"
+    path.write_text(_NARROWING_SCHEMA)
+
+    output = MarkdownDataDictGen(str(path)).serialize()
+
+    named = _class_section(output, "Named")
+    inherited = named.split("Inherited from:")[1]
+    assert "label" in inherited
+    assert "*(narrowed as required)*" in inherited
+    assert "*(narrowed to Named)*" in inherited
+    assert "narrowed" not in _class_section(output, "Plain")
+
+
+def test_referenced_by_lists_each_reference_once(tmp_path):
+    path = tmp_path / "narrowing.yaml"
+    path.write_text(_NARROWING_SCHEMA)
+
+    output = MarkdownDataDictGen(str(path)).serialize()
+
+    referenced = _class_section(output, "Named").split("#### Referenced by:")[1]
+    lines = [line for line in referenced.splitlines() if "**[" in line]
+    assert len(lines) == len(set(lines))

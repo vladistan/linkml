@@ -465,11 +465,11 @@ style FamilialRelationship fill:#fde68a,stroke:#b45309,stroke-width:3px
 | Name | Cardinality: | Type | Description |
 | --- | --- | --- | --- |
 | **[cordialness](#slot-familialrelationship_cordialness)** | <sub>0..1</sub> | [CordialnessEnum](#cordialnessenum) |  |
-| **[related to](#slot-familialrelationship_related to)** | <sub>1..1</sub> | [Person](#person) |  |
-| **[type](#slot-familialrelationship_type)** | <sub>1..1</sub> | [FamilialRelationshipType](#familialrelationshiptype) |  |
 | **Inherited from:&nbsp;[Relationship](#relationship)** |  |  |  |
 | **[ended at time](#slot-ended at time)** | <sub>0..1</sub> | date |  |
 | **[started at time](#slot-started at time)** | <sub>0..1</sub> | date |  |
+| **[related to](#slot-familialrelationship_related to)** *(narrowed as required, to Person)* | <sub>1..1</sub> | [Person](#person) |  |
+| **[type](#slot-familialrelationship_type)** *(narrowed as required, to FamilialRelationshipType)* | <sub>1..1</sub> | [FamilialRelationshipType](#familialrelationshiptype) |  |
 
 #### Parents
 

@@ -1211,8 +1211,10 @@ class MarkdownDataDictGen(Generator):
             # Slots that come from a parent class or a mixin go in a section of their own
             origin = self._slot_origin_class(slot, cls)
             group = None
+            narrowing = None
             if origin and origin != cls.name:
                 group = ("mixin" if self._schema_view.get_class(origin).mixin else "inherited", origin)
+                narrowing = self._slot_narrowing(slot, cls, origin)
 
             # Add source styling (inherited, from mixin, etc.)
             if source_info["source"] == "parent":
@@ -1221,6 +1223,8 @@ class MarkdownDataDictGen(Generator):
                 name_display = f"_{slot_link_text}_"
             else:
                 name_display = f"**{slot_link_text}**"
+            if narrowing:
+                name_display += f" *({narrowing})*"
 
             attributes.append(
                 {
@@ -1427,16 +1431,32 @@ class MarkdownDataDictGen(Generator):
         return slot.name
 
     def _slot_origin_class(self, slot: SlotDefinition, cls: ClassDefinition) -> str | None:
-        """Return the nearest class in the ancestry of ``cls`` (itself first) that declares the slot."""
+        """Return the nearest class in the ancestry of ``cls`` (itself first) that declares the slot.
+
+        A ``slot_usage`` on ``cls`` itself does not count: the slot still comes from the ancestor it
+        narrows. A ``slot_usage`` on an ancestor does count, since that is the version ``cls`` inherits.
+        """
         if not hasattr(self, "_schema_view"):
             self._schema_view = SchemaView(self.schema_location)
         for ancestor in self._schema_view.class_ancestors(cls.name):
             declared = self._schema_view.get_class(ancestor)
             if slot.name in (declared.attributes or {}) or slot.name in (declared.slots or []):
                 return ancestor
-            if slot.name in (declared.slot_usage or {}):
+            if ancestor != cls.name and slot.name in (declared.slot_usage or {}):
                 return ancestor
         return None
+
+    def _slot_narrowing(self, slot: SlotDefinition, cls: ClassDefinition, origin: str) -> str | None:
+        """Describe how the ``slot_usage`` of ``cls`` narrows a slot it inherits from ``origin``."""
+        if slot.name not in (cls.slot_usage or {}):
+            return None
+        inherited = self._schema_view.induced_slot(slot.name, origin)
+        changes = []
+        if slot.required and not inherited.required:
+            changes.append("as required")
+        if slot.range != inherited.range:
+            changes.append(f"to {slot.range}")
+        return "narrowed " + ", ".join(changes) if changes else "refined"
 
     def _slot_anchor(self, name: str) -> str:
         """Return the anchor of a slot row.
@@ -1506,6 +1526,8 @@ class MarkdownDataDictGen(Generator):
 
     def list_classes(self, class_refs, cls: ClassDefinition, items: list[str]) -> None:
         """Add class references to the items list."""
+        # A slot and its slot_usage copy name the same reference, so each line is written once
+        seen: set[str] = set()
         for slot_name in sorted(class_refs.slotrefs):
             slot = self.schema.slots[slot_name]
             if slot.range == cls.name:
@@ -1519,11 +1541,12 @@ class MarkdownDataDictGen(Generator):
                         if slot.name.startswith(prefix):
                             slot_display_name = slot.name[len(prefix) :]
 
-                    items.append(
-                        self.bullet(
-                            f" **{self.class_link(domain)}** : {slot_display_name}{self.predicate_cardinality(slot)} "
-                        )
+                    line = self.bullet(
+                        f" **{self.class_link(domain)}** : {slot_display_name}{self.predicate_cardinality(slot)} "
                     )
+                    if line not in seen:
+                        seen.add(line)
+                        items.append(line)
 
     def visit_subset(self, subset: SubsetDefinition) -> str | None:
         # TODO: Implement subset documentation generation
