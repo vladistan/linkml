@@ -1246,6 +1246,7 @@ style Sub sub class 2 fill:#fde68a,stroke:#b45309,stroke-width:3px
 #### Parents
 
  * [SubclassTest](#subclasstest)
+     * [ClassWithSpaces](#classwithspaces)
 
 
 
@@ -1435,6 +1436,7 @@ style tub sub class 1 fill:#fde68a,stroke:#b45309,stroke-width:3px
 #### Parents
 
  * [SubclassTest](#subclasstest)
+     * [ClassWithSpaces](#classwithspaces)
 
 
 

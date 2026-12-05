@@ -662,6 +662,30 @@ def test_slot_narrowed_by_a_parent_stays_under_the_class_that_declares_it(tmp_pa
     assert "Inherited from:&nbsp;[Named]" not in nicknamed
     inherited = nicknamed.split("Inherited from:&nbsp;[Thing]")[1]
     assert "*(narrowed as required by [Named](#named))*" in inherited
+    assert "*(narrowed to Named by [Named](#named))*" in inherited
+
+
+def test_narrowing_names_the_class_that_did_it_when_a_child_only_refines(tmp_path):
+    schema = _NARROWING_SCHEMA.replace(
+        "  Nicknamed:\n    is_a: Named\n",
+        "  Nicknamed:\n    is_a: Named\n    slot_usage:\n      label:\n        description: A nickname\n",
+    )
+    path = tmp_path / "narrowing.yaml"
+    path.write_text(schema)
+
+    output = MarkdownDataDictGen(str(path)).serialize()
+
+    assert "*(narrowed as required by [Named](#named))*" in _class_section(output, "Nicknamed")
+
+
+def test_parents_lists_the_whole_chain_nearest_first(tmp_path):
+    path = tmp_path / "narrowing.yaml"
+    path.write_text(_NARROWING_SCHEMA)
+
+    parents = _class_section(MarkdownDataDictGen(str(path)).serialize(), "Nicknamed").split("#### Parents")[1]
+
+    assert parents.index("[Named](#named)") < parents.index("[Thing](#thing)")
+    assert "\n     * [Thing](#thing)" in parents
 
 
 def test_referenced_by_lists_each_reference_once(tmp_path):

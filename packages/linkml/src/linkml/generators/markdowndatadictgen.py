@@ -1167,7 +1167,20 @@ class MarkdownDataDictGen(Generator):
         # Parents
         if cls.is_a is not None:
             items.append(self.header(4, "Parents"))
-            items.append(self.bullet(f"{self.class_link(cls.is_a, use_desc=True)}"))
+            # The whole chain, nearest parent first, each level indented under the one before
+            parent = cls.is_a
+            level = 0
+            while parent is not None:
+                parent_cls = self.schema.classes[parent]
+                line = self.class_link(parent_cls, use_desc=True)
+                if self.uris:
+                    curie = parent_cls.class_uri or self.namespaces.uri_or_curie_for(
+                        str(self.namespaces._base), camelcase(parent_cls.name)
+                    )
+                    line += f" ({self._curie_link(curie)})"
+                items.append(self.bullet(line, level))
+                parent = parent_cls.is_a
+                level += 1
 
         # Children
         if relationships["children"]:
@@ -1445,26 +1458,39 @@ class MarkdownDataDictGen(Generator):
         return None
 
     def _slot_narrowing(self, slot: SlotDefinition, cls: ClassDefinition, origin: str) -> str | None:
-        """Describe how a ``slot_usage`` narrows a slot that ``cls`` inherits from ``origin``.
+        """Describe how ``slot_usage`` narrows a slot that ``cls`` inherits from ``origin``.
 
-        The ``slot_usage`` is that of ``cls`` or of the nearest class between it and ``origin``;
-        the note names that class when it is not ``cls``.
+        Each change names the class that made it, unless that class is ``cls`` itself.
         """
         ancestors = self._schema_view.class_ancestors(cls.name)
-        between = ancestors[: ancestors.index(origin)] if origin in ancestors else [cls.name]
-        narrower = next(
-            (name for name in between if slot.name in (self._schema_view.get_class(name).slot_usage or {})), None
-        )
-        if narrower is None:
+        if origin not in ancestors:
             return None
-        inherited = self._schema_view.induced_slot(slot.name, origin)
+        # From the class just below the origin down to cls
+        chain = list(reversed(ancestors[: ancestors.index(origin)]))
+        narrowers = [name for name in chain if slot.name in (self._schema_view.get_class(name).slot_usage or {})]
+        if not narrowers:
+            return None
+
+        def by(name: str) -> str:
+            return "" if name == cls.name else f" by {self.class_link(name)}"
+
+        previous = self._schema_view.induced_slot(slot.name, origin)
+        required_by = range_by = None
+        for name in chain:
+            current = self._schema_view.induced_slot(slot.name, name)
+            if current.required and not previous.required:
+                required_by = name
+            if current.range != previous.range:
+                range_by = name
+            previous = current
         changes = []
-        if slot.required and not inherited.required:
-            changes.append("as required")
-        if slot.range != inherited.range:
-            changes.append(f"to {slot.range}")
-        note = "narrowed " + ", ".join(changes) if changes else "refined"
-        return note if narrower == cls.name else f"{note} by {self.class_link(narrower)}"
+        if required_by:
+            changes.append(f"as required{by(required_by)}")
+        if range_by:
+            changes.append(f"to {slot.range}{by(range_by)}")
+        if changes:
+            return "narrowed " + ", ".join(changes)
+        return f"refined{by(narrowers[-1])}"
 
     def _slot_anchor(self, name: str) -> str:
         """Return the anchor of a slot row.
