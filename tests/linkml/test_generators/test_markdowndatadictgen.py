@@ -624,6 +624,8 @@ classes:
         range: Named
   Plain:
     is_a: Thing
+  Nicknamed:
+    is_a: Named
 slots:
   label:
     range: string
@@ -648,6 +650,18 @@ def test_slot_usage_keeps_a_slot_under_the_class_it_is_inherited_from(tmp_path):
     assert "*(narrowed as required)*" in inherited
     assert "*(narrowed to Named)*" in inherited
     assert "narrowed" not in _class_section(output, "Plain")
+
+
+def test_slot_narrowed_by_a_parent_stays_under_the_class_that_declares_it(tmp_path):
+    path = tmp_path / "narrowing.yaml"
+    path.write_text(_NARROWING_SCHEMA)
+
+    output = MarkdownDataDictGen(str(path)).serialize()
+
+    nicknamed = _class_section(output, "Nicknamed")
+    assert "Inherited from:&nbsp;[Named]" not in nicknamed
+    inherited = nicknamed.split("Inherited from:&nbsp;[Thing]")[1]
+    assert "*(narrowed as required by [Named](#named))*" in inherited
 
 
 def test_referenced_by_lists_each_reference_once(tmp_path):

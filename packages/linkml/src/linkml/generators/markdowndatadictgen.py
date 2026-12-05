@@ -1433,8 +1433,8 @@ class MarkdownDataDictGen(Generator):
     def _slot_origin_class(self, slot: SlotDefinition, cls: ClassDefinition) -> str | None:
         """Return the nearest class in the ancestry of ``cls`` (itself first) that declares the slot.
 
-        A ``slot_usage`` on ``cls`` itself does not count: the slot still comes from the ancestor it
-        narrows. A ``slot_usage`` on an ancestor does count, since that is the version ``cls`` inherits.
+        A ``slot_usage`` does not count, on ``cls`` or on a class in between: it narrows the slot,
+        and the slot still comes from the class that declares it.
         """
         if not hasattr(self, "_schema_view"):
             self._schema_view = SchemaView(self.schema_location)
@@ -1442,13 +1442,20 @@ class MarkdownDataDictGen(Generator):
             declared = self._schema_view.get_class(ancestor)
             if slot.name in (declared.attributes or {}) or slot.name in (declared.slots or []):
                 return ancestor
-            if ancestor != cls.name and slot.name in (declared.slot_usage or {}):
-                return ancestor
         return None
 
     def _slot_narrowing(self, slot: SlotDefinition, cls: ClassDefinition, origin: str) -> str | None:
-        """Describe how the ``slot_usage`` of ``cls`` narrows a slot it inherits from ``origin``."""
-        if slot.name not in (cls.slot_usage or {}):
+        """Describe how a ``slot_usage`` narrows a slot that ``cls`` inherits from ``origin``.
+
+        The ``slot_usage`` is that of ``cls`` or of the nearest class between it and ``origin``;
+        the note names that class when it is not ``cls``.
+        """
+        ancestors = self._schema_view.class_ancestors(cls.name)
+        between = ancestors[: ancestors.index(origin)] if origin in ancestors else [cls.name]
+        narrower = next(
+            (name for name in between if slot.name in (self._schema_view.get_class(name).slot_usage or {})), None
+        )
+        if narrower is None:
             return None
         inherited = self._schema_view.induced_slot(slot.name, origin)
         changes = []
@@ -1456,7 +1463,8 @@ class MarkdownDataDictGen(Generator):
             changes.append("as required")
         if slot.range != inherited.range:
             changes.append(f"to {slot.range}")
-        return "narrowed " + ", ".join(changes) if changes else "refined"
+        note = "narrowed " + ", ".join(changes) if changes else "refined"
+        return note if narrower == cls.name else f"{note} by {self.class_link(narrower)}"
 
     def _slot_anchor(self, name: str) -> str:
         """Return the anchor of a slot row.
