@@ -8,6 +8,7 @@ for all schema elements.
 
 import base64
 import hashlib
+import json
 import logging
 import os
 import re
@@ -187,10 +188,12 @@ class DiagramRenderer:
         kroki_server: str | None = None,
         diagram_dir: str | None = None,
         pretty_format: bool = False,
+        theme_vars: dict[str, str] | None = None,
     ):
         self.kroki_server = kroki_server
         self.diagram_dir = diagram_dir
         self.pretty_format = pretty_format
+        self.theme_vars = theme_vars
         self._diagram_counter = 0
 
     def format_svg(self, svg_content: str) -> str:
@@ -243,6 +246,10 @@ class DiagramRenderer:
         if clean_source.startswith(f"```{diagram_type}"):
             lines = clean_source.split("\n")
             clean_source = "\n".join(lines[1:-1]) if len(lines) > 2 else clean_source
+
+        if self.theme_vars:
+            init_directive = json.dumps({"theme": "base", "themeVariables": self.theme_vars})
+            clean_source = f"%%{{init: {init_directive}}}%%\n{clean_source}"
 
         if not self.kroki_server:
             return f"```{diagram_type}\n{clean_source}\n```"
@@ -352,6 +359,8 @@ class ClassDiagram(pydantic.BaseModel):
     relationships: set[ClassRelationship] = set({})
     # The class to highlight, when the diagram belongs to one class section.
     focus: str | None = None
+    # The Mermaid style applied to the focused class.
+    focus_style: str = _FOCUS_STYLE
 
     def add_relationship(self, base: str, derived: str, relationship_type: str = "inheritance") -> None:
         self.relationships |= {ClassRelationship(base=base, derived=derived, relationship_type=relationship_type)}
@@ -360,7 +369,7 @@ class ClassDiagram(pydantic.BaseModel):
         # Sort relationships for deterministic output
         sorted_rels = sorted(self.relationships, key=lambda r: (r.relationship_type, r.base, r.derived))
         rels = "\n".join([str(r) for r in sorted_rels])
-        highlight = f"style {_sanitize_class_name_for_mermaid(self.focus)} {_FOCUS_STYLE}\n" if self.focus else ""
+        highlight = f"style {_sanitize_class_name_for_mermaid(self.focus)} {self.focus_style}\n" if self.focus else ""
         return f"classDiagram\n{rels}\n{highlight}"
 
 
@@ -404,6 +413,8 @@ class MarkdownDataDictGen(Generator):
     erd_legend: bool = False
     erd_exclude_slots: tuple[str, ...] = ()
     uris: bool = False
+    diagram_theme_vars: str | dict[str, str] | None = None
+    diagram_focus_style: str = _FOCUS_STYLE
     _diagram_counter: int = 0
 
     schema_classes = set[ClassDefinition]
@@ -444,10 +455,15 @@ class MarkdownDataDictGen(Generator):
 
         self.output = output
         self.schema_class_names = {c.name for c in self.schema.classes.values()}
+        theme_vars = self.diagram_theme_vars
+        if isinstance(theme_vars, str):
+            with open(theme_vars) as theme_vars_file:
+                theme_vars = yaml.safe_load(theme_vars_file)
         self._diagram_renderer = DiagramRenderer(
             kroki_server=self.kroki_server,
             diagram_dir=self.diagram_dir,
             pretty_format=self.pretty_format_svg,
+            theme_vars=theme_vars,
         )
 
     def _generate_header(self) -> list[str]:
@@ -864,7 +880,7 @@ class MarkdownDataDictGen(Generator):
 
     def local_class_diagram(self, cls: ClassDefinition) -> ClassDiagram:
         """Generate a local class diagram showing relationships for a specific class."""
-        class_diagram = ClassDiagram(focus=cls.name)
+        class_diagram = ClassDiagram(focus=cls.name, focus_style=self.diagram_focus_style)
 
         # Add inheritance relationships (ancestors)
         self._add_ancestor_relationships(cls, class_diagram)
@@ -1132,7 +1148,7 @@ class MarkdownDataDictGen(Generator):
             erd_classes.append(cls.name)
             diagram = erd_gen.serialize_classes(erd_classes, follow_references=False, max_hops=0)
             # The generator wraps the diagram in a code fence. The style line goes inside it.
-            style = f"style {cls.name} {_FOCUS_STYLE}"
+            style = f"style {cls.name} {self.diagram_focus_style}"
             body = diagram.rstrip("\n")
             if body.endswith("```"):
                 diagram = body[:-3].rstrip("\n") + f"\n{style}\n```\n"
@@ -1888,6 +1904,19 @@ def pad_heading(text: str) -> str:
     is_flag=True,
     default=False,
     help="Show the URI and the mappings of each class, enum and slot",
+)
+@click.option(
+    "--diagram-theme-vars",
+    type=click.Path(exists=True, dir_okay=False),
+    default=None,
+    help="Path to a JSON or YAML file of Mermaid theme variables (e.g. primaryColor), emitted as a "
+    "%%{init}%% directive with theme base on every diagram. Off by default.",
+)
+@click.option(
+    "--diagram-focus-style",
+    type=str,
+    default=_FOCUS_STYLE,
+    help=f"Mermaid style string applied to the focused class in a per-class diagram (default: {_FOCUS_STYLE!r}).",
 )
 @click.version_option(__version__, "-V", "--version")
 def cli(yamlfile, **kwargs):
