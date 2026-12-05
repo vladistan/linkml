@@ -509,3 +509,51 @@ def test_diagram_legend_table_shows_the_connector_pictures(input_path, tmp_path)
         ("crow's foot and circle", "zero_or_more"),
     ):
         assert f"![{shape}]({tmp_path.name}/erd_legend_{name}.svg)" in output
+
+
+_URI_SCHEMA = """
+id: https://example.org/uris
+name: uris
+prefixes:
+  ex: https://example.org/uris/
+  prov: http://www.w3.org/ns/prov#
+  linkml: https://w3id.org/linkml/
+default_prefix: ex
+imports:
+  - linkml:types
+classes:
+  Run:
+    class_uri: prov:Activity
+    broad_mappings:
+      - prov:Entity
+    slots:
+      - started
+slots:
+  started:
+    range: string
+    slot_uri: prov:startedAtTime
+    related_mappings:
+      - prov:generatedAtTime
+"""
+
+
+@pytest.fixture
+def uri_schema(tmp_path):
+    path = tmp_path / "uris.yaml"
+    path.write_text(_URI_SCHEMA)
+    return str(path)
+
+
+def test_uris_are_hidden_by_default(uri_schema):
+    output = MarkdownDataDictGen(uri_schema).serialize()
+    assert "URI:" not in output
+    assert "mappings:" not in output
+
+
+def test_uris_option_shows_class_and_slot_uris_with_mappings(uri_schema):
+    output = MarkdownDataDictGen(uri_schema, uris=True).serialize()
+    assert "URI: [prov:Activity](http://www.w3.org/ns/prov#Activity)" in output
+    assert "Broad mappings: [prov:Entity](http://www.w3.org/ns/prov#Entity)" in output
+    assert "<br/>URI: [prov:startedAtTime](http://www.w3.org/ns/prov#startedAtTime)" in output
+    assert "<br/>Related mappings: [prov:generatedAtTime](http://www.w3.org/ns/prov#generatedAtTime)" in output
+    assert "Mappings: [prov:startedAtTime]" not in output

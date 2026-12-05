@@ -337,6 +337,16 @@ class ClassRelationship(pydantic.BaseModel):
 # Mermaid style of the class that a per-class diagram is about.
 _FOCUS_STYLE = "fill:#fde68a,stroke:#b45309,stroke-width:3px"
 
+_URI_ATTRIBUTES = ("class_uri", "slot_uri", "enum_uri")
+_MAPPING_KINDS = (
+    ("mappings", "Mappings"),
+    ("exact_mappings", "Exact mappings"),
+    ("close_mappings", "Close mappings"),
+    ("broad_mappings", "Broad mappings"),
+    ("narrow_mappings", "Narrow mappings"),
+    ("related_mappings", "Related mappings"),
+)
+
 
 class ClassDiagram(pydantic.BaseModel):
     relationships: set[ClassRelationship] = set({})
@@ -393,6 +403,7 @@ class MarkdownDataDictGen(Generator):
     pretty_format_svg: bool = False
     erd_legend: bool = False
     erd_exclude_slots: tuple[str, ...] = ()
+    uris: bool = False
     _diagram_counter: int = 0
 
     schema_classes = set[ClassDefinition]
@@ -687,6 +698,7 @@ class MarkdownDataDictGen(Generator):
                     base = self.schema.slots.get(slot_name)
                     source = base if base is not None else slot
                     row["desc"] = source.description.strip() if source.description else ""
+                    row["uris"] = self._uri_lines(source) if self.uris else []
 
             # Build table data
             table_data = []
@@ -698,6 +710,8 @@ class MarkdownDataDictGen(Generator):
                 if desc:
                     # Add description on new line without bold
                     name_with_anchor += f"<br/>{desc}"
+                for line in row.get("uris", []):
+                    name_with_anchor += f"<br/>{line}"
                 # Combine cardinality and range on separate lines
                 type_info = f"{cardinality}<br/>{range_display}" if range_display else cardinality
                 table_data.append({"Name": name_with_anchor, "Cardinality/Range": type_info, "Used By": used_by_links})
@@ -1524,8 +1538,29 @@ class MarkdownDataDictGen(Generator):
                 comment_text = re.sub(r"\^\^[\w:]+$", "", comment).strip()
                 out += self.para(be(comment_text))
 
-        # out = "\n".join([out, f"URI: [{curie}]({uri})", ""])
+        if self.uris:
+            for line in self._uri_lines(obj, curie):
+                out += self.para(line)
         return out
+
+    def _curie_link(self, curie: str) -> str:
+        """A markdown link from a CURIE to its expanded URI, or the bare text when it does not expand."""
+        try:
+            uri = self.namespaces.uri_for(curie)
+        except ValueError:
+            return str(curie)
+        return f"[{curie}]({uri})"
+
+    def _uri_lines(self, obj: Element, default_curie: str | None = None) -> list[str]:
+        """The URI of an element and its mappings, one line per mapping kind."""
+        own = next((getattr(obj, a, None) for a in _URI_ATTRIBUTES if getattr(obj, a, None)), default_curie)
+        lines = [f"URI: {self._curie_link(own)}"] if own else []
+        for attribute, label in _MAPPING_KINDS:
+            # The schema loader repeats an element's own URI in its mappings.
+            values = [v for v in getattr(obj, attribute, None) or [] if v != own]
+            if values:
+                lines.append(f"{label}: " + ", ".join(self._curie_link(v) for v in values))
+        return lines
 
     def is_secondary_ref(self, en: str) -> bool:
         """Check if element is in the neighborhood of requested classes."""
@@ -1786,6 +1821,12 @@ def pad_heading(text: str) -> str:
     "--erd-exclude-slots",
     multiple=True,
     help="Slot names to exclude from ERD diagrams (can be repeated)",
+)
+@click.option(
+    "--uris",
+    is_flag=True,
+    default=False,
+    help="Show the URI and the mappings of each class, enum and slot",
 )
 @click.version_option(__version__, "-V", "--version")
 def cli(yamlfile, **kwargs):
