@@ -557,3 +557,45 @@ def test_uris_option_shows_class_and_slot_uris_with_mappings(uri_schema):
     assert "<br/>URI: [prov:startedAtTime](http://www.w3.org/ns/prov#startedAtTime)" in output
     assert "<br/>Related mappings: [prov:generatedAtTime](http://www.w3.org/ns/prov#generatedAtTime)" in output
     assert "Mappings: [prov:startedAtTime]" not in output
+
+
+_HIERARCHY_SCHEMA = """
+id: https://example.org/hierarchy
+name: hierarchy
+prefixes:
+  ex: https://example.org/hierarchy/
+  linkml: https://w3id.org/linkml/
+default_prefix: ex
+imports:
+  - linkml:types
+classes:
+  Base:
+    description: A root class with a child
+  Middle:
+    is_a: Base
+    description: A class with a parent and a child
+  Leaf:
+    is_a: Middle
+    description: A class with a parent
+  Tagged:
+    mixin: true
+    description: A mixin
+  Marked:
+    mixins:
+      - Tagged
+    description: A class that only uses a mixin
+  Lone:
+    description: A class with no parent, no child and no relationship
+"""
+
+
+def test_standalone_section_lists_only_classes_outside_the_hierarchy(tmp_path):
+    path = tmp_path / "hierarchy.yaml"
+    path.write_text(_HIERARCHY_SCHEMA)
+
+    output = MarkdownDataDictGen(str(path)).serialize()
+
+    standalone = output.split("## Standalone Classes")[1].split("\n## ")[0]
+    assert "[Lone](#lone)" in standalone
+    for name in ("Base", "Middle", "Leaf", "Marked"):
+        assert f"[{name}](" not in standalone, name

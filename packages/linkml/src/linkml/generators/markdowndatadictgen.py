@@ -842,7 +842,11 @@ class MarkdownDataDictGen(Generator):
             if singleton_class in base_classes:
                 continue
 
-            # All other singleton classes are truly standalone
+            # A class with a parent, a mixin or a child belongs to the hierarchy, so it is not isolated
+            cls_def = self.schema.classes[singleton_class]
+            if cls_def.is_a or cls_def.mixins or has_children(singleton_class):
+                continue
+
             truly_standalone_classes.add(singleton_class)
 
         return connected_components, base_classes, truly_standalone_classes
