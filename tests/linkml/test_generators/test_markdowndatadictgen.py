@@ -1,13 +1,21 @@
 """Tests for the markdown data dictionary generator."""
 
+import json
 import os
 from textwrap import dedent
 from unittest.mock import MagicMock, patch
 
 import pytest
+import yaml
 
 from linkml.generators import markdowndatadictgen as mdd_module
-from linkml.generators.markdowndatadictgen import DiagramRenderer, MarkdownDataDictGen, MarkdownTable, SvgCache
+from linkml.generators.markdowndatadictgen import (
+    _FOCUS_STYLE,
+    DiagramRenderer,
+    MarkdownDataDictGen,
+    MarkdownTable,
+    SvgCache,
+)
 
 
 def test_markdown_table_empty():
@@ -697,3 +705,99 @@ def test_referenced_by_lists_each_reference_once(tmp_path):
     referenced = _class_section(output, "Named").split("#### Referenced by:")[1]
     lines = [line for line in referenced.splitlines() if "**[" in line]
     assert len(lines) == len(set(lines))
+
+
+_DIAGRAM_OPTIONS_SCHEMA = """
+id: https://example.org/diagram-options
+name: diagram_options
+prefixes:
+  linkml: https://w3id.org/linkml/
+  ex: https://example.org/
+default_prefix: ex
+imports:
+  - linkml:types
+default_range: string
+classes:
+  Base:
+    attributes:
+      id:
+        identifier: true
+  Child:
+    is_a: Base
+  Other:
+    attributes:
+      id:
+        identifier: true
+  Linked:
+    attributes:
+      ref:
+        range: Other
+"""
+
+
+@pytest.fixture
+def diagram_options_schema(tmp_path):
+    path = tmp_path / "diagram_options.yaml"
+    path.write_text(_DIAGRAM_OPTIONS_SCHEMA)
+    return str(path)
+
+
+def test_diagram_theme_vars_absent_by_default(diagram_options_schema):
+    """Without the option, no diagram carries an %%{init}%% directive."""
+    output = MarkdownDataDictGen(diagram_options_schema).serialize()
+
+    assert "%%{init" not in output
+    assert "## Class Diagram" in output
+    assert "## ERD Diagram" in output
+
+
+def test_diagram_theme_vars_from_json_file(tmp_path, diagram_options_schema):
+    """A JSON theme-vars file is loaded and its init directive appears on every diagram."""
+    theme_path = tmp_path / "theme.json"
+    theme_path.write_text(json.dumps({"primaryColor": "#336699"}))
+
+    output = MarkdownDataDictGen(diagram_options_schema, diagram_theme_vars=str(theme_path)).serialize()
+
+    expected_directive = '%%{init: {"theme": "base", "themeVariables": {"primaryColor": "#336699"}}}%%'
+    assert output.count(expected_directive) >= 2  # the overview class diagram and the ERD diagram
+    # The directive sits inside the mermaid code fence it decorates.
+    class_diagram_block = output.split("## Class Diagram", 1)[1].split("```mermaid\n", 1)[1]
+    assert class_diagram_block.startswith(expected_directive)
+    erd_block = output.split("## ERD Diagram", 1)[1].split("```mermaid\n", 1)[1]
+    assert erd_block.startswith(expected_directive)
+    # Child has no ERD references, so it gets a local class diagram; it must carry the directive too.
+    child_section = _class_section(output, "Child")
+    assert expected_directive in child_section
+    # Linked has an ERD reference, so its per-class diagram is an ERD fragment; it must carry it too.
+    linked_section = _class_section(output, "Linked")
+    assert expected_directive in linked_section
+
+
+def test_diagram_theme_vars_from_yaml_file(tmp_path, diagram_options_schema):
+    """A YAML theme-vars file is loaded the same way as JSON."""
+    theme_path = tmp_path / "theme.yaml"
+    theme_path.write_text(yaml.safe_dump({"primaryColor": "#336699"}))
+
+    output = MarkdownDataDictGen(diagram_options_schema, diagram_theme_vars=str(theme_path)).serialize()
+
+    expected_directive = '%%{init: {"theme": "base", "themeVariables": {"primaryColor": "#336699"}}}%%'
+    assert expected_directive in output
+
+
+def test_diagram_focus_style_default_is_unchanged(diagram_options_schema):
+    """Without the option, the focused-class style line is the module's unchanged default."""
+    output = MarkdownDataDictGen(diagram_options_schema).serialize()
+
+    assert f"style Child {_FOCUS_STYLE}" in output
+    assert f"style Linked {_FOCUS_STYLE}" in output
+
+
+def test_diagram_focus_style_custom_value_replaces_default(diagram_options_schema):
+    """A custom --diagram-focus-style value replaces the default on every focused diagram."""
+    custom_style = "fill:#00ff00,stroke:#000000,stroke-width:1px"
+
+    output = MarkdownDataDictGen(diagram_options_schema, diagram_focus_style=custom_style).serialize()
+
+    assert f"style Child {custom_style}" in output
+    assert f"style Linked {custom_style}" in output
+    assert _FOCUS_STYLE not in output
