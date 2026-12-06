@@ -707,6 +707,138 @@ def test_referenced_by_lists_each_reference_once(tmp_path):
     assert len(lines) == len(set(lines))
 
 
+_REFERENCE_SCHEMA = """
+id: https://example.org/reference
+name: reference
+prefixes:
+  ex: https://example.org/reference/
+  linkml: https://w3id.org/linkml/
+default_prefix: ex
+imports:
+  - linkml:types
+classes:
+  Thing:
+    description: Anything at all
+    slots:
+      - isPartOf
+  Item:
+    is_a: Thing
+    slots:
+      - isPartOf
+    slot_usage:
+      isPartOf:
+        range: Item
+  Box:
+    is_a: Thing
+    slots:
+      - isPartOf
+  Entity:
+    mixin: true
+  Tagged:
+    mixin: true
+  Agent:
+    is_a: Thing
+    description: Something that acts
+    mixins:
+      - Entity
+      - Tagged
+  SoftwareAgent:
+    is_a: Agent
+    mixins:
+      - Entity
+  Bot:
+    is_a: SoftwareAgent
+    mixins:
+      - Tagged
+slots:
+  isPartOf:
+    range: Thing
+"""
+
+
+@pytest.fixture
+def reference_output(tmp_path) -> str:
+    """Return the data dictionary of a schema with a narrowed range and ancestors that use mixins."""
+    path = tmp_path / "reference.yaml"
+    path.write_text(_REFERENCE_SCHEMA)
+    return MarkdownDataDictGen(str(path)).serialize()
+
+
+def _referenced_by(output: str, name: str) -> str:
+    """Return the "Referenced by:" list of a class section."""
+    return _class_section(output, name).split("#### Referenced by:")[1].split("\n#")[0]
+
+
+@pytest.mark.parametrize(
+    ("target", "referrer", "listed"),
+    [
+        ("Thing", "Item", False),
+        ("Item", "Item", True),
+        ("Thing", "Box", True),
+        ("Thing", "Thing", True),
+        ("Item", "Box", False),
+    ],
+)
+def test_referenced_by_follows_the_range_induced_on_the_referring_class(
+    reference_output: str, target: str, referrer: str, listed: bool
+) -> None:
+    """A slot is listed under the class that it points at on the referring class, narrowed or not."""
+    line = f" *  **[{referrer}](#{referrer.lower()})** : isPartOf  <sub>0..1</sub> "
+
+    assert (line in _referenced_by(reference_output, target).splitlines()) is listed
+
+
+def test_referenced_by_is_absent_when_every_referrer_narrows_the_range_away(tmp_path) -> None:
+    """A class that no induced slot points at has no "Referenced by:" section."""
+    schema = _REFERENCE_SCHEMA.replace(
+        "  Thing:\n", "  Thing:\n    abstract: true\n    slot_usage:\n      isPartOf:\n        range: Box\n"
+    )
+    path = tmp_path / "reference.yaml"
+    path.write_text(schema)
+
+    output = MarkdownDataDictGen(str(path)).serialize()
+
+    assert "#### Referenced by:" not in _class_section(output, "Thing")
+    assert "**[Thing](#thing)** : isPartOf" in _referenced_by(output, "Box")
+
+
+def _parents(output: str, name: str) -> str:
+    """Return the "Parents" list of a class section."""
+    return _class_section(output, name).split("#### Parents")[1].split("\n#")[0].strip("\n")
+
+
+@pytest.mark.parametrize(
+    ("name", "expected"),
+    [
+        (
+            "Bot",
+            " * [SoftwareAgent](#softwareagent) (also [Entity](#entity))\n"
+            "     * [Agent](#agent) (also [Entity](#entity), [Tagged](#tagged)) - Something that acts\n"
+            "         * [Thing](#thing) - Anything at all",
+        ),
+        (
+            "SoftwareAgent",
+            " * [Agent](#agent) (also [Entity](#entity), [Tagged](#tagged)) - Something that acts\n"
+            "     * [Thing](#thing) - Anything at all",
+        ),
+        ("Item", " * [Thing](#thing) - Anything at all"),
+    ],
+)
+def test_parents_names_the_mixins_of_each_ancestor_beside_it(reference_output: str, name: str, expected: str) -> None:
+    """Each ancestor carries its own mixins; the mixins of the class itself stay in the "Uses" section."""
+    assert _parents(reference_output, name) == expected
+
+
+def test_parents_chain_without_mixins_is_unchanged(tmp_path) -> None:
+    """A chain whose ancestors use no mixin is written as a plain link per level."""
+    path = tmp_path / "narrowing.yaml"
+    path.write_text(_NARROWING_SCHEMA)
+
+    parents = _parents(MarkdownDataDictGen(str(path)).serialize(), "Nicknamed")
+
+    assert parents == " * [Named](#named)\n     * [Thing](#thing)"
+
+
 _DIAGRAM_OPTIONS_SCHEMA = """
 id: https://example.org/diagram-options
 name: diagram_options

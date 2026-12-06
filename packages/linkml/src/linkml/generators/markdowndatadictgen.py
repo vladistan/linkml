@@ -14,7 +14,7 @@ import os
 import re
 import urllib.request
 import zlib
-from collections.abc import Callable
+from collections.abc import Callable, Iterator
 from dataclasses import dataclass
 from pathlib import Path
 from typing import Any
@@ -1098,13 +1098,7 @@ class MarkdownDataDictGen(Generator):
         class_refs = self.synopsis.classrefs.get(cls.name)
 
         # Check if there are actually any slots that reference this class
-        has_references_to = False
-        if class_refs is not None and class_refs.slotrefs:
-            for slot_name in class_refs.slotrefs:
-                slot = self.schema.slots[slot_name]
-                if slot.range == cls.name:
-                    has_references_to = True
-                    break
+        has_references_to = class_refs is not None and any(self._references_to(class_refs, cls))
 
         children = set(self.get_class_children(cls.name))
 
@@ -1189,6 +1183,11 @@ class MarkdownDataDictGen(Generator):
             while parent is not None:
                 parent_cls = self.schema.classes[parent]
                 line = self.class_link(parent_cls, use_desc=True)
+                if parent_cls.mixins:
+                    # The mixins of an ancestor sit between its link and its description
+                    link = self.class_link(parent_cls)
+                    also = ", ".join(self.class_link(mixin) for mixin in parent_cls.mixins)
+                    line = f"{link} (also {also}){line[len(link) :]}"
                 if self.uris:
                     curie = parent_cls.class_uri or self.namespaces.uri_or_curie_for(
                         str(self.namespaces._base), camelcase(parent_cls.name)
@@ -1574,29 +1573,50 @@ class MarkdownDataDictGen(Generator):
         for cls in sorted(class_refs):
             items.append(self.bullet(f"{self.class_link(cls, use_desc=True)}"))
 
-    def list_classes(self, class_refs, cls: ClassDefinition, items: list[str]) -> None:
-        """Add class references to the items list."""
-        # A slot and its slot_usage copy name the same reference, so each line is written once
-        seen: set[str] = set()
+    def _induced_range(self, slot: SlotDefinition, domain: str) -> str | None:
+        """Return the range that a slot of ``self.schema`` has on the class ``domain``.
+
+        A ``slot_usage`` of the class or of one of its ancestors may narrow the declared range.
+        ``self.schema`` names a slot_usage copy ``<class>_<slot>`` and an attribute ``<class>__<attribute>``,
+        while SchemaView knows both by the plain name.
+        """
+        if not hasattr(self, "_schema_view"):
+            self._schema_view = SchemaView(self.schema_location)
+        class_slots = self._schema_view.class_slots(domain)
+        for name in (slot.usage_slot_name, slot.name, slot.alias):
+            if name in class_slots:
+                return self._schema_view.induced_slot(name, domain).range
+        return slot.range
+
+    def _references_to(self, class_refs: References, cls: ClassDefinition) -> Iterator[tuple[SlotDefinition, str]]:
+        """Yield each slot and referring class whose slot, as induced on that class, has ``cls`` as range."""
         for slot_name in sorted(class_refs.slotrefs):
             slot = self.schema.slots[slot_name]
             if slot.range == cls.name:
                 for domain in sorted(slot.domain_of):
-                    # Strip class name prefix from slot name for cleaner display
-                    # e.g., "Enumeration_default" -> "default"
-                    slot_display_name = slot.name
-                    if "_" in slot.name:
-                        # Check if it starts with the domain class name
-                        prefix = domain + "_"
-                        if slot.name.startswith(prefix):
-                            slot_display_name = slot.name[len(prefix) :]
+                    if self._induced_range(slot, domain) == cls.name:
+                        yield slot, domain
 
-                    line = self.bullet(
-                        f" **{self.class_link(domain)}** : {slot_display_name}{self.predicate_cardinality(slot)} "
-                    )
-                    if line not in seen:
-                        seen.add(line)
-                        items.append(line)
+    def list_classes(self, class_refs: References, cls: ClassDefinition, items: list[str]) -> None:
+        """Add class references to the items list."""
+        # A slot and its slot_usage copy name the same reference, so each line is written once
+        seen: set[str] = set()
+        for slot, domain in self._references_to(class_refs, cls):
+            # Strip class name prefix from slot name for cleaner display
+            # e.g., "Enumeration_default" -> "default"
+            slot_display_name = slot.name
+            if "_" in slot.name:
+                # Check if it starts with the domain class name
+                prefix = domain + "_"
+                if slot.name.startswith(prefix):
+                    slot_display_name = slot.name[len(prefix) :]
+
+            line = self.bullet(
+                f" **{self.class_link(domain)}** : {slot_display_name}{self.predicate_cardinality(slot)} "
+            )
+            if line not in seen:
+                seen.add(line)
+                items.append(line)
 
     def visit_subset(self, subset: SubsetDefinition) -> str | None:
         # TODO: Implement subset documentation generation

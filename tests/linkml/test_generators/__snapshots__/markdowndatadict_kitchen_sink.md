@@ -803,7 +803,7 @@ style Company fill:#fde68a,stroke:#b45309,stroke-width:3px
 
 #### Parents
 
- * [Organization](#organization) - An organization.
+ * [Organization](#organization) (also [HasAliases](#hasaliases)) - An organization.
 
 #### Referenced by:
 
@@ -1022,9 +1022,6 @@ style MarriageEvent fill:#fde68a,stroke:#b45309,stroke-width:3px
 #### Uses
 
  *  mixin: [WithLocation](#withlocation)
-
-#### Referenced by:
-
 
 
 
