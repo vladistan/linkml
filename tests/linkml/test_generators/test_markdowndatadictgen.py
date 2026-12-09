@@ -1028,3 +1028,34 @@ def test_group_by_source_groups_slots_by_defining_schema(two_source_schema):
     output = MarkdownDataDictGen(two_source_schema, anchor_style="mkdocs", group_by_source=True).serialize()
     slots = output[output.index("\n## Slots\n") :]
     assert "\n### Part\n" in slots
+
+
+def _annotated(two_source_schema, tmp_path, section, title="Demo part"):
+    """Rewrite the fixture so that class Whole carries a section annotation."""
+    main = tmp_path / "main.yaml"
+    main.write_text(main.read_text().replace("is_a: Part", f"is_a: Part\n    annotations:\n      section: {section}"))
+    part = tmp_path / "part.yaml"
+    part.write_text(part.read_text().replace("Demo part", title))
+    return str(main)
+
+
+def test_section_annotation_moves_a_class_to_the_named_section(two_source_schema, tmp_path):
+    path = _annotated(two_source_schema, tmp_path, "part")
+    output = MarkdownDataDictGen(path, anchor_style="mkdocs", group_by_source=True).serialize()
+    # Demo holds nothing now, so its section is omitted; Whole renders under Part
+    assert "\n## Demo\n" not in output
+    part = output[output.index("\n## Part\n") : output.index("\n## Slots\n")]
+    assert "### Whole" in part and "### Part\n" in part
+
+
+def test_section_annotation_names_an_unknown_section(two_source_schema, tmp_path):
+    path = _annotated(two_source_schema, tmp_path, "nope")
+    gen = MarkdownDataDictGen(path, anchor_style="mkdocs", group_by_source=True)
+    with pytest.raises(ValueError, match="nope"):
+        gen.serialize()
+
+
+def test_heading_keeps_the_title_as_written(two_source_schema, tmp_path):
+    path = _annotated(two_source_schema, tmp_path, "part", title="iCalendar")
+    output = MarkdownDataDictGen(path, anchor_style="mkdocs", group_by_source=True).serialize()
+    assert "\n## iCalendar\n" in output

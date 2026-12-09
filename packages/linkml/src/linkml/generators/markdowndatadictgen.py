@@ -418,6 +418,7 @@ class MarkdownDataDictGen(Generator):
     group_by_source: bool = False
     source_order: str | tuple[str, ...] | None = None
     _source_headings: dict[str, str] | None = None
+    _section_names: dict[str, str] | None = None
     _diagram_counter: int = 0
 
     schema_classes = set[ClassDefinition]
@@ -629,10 +630,12 @@ class MarkdownDataDictGen(Generator):
         found = []
         for name in closure:
             sch = view.schema_map[name]
-            heading = str(sch.title or sch.name)
+            heading = str(sch.title) if sch.title else str(sch.name).capitalize()
             if heading != root_title and heading.startswith(root_title + " "):
+                # the rest starts a heading, so it gets a capital; a title without the prefix stays as written
                 heading = heading[len(root_title) + 1 :]
-            found.append((str(sch.id), heading[:1].upper() + heading[1:], sch.description, str(sch.name)))
+                heading = heading[:1].upper() + heading[1:]
+            found.append((str(sch.id), heading, sch.description, str(sch.name)))
         order = self.source_order
         if isinstance(order, str):
             order = [n.strip() for n in order.split(",") if n.strip()]
@@ -656,36 +659,37 @@ class MarkdownDataDictGen(Generator):
             rank = getattr(elem, "rank", None)
             return (rank if rank is not None else float("inf"), elem.name)
 
+        sources = self._source_schemas()
+        self._section_names = {sid: name for sid, _, _, name in sources}
+        self._source_headings = {name: heading for _, heading, _, name in sources}
         for cls in sorted(self.schema.classes.values(), key=rank_key):
-            by_source_classes.setdefault(str(cls.from_schema), []).append(cls)
+            by_source_classes.setdefault(self._section_of(cls), []).append(cls)
         for enu in sorted(self.schema.enums.values(), key=rank_key):
-            by_source_enums.setdefault(str(enu.from_schema), []).append(enu)
+            by_source_enums.setdefault(self._section_of(enu), []).append(enu)
 
         def kind_order(cls: ClassDefinition) -> int:
             return 2 if cls.mixin else 1 if not cls.abstract else 0
 
-        sources = self._source_schemas()
-        self._source_headings = {sid: heading for sid, heading, _, _ in sources}
         shown = [
-            (sid, name, description)
-            for sid, name, description, _ in sources
-            if by_source_classes.get(sid) or by_source_enums.get(sid)
+            (key, heading, description, sid)
+            for sid, heading, description, key in sources
+            if by_source_classes.get(key) or by_source_enums.get(key)
         ]
         index_rows = [
             {
                 "Section": f"[{name}](#{self._heading_slug(name)})",
                 "Schema": f"`{sid}`",
-                "Classes": str(len(by_source_classes.get(sid, []))),
-                "Enums": str(len(by_source_enums.get(sid, []))),
+                "Classes": str(len(by_source_classes.get(key, []))),
+                "Enums": str(len(by_source_enums.get(key, []))),
             }
-            for sid, name, _ in shown
+            for key, name, _, sid in shown
         ]
         if index_rows:
             items.append(self.header(2, "Sources"))
             items.append(MarkdownTable(index_rows).get_markdown())
-        for sid, name, description in shown:
-            classes = sorted(by_source_classes.get(sid, []), key=kind_order)
-            enums = by_source_enums.get(sid, [])
+        for key, name, description, sid in shown:
+            classes = sorted(by_source_classes.get(key, []), key=kind_order)
+            enums = by_source_enums.get(key, [])
             items.append(self.header(2, name))
             items.append(f"Schema `{sid}`\n")
             if description:
@@ -698,6 +702,16 @@ class MarkdownDataDictGen(Generator):
             for enu in enums:
                 items.extend(self.describe_enum(enu))
         return items
+
+    def _section_of(self, element: Element) -> str:
+        """Name of the section of an element: its `section` annotation, else the schema that defines it."""
+        tag = element.annotations.get("section") if element.annotations else None
+        if tag is not None:
+            name = str(getattr(tag, "value", tag))
+            if name not in self._section_names.values():
+                raise ValueError(f"Unknown section {name!r} on {element.name}")
+            return name
+        return self._section_names.get(str(element.from_schema), "")
 
     @staticmethod
     def _heading_slug(heading: str) -> str:
@@ -819,7 +833,7 @@ class MarkdownDataDictGen(Generator):
                 shown = induced_by_name.get(slot.name, slot)
                 range_display = self.class_type_link(shown.range) if shown.range else ""
                 cardinality = self.predicate_cardinality(shown)
-                group = str(slot.from_schema) if self.group_by_source else ""
+                group = self._section_of(slot) if self.group_by_source else ""
                 key = (group, slot_name, range_display, cardinality)
                 row = rows.setdefault(key, {"anchors": [], "classes": set(), "desc": "", "group": group})
                 row["anchors"].append(self._slot_anchor(slot.name))
@@ -1094,9 +1108,9 @@ class MarkdownDataDictGen(Generator):
         if not self._source_headings:
             return ""
         user = self.schema.classes.get(class_name)
-        if user is None or str(user.from_schema) == str(enu.from_schema):
+        if user is None or self._section_of(user) == self._section_of(enu):
             return ""
-        heading = self._source_headings.get(str(user.from_schema))
+        heading = self._source_headings.get(self._section_of(user))
         return f" (also used in {heading})" if heading else ""
 
     def _generate_enum_usage_section(self, enu: EnumDefinition) -> list[str]:
