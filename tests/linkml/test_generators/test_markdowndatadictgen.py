@@ -933,3 +933,83 @@ def test_diagram_focus_style_custom_value_replaces_default(diagram_options_schem
     assert f"style Child {custom_style}" in output
     assert f"style Linked {custom_style}" in output
     assert _FOCUS_STYLE not in output
+
+
+@pytest.fixture
+def two_source_schema(tmp_path):
+    """A schema that imports a second schema; each defines one class and the second an enum."""
+    (tmp_path / "part.yaml").write_text(
+        dedent(
+            """
+            id: https://example.org/part
+            name: part
+            title: Demo part
+            description: The imported part.
+            prefixes:
+              linkml: https://w3id.org/linkml/
+            imports:
+              - linkml:types
+            default_range: string
+            classes:
+              Part:
+                attributes:
+                  id:
+                    identifier: true
+            enums:
+              PartKind:
+                permissible_values:
+                  a:
+            """
+        )
+    )
+    main = tmp_path / "main.yaml"
+    main.write_text(
+        dedent(
+            """
+            id: https://example.org/main
+            name: main
+            title: Demo
+            prefixes:
+              linkml: https://w3id.org/linkml/
+            imports:
+              - linkml:types
+              - part
+            default_range: string
+            classes:
+              Whole:
+                is_a: Part
+            """
+        )
+    )
+    return str(main)
+
+
+def test_group_by_source_off_by_default(two_source_schema):
+    output = MarkdownDataDictGen(two_source_schema, anchor_style="mkdocs").serialize()
+    assert "\n## Part\n" not in output
+    assert "## Enums" in output
+
+
+def test_group_by_source_sections_follow_import_order(two_source_schema):
+    output = MarkdownDataDictGen(two_source_schema, anchor_style="mkdocs", group_by_source=True).serialize()
+    assert output.index("\n## Part\n") < output.index("\n## Demo\n")
+    part = output[output.index("\n## Part\n") : output.index("\n## Demo\n")]
+    main = output[output.index("\n## Demo\n") :]
+    assert "Demo part" not in output
+    assert "The imported part." in part
+    assert "### Part" in part and "### PartKind" in part
+    assert "### Whole" in main and "### Part\n" not in main
+    assert "## Enums" not in output
+
+
+def test_source_order_lists_named_sections_first(two_source_schema):
+    output = MarkdownDataDictGen(
+        two_source_schema, anchor_style="mkdocs", group_by_source=True, source_order="main,part"
+    ).serialize()
+    assert output.index("\n## Demo\n") < output.index("\n## Part\n")
+
+
+def test_source_order_rejects_unknown_schema(two_source_schema):
+    gen = MarkdownDataDictGen(two_source_schema, anchor_style="mkdocs", group_by_source=True, source_order="nope")
+    with pytest.raises(ValueError, match="nope"):
+        gen.serialize()

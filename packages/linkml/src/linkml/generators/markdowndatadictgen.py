@@ -415,6 +415,9 @@ class MarkdownDataDictGen(Generator):
     uris: bool = False
     diagram_theme_vars: str | dict[str, str] | None = None
     diagram_focus_style: str = _FOCUS_STYLE
+    group_by_source: bool = False
+    source_order: str | tuple[str, ...] | None = None
+    _source_headings: dict[str, str] | None = None
     _diagram_counter: int = 0
 
     schema_classes = set[ClassDefinition]
@@ -434,9 +437,13 @@ class MarkdownDataDictGen(Generator):
         items = []
         items.extend(self._generate_header())
         items.extend(self._generate_diagrams())
-        items.extend(self._generate_class_sections())
-        items.extend(self._generate_slot_sections())
-        items.extend(self._generate_enum_sections())
+        if self.group_by_source:
+            items.extend(self._generate_source_sections())
+            items.extend(self._generate_slot_sections())
+        else:
+            items.extend(self._generate_class_sections())
+            items.extend(self._generate_slot_sections())
+            items.extend(self._generate_enum_sections())
 
         # Filter out None items and join
         items = [item for item in items if item is not None]
@@ -607,6 +614,73 @@ class MarkdownDataDictGen(Generator):
             for cls in mixins:
                 items.extend(self.describe_class(cls))
 
+        return items
+
+    def _source_schemas(self) -> list[tuple[str, str, str | None, str]]:
+        """Return (id, heading, description, name) of every schema in the import closure, in import order.
+
+        The heading is the schema title, or its name when it has none, without the leading words
+        it shares with the title of the importing schema ("Task Model base" under "Task Model" reads "Base").
+        """
+        view = SchemaView(self.schema_location)
+        closure = view.imports_closure(imports=True)
+        root = view.schema
+        root_title = str(root.title or root.name)
+        found = []
+        for name in closure:
+            sch = view.schema_map[name]
+            heading = str(sch.title or sch.name)
+            if heading != root_title and heading.startswith(root_title + " "):
+                heading = heading[len(root_title) + 1 :]
+            found.append((str(sch.id), heading[:1].upper() + heading[1:], sch.description, str(sch.name)))
+        order = self.source_order
+        if isinstance(order, str):
+            order = [n.strip() for n in order.split(",") if n.strip()]
+        if order:
+            names = [entry[3] for entry in found]
+            unknown = [n for n in order if n not in names]
+            if unknown:
+                raise ValueError(f"Unknown schema name in source order: {', '.join(unknown)}")
+            rank = {n: i for i, n in enumerate(order)}
+            # sorted is stable: unlisted schemas keep import order and follow the listed ones
+            found.sort(key=lambda entry: rank.get(entry[3], len(rank)))
+        return found
+
+    def _generate_source_sections(self) -> list[str]:
+        """Generate classes and enums under one section for each schema that defines them."""
+        items = []
+        by_source_classes: dict[str, list[ClassDefinition]] = {}
+        by_source_enums: dict[str, list[EnumDefinition]] = {}
+
+        def rank_key(elem):
+            rank = getattr(elem, "rank", None)
+            return (rank if rank is not None else float("inf"), elem.name)
+
+        for cls in sorted(self.schema.classes.values(), key=rank_key):
+            by_source_classes.setdefault(str(cls.from_schema), []).append(cls)
+        for enu in sorted(self.schema.enums.values(), key=rank_key):
+            by_source_enums.setdefault(str(enu.from_schema), []).append(enu)
+
+        def kind_order(cls: ClassDefinition) -> int:
+            return 2 if cls.mixin else 1 if not cls.abstract else 0
+
+        sources = self._source_schemas()
+        self._source_headings = {sid: heading for sid, heading, _, _ in sources}
+        for sid, name, description, _ in sources:
+            classes = sorted(by_source_classes.get(sid, []), key=kind_order)
+            enums = by_source_enums.get(sid, [])
+            if not classes and not enums:
+                continue
+            items.append(self.header(2, name))
+            items.append(f"Schema `{sid}`\n")
+            if description:
+                items.append(f"{description.strip()}\n")
+            for cls in classes:
+                logger.info(f"Processing class {cls.name} from {name}")
+                items.extend(self.describe_class(cls))
+                items.append("\n\n")
+            for enu in enums:
+                items.extend(self.describe_enum(enu))
         return items
 
     def _categorize_classes(self) -> tuple[list[ClassDefinition], list[ClassDefinition], list[ClassDefinition]]:
@@ -956,6 +1030,16 @@ class MarkdownDataDictGen(Generator):
 
         return items
 
+    def _other_section_note(self, enu: EnumDefinition, class_name: str) -> str:
+        """Name the section of a class that sits in a different source section than the enum."""
+        if not self._source_headings:
+            return ""
+        user = self.schema.classes.get(class_name)
+        if user is None or str(user.from_schema) == str(enu.from_schema):
+            return ""
+        heading = self._source_headings.get(str(user.from_schema))
+        return f" (also used in {heading})" if heading else ""
+
     def _generate_enum_usage_section(self, enu: EnumDefinition) -> list[str]:
         """Generate the 'Used by' section for an enum."""
         items = []
@@ -970,7 +1054,8 @@ class MarkdownDataDictGen(Generator):
                         items.append(
                             self.bullet(
                                 f" **{self.class_link(domain)}** "
-                                f"*{self.slot_link(slot, add_subset=False)}*{self.predicate_cardinality(slot)} "
+                                f"*{self.slot_link(slot, add_subset=False)}*{self.predicate_cardinality(slot)}"
+                                f"{self._other_section_note(enu, domain)} "
                             )
                         )
 
@@ -1937,6 +2022,19 @@ def pad_heading(text: str) -> str:
     type=str,
     default=_FOCUS_STYLE,
     help=f"Mermaid style string applied to the focused class in a per-class diagram (default: {_FOCUS_STYLE!r}).",
+)
+@click.option(
+    "--group-by-source",
+    is_flag=True,
+    default=False,
+    help="Group classes and enums under a section for each schema that defines them, in import order",
+)
+@click.option(
+    "--source-order",
+    type=str,
+    default=None,
+    help="With --group-by-source: comma-separated schema names; these sections come first, in this order, "
+    "and the rest follow in import order",
 )
 @click.version_option(__version__, "-V", "--version")
 def cli(yamlfile, **kwargs):
