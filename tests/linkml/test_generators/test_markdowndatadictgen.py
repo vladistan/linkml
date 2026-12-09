@@ -994,7 +994,7 @@ def test_group_by_source_sections_follow_import_order(two_source_schema):
     output = MarkdownDataDictGen(two_source_schema, anchor_style="mkdocs", group_by_source=True).serialize()
     assert output.index("\n## Part\n") < output.index("\n## Demo\n")
     part = output[output.index("\n## Part\n") : output.index("\n## Demo\n")]
-    main = output[output.index("\n## Demo\n") :]
+    main = output[output.index("\n## Demo\n") : output.index("\n## Slots\n")]
     assert "Demo part" not in output
     assert "The imported part." in part
     assert "### Part" in part and "### PartKind" in part
@@ -1013,3 +1013,18 @@ def test_source_order_rejects_unknown_schema(two_source_schema):
     gen = MarkdownDataDictGen(two_source_schema, anchor_style="mkdocs", group_by_source=True, source_order="nope")
     with pytest.raises(ValueError, match="nope"):
         gen.serialize()
+
+
+def test_group_by_source_lists_sources_and_indexes_each_section(two_source_schema):
+    output = MarkdownDataDictGen(two_source_schema, anchor_style="mkdocs", group_by_source=True).serialize()
+    sources = output[output.index("\n## Sources\n") : output.index("\n## Part\n")]
+    assert "[Part](#part)" in sources and "[Demo](#demo)" in sources
+    part = output[output.index("\n## Part\n") : output.index("\n## Demo\n")]
+    assert "| Kind |" in part
+    assert "Class |" in part and "Enum |" in part
+
+
+def test_group_by_source_groups_slots_by_defining_schema(two_source_schema):
+    output = MarkdownDataDictGen(two_source_schema, anchor_style="mkdocs", group_by_source=True).serialize()
+    slots = output[output.index("\n## Slots\n") :]
+    assert "\n### Part\n" in slots

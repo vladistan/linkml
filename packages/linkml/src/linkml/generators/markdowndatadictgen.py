@@ -666,15 +666,31 @@ class MarkdownDataDictGen(Generator):
 
         sources = self._source_schemas()
         self._source_headings = {sid: heading for sid, heading, _, _ in sources}
-        for sid, name, description, _ in sources:
+        shown = [
+            (sid, name, description)
+            for sid, name, description, _ in sources
+            if by_source_classes.get(sid) or by_source_enums.get(sid)
+        ]
+        index_rows = [
+            {
+                "Section": f"[{name}](#{self._heading_slug(name)})",
+                "Schema": f"`{sid}`",
+                "Classes": str(len(by_source_classes.get(sid, []))),
+                "Enums": str(len(by_source_enums.get(sid, []))),
+            }
+            for sid, name, _ in shown
+        ]
+        if index_rows:
+            items.append(self.header(2, "Sources"))
+            items.append(MarkdownTable(index_rows).get_markdown())
+        for sid, name, description in shown:
             classes = sorted(by_source_classes.get(sid, []), key=kind_order)
             enums = by_source_enums.get(sid, [])
-            if not classes and not enums:
-                continue
             items.append(self.header(2, name))
             items.append(f"Schema `{sid}`\n")
             if description:
                 items.append(f"{description.strip()}\n")
+            items.append(self._source_index_table(classes, enums))
             for cls in classes:
                 logger.info(f"Processing class {cls.name} from {name}")
                 items.extend(self.describe_class(cls))
@@ -682,6 +698,29 @@ class MarkdownDataDictGen(Generator):
             for enu in enums:
                 items.extend(self.describe_enum(enu))
         return items
+
+    @staticmethod
+    def _heading_slug(heading: str) -> str:
+        """Anchor that mkdocs gives a heading: lower case, punctuation dropped, spaces to hyphens."""
+        return re.sub(r"\s+", "-", re.sub(r"[^\w\s-]", "", heading.lower()).strip())
+
+    def _source_index_table(self, classes: list[ClassDefinition], enums: list[EnumDefinition]) -> str:
+        """Table of the classes and enums of one source section, each linked to its entry."""
+        rows = []
+        for cls in classes:
+            kind = "Mixin" if cls.mixin else "Abstract class" if cls.abstract else "Class"
+            rows.append(
+                {"Name": self.class_link(cls, use_desc=False), "Kind": kind, "Description": self._one_line(cls)}
+            )
+        for enu in enums:
+            rows.append(
+                {"Name": self.enum_link(enu, use_desc=False), "Kind": "Enum", "Description": self._one_line(enu)}
+            )
+        return MarkdownTable(rows).get_markdown() if rows else ""
+
+    @staticmethod
+    def _one_line(element: Element) -> str:
+        return " ".join(element.description.split()) if element.description else ""
 
     def _categorize_classes(self) -> tuple[list[ClassDefinition], list[ClassDefinition], list[ClassDefinition]]:
         """Categorize classes into abstract, concrete, and mixins with rank-based sorting."""
@@ -780,8 +819,9 @@ class MarkdownDataDictGen(Generator):
                 shown = induced_by_name.get(slot.name, slot)
                 range_display = self.class_type_link(shown.range) if shown.range else ""
                 cardinality = self.predicate_cardinality(shown)
-                key = (slot_name, range_display, cardinality)
-                row = rows.setdefault(key, {"anchors": [], "classes": set(), "desc": ""})
+                group = str(slot.from_schema) if self.group_by_source else ""
+                key = (group, slot_name, range_display, cardinality)
+                row = rows.setdefault(key, {"anchors": [], "classes": set(), "desc": "", "group": group})
                 row["anchors"].append(self._slot_anchor(slot.name))
                 row["classes"] |= classes_using.get(slot.name, set())
                 if not row["desc"]:
@@ -792,7 +832,7 @@ class MarkdownDataDictGen(Generator):
 
             # Build table data
             table_data = []
-            for (slot_name, range_display, cardinality), row in rows.items():
+            for (_, slot_name, range_display, cardinality), row in rows.items():
                 desc = row["desc"]
                 used_by_links = ", ".join(self.class_link(cls_name) for cls_name in sorted(row["classes"]))
                 # Add HTML anchor tags before the slot name, with description underneath (not bold)
@@ -804,12 +844,31 @@ class MarkdownDataDictGen(Generator):
                     name_with_anchor += f"<br/>{line}"
                 # Combine cardinality and range on separate lines
                 type_info = f"{cardinality}<br/>{range_display}" if range_display else cardinality
-                table_data.append({"Name": name_with_anchor, "Cardinality/Range": type_info, "Used By": used_by_links})
+                table_data.append(
+                    {
+                        "Name": name_with_anchor,
+                        "Cardinality/Range": type_info,
+                        "Used By": used_by_links,
+                        "_group": row["group"],
+                    }
+                )
 
-            # Create and add the table
-            if table_data:
-                table = MarkdownTable(table_data)
-                items.append(table.get_markdown())
+            if self.group_by_source:
+                # One table for each source section, in the order of the sections; a slot whose
+                # schema is not a section of its own goes last
+                headings = self._source_headings or {}
+                for sid in [*headings, None]:
+                    part = [
+                        {k: v for k, v in r.items() if k != "_group"}
+                        for r in table_data
+                        if (r["_group"] == sid if sid is not None else r["_group"] not in headings)
+                    ]
+                    if part:
+                        items.append(self.header(3, headings[sid] if sid is not None else "Other"))
+                        items.append(MarkdownTable(part).get_markdown())
+            elif table_data:
+                plain = [{k: v for k, v in r.items() if k != "_group"} for r in table_data]
+                items.append(MarkdownTable(plain).get_markdown())
 
         return items
 
