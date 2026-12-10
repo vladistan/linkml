@@ -1059,3 +1059,22 @@ def test_heading_keeps_the_title_as_written(two_source_schema, tmp_path):
     path = _annotated(two_source_schema, tmp_path, "part", title="iCalendar")
     output = MarkdownDataDictGen(path, anchor_style="mkdocs", group_by_source=True).serialize()
     assert "\n## iCalendar\n" in output
+
+
+def test_dark_theme_vars_add_a_second_image_for_each_diagram(tmp_path):
+    renderer = DiagramRenderer(
+        kroki_server="http://kroki.test", diagram_dir=str(tmp_path / "images"), dark_theme_vars={"lineColor": "#fff"}
+    )
+    response = MagicMock()
+    response.read.return_value = b"<svg/>"
+    response.__enter__ = MagicMock(return_value=response)
+    response.__exit__ = MagicMock(return_value=False)
+    with patch("urllib.request.urlopen", return_value=response):
+        out = renderer.render("classDiagram\nA --> B", diagram_name="d")
+    assert out == "![d](images/d.svg#only-light)![d_dark](images/d_dark.svg#only-dark)"
+    assert (tmp_path / "images" / "d_dark.svg").exists()
+
+
+def test_dark_theme_vars_leave_inline_diagrams_single():
+    out = DiagramRenderer(dark_theme_vars={"lineColor": "#fff"}).render("classDiagram\nA --> B")
+    assert out.count("```mermaid") == 1

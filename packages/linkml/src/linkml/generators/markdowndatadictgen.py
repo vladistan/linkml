@@ -189,11 +189,13 @@ class DiagramRenderer:
         diagram_dir: str | None = None,
         pretty_format: bool = False,
         theme_vars: dict[str, str] | None = None,
+        dark_theme_vars: dict[str, str] | None = None,
     ):
         self.kroki_server = kroki_server
         self.diagram_dir = diagram_dir
         self.pretty_format = pretty_format
         self.theme_vars = theme_vars
+        self.dark_theme_vars = dark_theme_vars
         self._diagram_counter = 0
 
     def format_svg(self, svg_content: str) -> str:
@@ -241,14 +243,32 @@ class DiagramRenderer:
             return svg_content
 
     def render(self, diagram_source: str, diagram_type: str = "mermaid", diagram_name: str | None = None) -> str:
+        """Render a diagram, with a second file for a dark colour scheme when dark theme variables are set.
+
+        The two image references end in ``#only-light`` and ``#only-dark``, which Material for MkDocs
+        shows in the matching scheme. An inline diagram (no server or no directory) is rendered once.
+        """
+        light = self._render_one(diagram_source, diagram_type, diagram_name, self.theme_vars)
+        if not (self.dark_theme_vars and light.startswith("![")):
+            return light
+        if not diagram_name:
+            diagram_name = Path(light[light.rindex("(") + 1 : -1]).stem
+        dark = self._render_one(diagram_source, diagram_type, f"{diagram_name}_dark", self.dark_theme_vars)
+        if not dark.startswith("!["):
+            return light
+        return f"{light[:-1]}#only-light){dark[:-1]}#only-dark)"
+
+    def _render_one(
+        self, diagram_source: str, diagram_type: str, diagram_name: str | None, theme_vars: dict[str, str] | None
+    ) -> str:
         """Render diagram via Kroki server with caching, or return mermaid code block if no server."""
         clean_source = diagram_source.strip()
         if clean_source.startswith(f"```{diagram_type}"):
             lines = clean_source.split("\n")
             clean_source = "\n".join(lines[1:-1]) if len(lines) > 2 else clean_source
 
-        if self.theme_vars:
-            init_directive = json.dumps({"theme": "base", "themeVariables": self.theme_vars})
+        if theme_vars:
+            init_directive = json.dumps({"theme": "base", "themeVariables": theme_vars})
             clean_source = f"%%{{init: {init_directive}}}%%\n{clean_source}"
 
         if not self.kroki_server:
@@ -414,6 +434,7 @@ class MarkdownDataDictGen(Generator):
     erd_exclude_slots: tuple[str, ...] = ()
     uris: bool = False
     diagram_theme_vars: str | dict[str, str] | None = None
+    diagram_dark_theme_vars: str | dict[str, str] | None = None
     diagram_focus_style: str = _FOCUS_STYLE
     group_by_source: bool = False
     source_order: str | tuple[str, ...] | None = None
@@ -467,11 +488,16 @@ class MarkdownDataDictGen(Generator):
         if isinstance(theme_vars, str):
             with open(theme_vars) as theme_vars_file:
                 theme_vars = yaml.safe_load(theme_vars_file)
+        dark_theme_vars = self.diagram_dark_theme_vars
+        if isinstance(dark_theme_vars, str):
+            with open(dark_theme_vars) as dark_theme_vars_file:
+                dark_theme_vars = yaml.safe_load(dark_theme_vars_file)
         self._diagram_renderer = DiagramRenderer(
             kroki_server=self.kroki_server,
             diagram_dir=self.diagram_dir,
             pretty_format=self.pretty_format_svg,
             theme_vars=theme_vars,
+            dark_theme_vars=dark_theme_vars,
         )
 
     def _generate_header(self) -> list[str]:
@@ -520,7 +546,7 @@ class MarkdownDataDictGen(Generator):
             name = "erd_legend_" + meaning.lower().replace(" ", "_")
             picture = self._diagram_renderer.render(source, diagram_name=name)
             # A table cell holds an image reference. Without one, the cell describes the shape in words.
-            shape = re.sub(r"^!\[[^\]]*\]", f"![{shape_words}]", picture) if picture.startswith("![") else shape_words
+            shape = re.sub(r"!\[[^\]]*\]", f"![{shape_words}]", picture) if picture.startswith("![") else shape_words
             rows.append({"Cardinality": cardinality, "Shape at the range end": shape, "Meaning": meaning, "Slot": slot})
         # The blank line keeps the diagram that follows out of the table.
         items.append(MarkdownTable(rows).get_markdown() + "\n")
@@ -2089,6 +2115,13 @@ def pad_heading(text: str) -> str:
     default=None,
     help="Path to a JSON or YAML file of Mermaid theme variables (e.g. primaryColor), emitted as a "
     "%%{init}%% directive with theme base on every diagram. Off by default.",
+)
+@click.option(
+    "--diagram-dark-theme-vars",
+    type=click.Path(exists=True, dir_okay=False),
+    default=None,
+    help="Mermaid themeVariables for a dark colour scheme. Each diagram file gets a second *_dark.svg, and the "
+    "image links end in #only-light and #only-dark (Material for MkDocs). Needs --kroki-server and --diagram-dir.",
 )
 @click.option(
     "--diagram-focus-style",
