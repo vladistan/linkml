@@ -437,6 +437,7 @@ class MarkdownDataDictGen(Generator):
     diagram_dark_theme_vars: str | dict[str, str] | None = None
     diagram_focus_style: str = _FOCUS_STYLE
     group_by_source: bool = False
+    erd_per_section: bool = False
     source_order: str | tuple[str, ...] | None = None
     _source_headings: dict[str, str] | None = None
     _section_names: dict[str, str] | None = None
@@ -721,6 +722,8 @@ class MarkdownDataDictGen(Generator):
             if description:
                 items.append(f"{description.strip()}\n")
             items.append(self._source_index_table(classes, enums))
+            if self.erd_per_section and classes:
+                items.append(self._section_erd(name, classes))
             for cls in classes:
                 logger.info(f"Processing class {cls.name} from {name}")
                 items.extend(self.describe_class(cls))
@@ -738,6 +741,22 @@ class MarkdownDataDictGen(Generator):
                 raise ValueError(f"Unknown section {name!r} on {element.name}")
             return name
         return self._section_names.get(str(element.from_schema), "")
+
+    def _section_erd(self, heading: str, classes: list[ClassDefinition]) -> str | None:
+        """ERD of the classes of one section and the classes their slots point at; None without a link."""
+        if not hasattr(self, "_section_erd_generator"):
+            self._section_erd_generator = ERDiagramGenerator(
+                self.schema_location,
+                exclude_attributes=True,
+                structural=False,
+                exclude_slots=self.erd_exclude_slots,
+            )
+        names = [cls.name for cls in classes]
+        diagram = self._section_erd_generator.serialize_classes(names, follow_references=False, max_hops=0)
+        if "--" not in diagram:
+            return None
+        slug = self._heading_slug(heading).replace("-", "_")
+        return self._diagram_renderer.render(diagram, diagram_name=f"section_{slug}_erd")
 
     @staticmethod
     def _heading_slug(heading: str) -> str:
@@ -2134,6 +2153,12 @@ def pad_heading(text: str) -> str:
     is_flag=True,
     default=False,
     help="Group classes and enums under a section for each schema that defines them, in import order",
+)
+@click.option(
+    "--erd-per-section",
+    is_flag=True,
+    default=False,
+    help="With --group-by-source: draw an ERD in each section, of its classes and the classes their slots point at",
 )
 @click.option(
     "--source-order",

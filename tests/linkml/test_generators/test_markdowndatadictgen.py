@@ -1078,3 +1078,14 @@ def test_dark_theme_vars_add_a_second_image_for_each_diagram(tmp_path):
 def test_dark_theme_vars_leave_inline_diagrams_single():
     out = DiagramRenderer(dark_theme_vars={"lineColor": "#fff"}).render("classDiagram\nA --> B")
     assert out.count("```mermaid") == 1
+
+
+def test_erd_per_section_draws_only_sections_that_have_a_link(two_source_schema, tmp_path):
+    main = tmp_path / "main.yaml"
+    main.write_text(main.read_text().replace("is_a: Part", "attributes:\n      owns:\n        range: Part"))
+    options = {"anchor_style": "mkdocs", "group_by_source": True}
+    plain = MarkdownDataDictGen(str(main), **options).serialize()
+    drawn = MarkdownDataDictGen(str(main), erd_per_section=True, **options).serialize()
+    assert drawn.count("erDiagram") == plain.count("erDiagram") + 1
+    section = drawn[drawn.index("\n## main\n") if "\n## main\n" in drawn else drawn.index("\n## Demo\n") :]
+    assert "erDiagram" in section[: section.index("### Whole")]
