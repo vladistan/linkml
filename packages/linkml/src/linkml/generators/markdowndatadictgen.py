@@ -734,7 +734,9 @@ class MarkdownDataDictGen(Generator):
 
     def _section_of(self, element: Element) -> str:
         """Name of the section of an element: its `section` annotation, else the schema that defines it."""
-        tag = element.annotations.get("section") if element.annotations else None
+        # A slot that `slot_usage` narrows carries its annotations as a JsonObj, which has no `get`.
+        annotations = element.annotations
+        tag = annotations["section"] if annotations and "section" in annotations else None
         if tag is not None:
             name = str(getattr(tag, "value", tag))
             if name not in self._section_names.values():

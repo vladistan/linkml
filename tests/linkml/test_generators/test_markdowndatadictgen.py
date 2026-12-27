@@ -77,7 +77,8 @@ def test_format_svg_keeps_foreign_object_content_verbatim():
         '<div xmlns="http://www.w3.org/1999/xhtml" style="white-space: break-spaces;">'
         '<span class="nodeLabel"><p>MeasuredQuantity</p></span></div>'
     )
-    svg = f'<svg xmlns="http://www.w3.org/2000/svg"><g><foreignObject width="10" height="24">{label}</foreignObject></g></svg>'
+    box = f'<foreignObject width="10" height="24">{label}</foreignObject>'
+    svg = f'<svg xmlns="http://www.w3.org/2000/svg"><g>{box}</g></svg>'
 
     result = DiagramRenderer(pretty_format=True).format_svg(svg)
 
@@ -1115,3 +1116,27 @@ def test_erd_draws_classes_when_the_tree_root_is_abstract(tmp_path):
     out = MarkdownDataDictGen(str(path), separate_erd_components=False).serialize()
     erd = out.split("## ERD Diagram")[1].split("```")[1]
     assert "Box {" in erd
+
+
+def test_section_annotation_of_a_narrowed_slot_is_read(tmp_path):
+    path = tmp_path / "root.yaml"
+    path.write_text(
+        dedent("""\
+    id: https://example.org/root
+    name: root
+    prefixes: {linkml: 'https://w3id.org/linkml/', ex: 'https://example.org/'}
+    default_prefix: ex
+    default_range: string
+    imports: [linkml:types]
+    slots:
+      note:
+        annotations: {section: nope}
+    classes:
+      Box:
+        slots: [note]
+        slot_usage:
+          note: {required: true}
+    """)
+    )
+    with pytest.raises(ValueError, match="Unknown section 'nope' on Box_note"):
+        MarkdownDataDictGen(str(path), group_by_source=True).serialize()
