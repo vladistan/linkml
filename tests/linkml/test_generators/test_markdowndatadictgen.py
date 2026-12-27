@@ -346,3 +346,29 @@ def test_erdiagram_generator_is_cached_across_classes(tmp_path):
     # Sanity: the produced markdown still contains the expected ERD/class sections
     assert "## Class Diagram" in output
     assert "Alpha" in output and "Beta" in output and "Gamma" in output
+
+
+def test_erd_draws_classes_when_the_tree_root_is_abstract(tmp_path):
+    path = tmp_path / "root.yaml"
+    path.write_text(
+        dedent("""\
+    id: https://example.org/root
+    name: root
+    prefixes: {linkml: 'https://w3id.org/linkml/', ex: 'https://example.org/'}
+    default_prefix: ex
+    default_range: string
+    imports: [linkml:types]
+    slots:
+      id: {identifier: true}
+    classes:
+      Thing:
+        tree_root: true
+        abstract: true
+        slots: [id]
+      Box:
+        is_a: Thing
+    """)
+    )
+    out = MarkdownDataDictGen(str(path), separate_erd_components=False).serialize()
+    erd = out.split("## ERD Diagram")[1].split("```")[1]
+    assert "Box {" in erd

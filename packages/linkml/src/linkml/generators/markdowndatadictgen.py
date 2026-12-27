@@ -1140,7 +1140,12 @@ class MarkdownDataDictGen(Generator):
         """
         if not hasattr(self, "_full_erd_generator"):
             self._full_erd_generator = ERDiagramGenerator(
-                self.schema_location, exclude_abstract_classes=True, exclude_attributes=False
+                self.schema_location,
+                exclude_abstract_classes=True,
+                exclude_attributes=False,
+                # A structural diagram starts at the `tree_root` class. An abstract root is
+                # excluded, which leaves the diagram empty.
+                structural=False,
             )
         return self._full_erd_generator
 
