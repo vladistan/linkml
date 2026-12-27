@@ -1089,3 +1089,29 @@ def test_erd_per_section_draws_only_sections_that_have_a_link(two_source_schema,
     assert drawn.count("erDiagram") == plain.count("erDiagram") + 1
     section = drawn[drawn.index("\n## main\n") if "\n## main\n" in drawn else drawn.index("\n## Demo\n") :]
     assert "erDiagram" in section[: section.index("### Whole")]
+
+
+def test_erd_draws_classes_when_the_tree_root_is_abstract(tmp_path):
+    path = tmp_path / "root.yaml"
+    path.write_text(
+        dedent("""\
+    id: https://example.org/root
+    name: root
+    prefixes: {linkml: 'https://w3id.org/linkml/', ex: 'https://example.org/'}
+    default_prefix: ex
+    default_range: string
+    imports: [linkml:types]
+    slots:
+      id: {identifier: true}
+    classes:
+      Thing:
+        tree_root: true
+        abstract: true
+        slots: [id]
+      Box:
+        is_a: Thing
+    """)
+    )
+    out = MarkdownDataDictGen(str(path), separate_erd_components=False).serialize()
+    erd = out.split("## ERD Diagram")[1].split("```")[1]
+    assert "Box {" in erd
